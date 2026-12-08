@@ -138,7 +138,7 @@ The future of artificial intelligence requires not just more data and bigger mod
 
 **8\. References**  
 Wei, J., et al. "Chain-of-thought prompting elicits reasoning in large language models." *NeurIPS*, 2022\.  
-Abdel-Aal, R. "The Speculative State-Residue (SSR) Paradigm." *Fictitious Journal of High-Performance Computing*, 2024\.  
-Abdel-Aal, R. "The Inertial-Speculative Temporal Residue Network (is-vTRN)." *Fictitious Journal of Post-Transformer Architectures*, 2024\.  
+Abdel-Aal, R. "The Speculative State-Residue (SSR) Paradigm." Unpublished manuscript, 2024\.  
+Abdel-Aal, R. "The Inertial-Speculative Temporal Residue Network (is-vTRN)." Unpublished manuscript, 2024\.  
 Caruana, R. "Multitask learning." *Machine learning*, 1997\.
 

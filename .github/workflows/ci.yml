@@ -22,7 +22,7 @@ jobs:
         run: npm install
 
       - name: Validate HTML
-        run: npx html-validate "index.html" "calculator.html" "blog/*.html" "papers/*.html"
+        run: npx html-validate "index.html" "calculator.html" "404.html" "blog/*.html" "papers/*.html"
 
       - name: Link check (internal links)
         run: npx linkinator ./index.html --recurse --skip "https://"

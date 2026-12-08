@@ -641,6 +641,15 @@ body.v3 :focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px
 /* ---------- 9. Research archive ---------- */
 .v-arch { border-top: 1px solid var(--v-ink); }
 
+.v-arch-group {
+    margin: 1.6rem 0 0;
+    font-family: var(--v-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--v-faint);
+}
+
 .v-arch-row {
     display: grid;
     grid-template-columns: 3.2rem minmax(0, 1fr) 12rem 7rem;

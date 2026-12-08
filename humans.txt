@@ -1,7 +1,8 @@
 /* TEAM */
-Last-Updated: 2026-11-26
+Last-Updated: 2026-12-08
 Owner: Romain Abdel-Aal
 Contact: romainabdelaal@gmail.com
+GitHub: https://github.com/rabdelaal (professional), https://github.com/bahira (active)
 
 /* THANKS */
 Thanks for visiting. Reach out for reuse/licensing requests.

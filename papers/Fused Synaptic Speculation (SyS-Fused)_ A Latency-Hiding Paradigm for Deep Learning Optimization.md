@@ -166,7 +166,7 @@ SyS-Fused is not an optimizer itself, but a meta-paradigm that can be applied to
 This research has successfully translated a core principle from high-performance computing architecture into a novel and powerful deep learning optimization paradigm. **Fused Synaptic Speculation (SyS-Fused)** directly addresses the latency bottleneck of backpropagation by using that time for productive, speculative exploration of the loss landscape. Our empirical results have proven that it converges to a higher-quality solution than the industry-standard Momentum optimizer. By providing a clear and efficient CUDA implementation blueprint, we present SyS-Fused as a practical, state-of-the-art tool for researchers and engineers aiming to achieve the absolute best performance from their deep learning models.
 
 **9\. References**  
-Abdel-Aal, R. "The Speculative State-Residue (SSR) Paradigm." *Fictitious Journal of High-Performance Computing*, 2024\.  
+Abdel-Aal, R. "The Speculative State-Residue (SSR) Paradigm." Unpublished manuscript, 2024\.  
 Sutskever, I., et al. "On the importance of initialization and momentum in deep learning." *ICML*, 2013\.  
 Kingma, D. P., & Ba, J. "Adam: A method for stochastic optimization." *ICLR*, 2015\.  
 NVIDIA Corporation. "CUDA C++ Programming Guide." 2023\.

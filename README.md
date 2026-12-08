@@ -8,12 +8,17 @@ No frameworks, no CDN scripts: vanilla HTML/CSS/JS.
 ## What's on the site
 
 - `index.html` — one-page site: hero + evidence strip, §01 Systems (6 flagship projects),
-  §02 Applied AI (capabilities), §03 Research (9 manuscripts), §04 Trajectory (interactive
+  §02 Applied AI (capabilities), §03 Research (4 preprints, 2 engineering reports and 9 archived
+  manuscripts), §04 Trajectory (interactive
   timeline with search/drag/keyboard), §05 Labs (incubating work), §06 Lab Notes, §07 Contact.
   The homepage styles live in `styles/v3.css` (scoped to `body.v3`); `styles/main.css` still
   drives the paper readers, blog pages and the calculator.
 - `blog/` — Lab Notes: short technical essays (`index.html` + 3 notes).
-- `papers/` — research papers: Markdown manuscripts (`*.md`) with lightweight HTML readers.
+- `papers/` — research papers: preprints and engineering reports as PDF, plus Markdown manuscripts
+  (`*.md`) with lightweight HTML readers.
+- `papers/artifacts/` — downloadable OMEGA V11/V12 research artifacts (code, checkpoints, logs and
+  SHA-256 manifests).
+- `404.html` — static not-found page (served automatically by GitHub Pages).
 - `calculator.html` — AI architecture cost calculator (client-side only).
 - `images/` — portrait.
 
@@ -44,3 +49,4 @@ Notes
 ## Contact
 
 Romain Abdel-Aal — romainabdelaal@gmail.com
+GitHub: [rabdelaal](https://github.com/rabdelaal) (professional) · [bahira](https://github.com/bahira) (active)

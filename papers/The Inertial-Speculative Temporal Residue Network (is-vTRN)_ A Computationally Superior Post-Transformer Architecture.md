@@ -153,5 +153,5 @@ The is-vTRN is the culmination of a research journey that began with the SSR arc
 
 **7\. References**  
 Vaswani, A., et al. "Attention is all you need." *NeurIPS*, 2017\.  
-Abdel-Aal, R. "The Speculative State-Residue (SSR) Paradigm." *Fictitious Journal of High-Performance Computing*, 2024\.  
+Abdel-Aal, R. "The Speculative State-Residue (SSR) Paradigm." Unpublished manuscript, 2024\.  
 Kingma, D. P., & Ba, J. "Adam: A method for stochastic optimization." *ICLR*, 2015\.
