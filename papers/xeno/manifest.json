@@ -15,8 +15,8 @@
       "category": "XENO papers",
       "pdf": "xeno/XENO-3BODY-CHAOS.pdf",
       "markdown": "xeno/XENO-3BODY-CHAOS.md",
-      "pdf_bytes": 106650,
-      "pdf_sha256": "3322f2ffd459d4efa5d67b85648ed32b2d57232e957466a5c735503ff4b188fb"
+      "pdf_bytes": 107394,
+      "pdf_sha256": "1c869d0d0e0929f445e0f29e2c85fadb1b468991b461e76c76a1219e7205d9c6"
     },
     {
       "title": "Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing",
@@ -24,17 +24,17 @@
       "category": "XENO papers",
       "pdf": "xeno/XENO-ACOUSTIC-SURGERY.pdf",
       "markdown": "xeno/XENO-ACOUSTIC-SURGERY.md",
-      "pdf_bytes": 199942,
-      "pdf_sha256": "e4fed7a2fc2af196b5f9755c765c9bbc87e5fc089bdc9e8384ce9fe88e3edce4"
+      "pdf_bytes": 201675,
+      "pdf_sha256": "8e73b095f5450d9e2986f80cf6b7e26330f36b3cd721a2fac5ec0bb83373d50b"
     },
     {
-      "title": "Zero-Overhead Isometry-Preserving Search via O",
+      "title": "Zero-Overhead Isometry-Preserving Search via O(D) Rotation Invariance of Euclidean Ball Bounds",
       "abstract": "When offloading large vector indices to semi-trusted servers, standard symmetric encryption prevents geometric pruning, while fully homomorphic encryption incurs prohibitive latency. We analyze XENO-BLIND-ISOMETRY, applying a secret orthogonal rotation R O to transform all…",
       "category": "XENO papers",
       "pdf": "xeno/XENO-BLIND-ISOMETRY.pdf",
       "markdown": "xeno/XENO-BLIND-ISOMETRY.md",
-      "pdf_bytes": 61162,
-      "pdf_sha256": "6ef2aa3981a0db87d4185a04bacea59b41004605cf2f854187dfce2bffd3f895"
+      "pdf_bytes": 61464,
+      "pdf_sha256": "41081bd11c5380d4fe0ef4ce90bf2493f794dc1e5af97c163273a5c3018398ed"
     },
     {
       "title": "Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual Inference",
@@ -42,8 +42,8 @@
       "category": "XENO papers",
       "pdf": "xeno/XENO-CAUSAL-RUNG3ANMORE.pdf",
       "markdown": "xeno/XENO-CAUSAL-RUNG3ANMORE.md",
-      "pdf_bytes": 203982,
-      "pdf_sha256": "74eb1a38262be256385275af03ac7e82907f8a940ae28f428d8b86747f8df7c1"
+      "pdf_bytes": 205305,
+      "pdf_sha256": "58540c7058e77eefbe36fc5fba617097e63bc383807713f0c057208c1defa1c4"
     },
     {
       "title": "Privacy-Bounded Exponential Mechanism Sampling via Adaptive-Cutoff BVH Pruning",
@@ -51,8 +51,8 @@
       "category": "XENO papers",
       "pdf": "xeno/XENO-DP-ORACLE.pdf",
       "markdown": "xeno/XENO-DP-ORACLE.md",
-      "pdf_bytes": 191482,
-      "pdf_sha256": "85f5693264d7a212a2f44e8ad2d5aed3b993b46d69685c132035f1f202b41324"
+      "pdf_bytes": 192836,
+      "pdf_sha256": "f694329f0a31289f015986f7501cff01a4d206cbd5f520612d873c5c90d64b34"
     },
     {
       "title": "Feature-Localized Kuramoto Mean-Field Dynamics in High Dimensions via Isometric Dual BVH Pruning (XENO-FMM-64D)",
@@ -60,8 +60,8 @@
       "category": "XENO papers",
       "pdf": "xeno/XENO-FMM-64D.pdf",
       "markdown": "xeno/XENO-FMM-64D.md",
-      "pdf_bytes": 133434,
-      "pdf_sha256": "3a2e7d4858ad4b9ab297d6b4cbe7e04d62c24b09eb681dad1b8adedc1e9f4df4"
+      "pdf_bytes": 134185,
+      "pdf_sha256": "ddc9f386b7afe1de882117828e569a2e9ba8efa9358b45551345cc4993fb359f"
     },
     {
       "title": "Orientation-Gauge Spectral Inversion and Quasi-Isospectral Ambiguity Quantification for Planar Membranes",
@@ -69,8 +69,8 @@
       "category": "XENO papers",
       "pdf": "xeno/XENO-HEAR-THE-DRUM.pdf",
       "markdown": "xeno/XENO-HEAR-THE-DRUM.md",
-      "pdf_bytes": 67423,
-      "pdf_sha256": "46ada5d6298ab10b67f3289622067dfacf362db1c85cc1e199a4a77041b602cf"
+      "pdf_bytes": 67884,
+      "pdf_sha256": "a6694a7ec391f35317cae3608fbe77a5aa9b971026bb044b575e4b421005f140"
     },
     {
       "title": "Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths",
@@ -78,8 +78,8 @@
       "category": "XENO papers",
       "pdf": "xeno/XENO-HESTON-COV.pdf",
       "markdown": "xeno/XENO-HESTON-COV.md",
-      "pdf_bytes": 122456,
-      "pdf_sha256": "f25504bd638377e2d360a23aee0dcbb0fd40d11dc0b146fcdb9b03237538bd7e"
+      "pdf_bytes": 123499,
+      "pdf_sha256": "67fc1f56c4d00bce73181034101af5522b1e17008ea6335b7dc297147a1950dd"
     },
     {
       "title": "Sub-Millisecond Orbital Conjunction Screening Across 1M Keplerian Trajectories via Isometric Dual BVH",
@@ -87,17 +87,17 @@
       "category": "XENO papers",
       "pdf": "xeno/XENO-KESSLER-ORBIT.pdf",
       "markdown": "xeno/XENO-KESSLER-ORBIT.md",
-      "pdf_bytes": 50591,
-      "pdf_sha256": "a54a56a09d04ee868d828dad4bf93b794b7c99ad60b0a0e6762b1661360a829b"
+      "pdf_bytes": 50814,
+      "pdf_sha256": "51ecdd619e31e09008a73e691fea69656c88bdc287895c0b824c72588e1af94b"
     },
     {
-      "title": "XENO KNOT B3",
+      "title": "Z-Invariant Fibonacci Anyon (B3) Braid Compiling and Dinkelbach Length Compression over 1M Braids",
       "abstract": "In topological quantum computation with Fibonacci anyons, braiding three quasiparticles in the braid group B B executes S U gates governed by golden-ratio F F • and R R -matrices, requiring long braid words to approximate non-topological gates such as the T T -gate [1]. We…",
       "category": "XENO papers",
       "pdf": "xeno/XENO-KNOT-B3.pdf",
       "markdown": "xeno/XENO-KNOT-B3.md",
-      "pdf_bytes": 54686,
-      "pdf_sha256": "b0a8c0c059d74ff70313bee865293998f814d7b1ff109a7e400fd8dbf085470c"
+      "pdf_bytes": 55018,
+      "pdf_sha256": "d40915438c72413b9947591a467174f078a29af25e6a7a913daae56e7160f3dd"
     },
     {
       "title": "Fractional Yield Optimization and Certified Knockout Pruning over 1M Steady-State Metabolic Flux Modes",
@@ -105,8 +105,8 @@
       "category": "XENO papers",
       "pdf": "xeno/XENO-METABOLIC-FBA.pdf",
       "markdown": "xeno/XENO-METABOLIC-FBA.md",
-      "pdf_bytes": 89127,
-      "pdf_sha256": "ad31e319eb89d6ad042e3c9ea5942585fd53eee715d1034556e67af71dc43027"
+      "pdf_bytes": 89756,
+      "pdf_sha256": "1eaea2c825842e1c2df49e8ddbb4bb6f1466e023e69d0fbc9a250eac418a9f5a"
     },
     {
       "title": "Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding",
@@ -114,8 +114,8 @@
       "category": "XENO papers",
       "pdf": "xeno/XENO-MPPI.pdf",
       "markdown": "xeno/XENO-MPPI.md",
-      "pdf_bytes": 315720,
-      "pdf_sha256": "ac9d27a291b598b3497075ca8c9fe03a421c93d591528bb9c1a9be47cff74427"
+      "pdf_bytes": 318033,
+      "pdf_sha256": "9a8f64f13fbf03d4ecfd7b5fa07e8642c50b7fd846744b1371ffbae32006f668"
     },
     {
       "title": "Fast Local Intrinsic Dimension Estimation and Out-of-Distribution Detection via Dual-Scale Gaussian Partition Functions",
@@ -132,8 +132,8 @@
       "category": "XENO papers",
       "pdf": "xeno/XENO-SCHR%C3%96DINGER-FLOW.pdf",
       "markdown": "xeno/XENO-SCHR%C3%96DINGER-FLOW.md",
-      "pdf_bytes": 318046,
-      "pdf_sha256": "48c78e4f9ce11137bcb8753129b66e9c0ca2e442521eeea10b87bd49e9f63d2a"
+      "pdf_bytes": 319511,
+      "pdf_sha256": "12121e29523a2629781f731445d37e22b60dff44e587304f3256fa0c2f5cb51b"
     },
     {
       "title": "Pointwise Thermodynamic Rate-Distortion Evaluation via Single-Pass Boltzmann Partitioning",
@@ -141,8 +141,8 @@
       "category": "XENO papers",
       "pdf": "xeno/XENO-SHANNON-RD.pdf",
       "markdown": "xeno/XENO-SHANNON-RD.md",
-      "pdf_bytes": 78924,
-      "pdf_sha256": "8f7ffad0a6948250ca58d15d8a9aa641e83182c11022d7582e3b94f9869d3e30"
+      "pdf_bytes": 79428,
+      "pdf_sha256": "ebe3c08ce59adfabe29c7fc8d1842f67fa10318d3600e8a74f43af499eb5497d"
     },
     {
       "title": "Zero-Backpropagation LoRA Weight Synthesis from Noisy Calibration Probes via Isometric Dual BVH",
@@ -150,8 +150,8 @@
       "category": "XENO papers",
       "pdf": "xeno/XENO-SYNAPSE-LORA.pdf",
       "markdown": "xeno/XENO-SYNAPSE-LORA.md",
-      "pdf_bytes": 51889,
-      "pdf_sha256": "67272ea3cc569c6f84b2b557e5929b713a3e891f929730ee5b095b4cd71d2434"
+      "pdf_bytes": 52206,
+      "pdf_sha256": "c5fc11e36d71f542de101b709eb3bea0f16fc057126141a8e3ee58479a88800a"
     },
     {
       "title": "Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables",
@@ -159,8 +159,8 @@
       "category": "XPv4 — exact evaluation",
       "pdf": "xeno/XPv4-EXACT-FACTORIZED-EVALUATION.pdf",
       "markdown": "xeno/XPv4-EXACT-FACTORIZED-EVALUATION.md",
-      "pdf_bytes": 601160,
-      "pdf_sha256": "673eaf00b04729cc5287815453e95d67c5e2e20f829146298d27f66848b7b36f",
+      "pdf_bytes": 604962,
+      "pdf_sha256": "f1b87c6708fde136496ca0402e7176c28b49c50dc03847050b921b4deb587373",
       "aliases": [
         "xeno/XPv4.pdf"
       ]
@@ -171,8 +171,8 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/Anchor-Conditioned%203D%20Protein%20Loop%20Inpai.pdf",
       "markdown": "xeno/Anchor-Conditioned%203D%20Protein%20Loop%20Inpai.md",
-      "pdf_bytes": 47773,
-      "pdf_sha256": "4c48ea75be8c2f09c9e120d4ad12fec70a10936315f50209d2922b203ed19d01"
+      "pdf_bytes": 48020,
+      "pdf_sha256": "91eab9a96de9791bd94903d96a712ed1472c877ef75437833d220ec16e522d68"
     },
     {
       "title": "Arbitrary-Subset Marginalization over 1M-Entry Joint Manifolds via Sign-Safe Active-Mask AABB-L2 Pruning",
@@ -180,8 +180,8 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/Arbitrary-Subset%20Marginalization%20over%201M.pdf",
       "markdown": "xeno/Arbitrary-Subset%20Marginalization%20over%201M.md",
-      "pdf_bytes": 156584,
-      "pdf_sha256": "ae7c8e40bbc7813fa33bf760883680d54b260655e2c7c5f93247de3b8bc13e81"
+      "pdf_bytes": 157552,
+      "pdf_sha256": "6a6de804174b9ebedbb9c01f41344aa87f9dda19d5222c22dd88178f3cde413a"
     },
     {
       "title": "Genome-Scale CRISPR-Cas9 Off-Target Partition Functions and Single-SNP Allelic Discrimination via Exact Dual BVH",
@@ -189,8 +189,8 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/CRISPR.pdf",
       "markdown": "xeno/CRISPR.md",
-      "pdf_bytes": 98163,
-      "pdf_sha256": "0ebe1429caeef3a501ef037a93d7ed38a7bb8246753c8d9e6d64ea3c10636cc1"
+      "pdf_bytes": 98912,
+      "pdf_sha256": "764b27a0b9eb9b2363b7804dd2f5bfb85f258897326090cde9db3c6b17b235d0"
     },
     {
       "title": "Compact Random-Fourier Neural Networks via 1M-Candidate Greedy OMP Grafting",
@@ -198,8 +198,8 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/Compact%20Random-Fourier%20Neural%20Networks%20v.pdf",
       "markdown": "xeno/Compact%20Random-Fourier%20Neural%20Networks%20v.md",
-      "pdf_bytes": 42472,
-      "pdf_sha256": "8788050cfc4e5568e49c69c425c0edac7653d09362ef6d179b088574d5c08cc9"
+      "pdf_bytes": 42705,
+      "pdf_sha256": "0d72c9d29efc85e6be0cb89a017bb13e7176c1d3898c04024ab9cb6eaafbb1cb"
     },
     {
       "title": "Data-Driven Subgrid-Scale LES Turbulence Closure at 0.36 ms via Isometric Kernel Regression over 1M Eddy Patches",
@@ -207,35 +207,35 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/Data-Driven%20Subgrid-Scale%20LES%20Turbulence.pdf",
       "markdown": "xeno/Data-Driven%20Subgrid-Scale%20LES%20Turbulence.md",
-      "pdf_bytes": 109933,
-      "pdf_sha256": "e1ca9c25880b69862b91f83c6abf3c248829e15153ad0cc61963534ef8272ef2"
+      "pdf_bytes": 110656,
+      "pdf_sha256": "6e3b32fe419fbacfab7966271518a2ee2013728e92be4ae1a7ffe48a154d494b"
     },
     {
-      "title": "Exact 40-Qubit Bounded-Cut Spin-Glass Ground States and Partition Functions (",
+      "title": "Exact 40-Qubit Bounded-Cut Spin-Glass Ground States and Partition Functions via 4-Level Kronecker Dual Bounds",
       "abstract": "Enumerating states of a 40-qubit Ising spin glass exceeds RAM capacity by orders of magnitude. For Hamiltonians partitioned into two 20-qubit halves ( M states each) coupled across a bounded interface of D cut D cut boundary spins— E a , b E A a E B b Φ A a , Ψ B b A B A B",
       "category": "Applied & domain papers",
       "pdf": "xeno/Exact%2040-Qubit%20Bounded-Cut%20Spin-Glass%20Gr.pdf",
       "markdown": "xeno/Exact%2040-Qubit%20Bounded-Cut%20Spin-Glass%20Gr.md",
-      "pdf_bytes": 69546,
-      "pdf_sha256": "a2fdd15f814f1f5d54ef430bf156bf3cb39c94a1e068b8741c0bd206eaf229a0"
+      "pdf_bytes": 70025,
+      "pdf_sha256": "3c9eb7ed4b054fca2179e8f712289be4e88bbd24d6962953a1ddc12af1006eee"
     },
     {
-      "title": "Exact Bound-Pruned Transfer-Tensor Contraction over",
+      "title": "Exact Bound-Pruned Transfer-Tensor Contraction over Weakly-Coupled Modular Spin States",
       "abstract": "For 1D modular chains of L coupled 16-qubit blocks ( ≈ total states) interacting via rank- D b D b boundary couplings Φ I s I , Ψ I s I I I bounded by I Φ I , Ψ I I C max I ,Ψ max",
       "category": "Applied & domain papers",
       "pdf": "xeno/Exact%20Bound-Pruned%20Transfer-Tensor%20Contr.pdf",
       "markdown": "xeno/Exact%20Bound-Pruned%20Transfer-Tensor%20Contr.md",
-      "pdf_bytes": 72408,
-      "pdf_sha256": "4fe43ded806e29d314a5a2739944f5ef05671e01dec626d31eae0c99a17310d4"
+      "pdf_bytes": 72984,
+      "pdf_sha256": "d6b3da367362f4799289402c847da514d0343003e39bc6a416a1c8c4df3ba0b4"
     },
     {
-      "title": "Exact Continuous-Query Retrieval over 100M 64-Bit Bipolar Vectors in 768 MiB via Dual Bitmask ∩ ∩ Weighted Hamming Bounds",
+      "title": "Exact Continuous-Query Retrieval over 100M 64-Bit Bipolar Vectors in 768 MiB via Dual Bitmask ∩ Weighted Hamming Bounds",
       "abstract": "Binary hashing (e.g., SimHash [1]) compresses 64D embeddings into 8-byte signatures (768 MiB for 100.66M vectors), yet exact asymmetric scoring against continuous floating-point queries Q R typically requires scanning all N N entries. We present XENO-100M-BITBUCKET, organizing N…",
       "category": "Applied & domain papers",
       "pdf": "xeno/Exact%20Continuous-Query%20Retrieval%20over%20100M.pdf",
       "markdown": "xeno/Exact%20Continuous-Query%20Retrieval%20over%20100M.md",
-      "pdf_bytes": 71778,
-      "pdf_sha256": "1ad5d83e5aa51efea3e9717515887d526b1cab850cfd7701c8858ef3de1385b7"
+      "pdf_bytes": 72264,
+      "pdf_sha256": "6b272db45d2f27a2cbfeff3973adb1bc500113357905d041b8f489bed34254f8"
     },
     {
       "title": "Greedy Rank-1 Dictionary Pursuit for 3D Tensor CP Factorization over 1M Pre-Indexed Atoms",
@@ -243,8 +243,8 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/Greedy%20Rank-1%20Dictionary%20Pursuit%20for%203D%20Tensor%20CP%20Factorization%20over%201M%20Pre-Indexed%20Atoms.pdf",
       "markdown": "xeno/Greedy%20Rank-1%20Dictionary%20Pursuit%20for%203D%20Tensor%20CP%20Factorization%20over%201M%20Pre-Indexed%20Atoms.md",
-      "pdf_bytes": 60360,
-      "pdf_sha256": "8306ce5de09df9d69477a74cbfac0ca3faa2f08e75b65d8f850b2f4191eb2a08"
+      "pdf_bytes": 60692,
+      "pdf_sha256": "4c70ad6a5f9d737ac9969e30300d93b4fa4600970564ed3d922b08e78b4dd934"
     },
     {
       "title": "Sub-Millisecond Semantic Fingerprinting and Greedy L2 Residual Pursuit over 1M Symbolic ASTs",
@@ -252,8 +252,8 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/Program-Synth.pdf",
       "markdown": "xeno/Program-Synth.md",
-      "pdf_bytes": 112408,
-      "pdf_sha256": "3ae69fd9f1eb46d7dabf15408dcda0c9fc3f4d4f63685abe1fca480ba1ad64d4"
+      "pdf_bytes": 113230,
+      "pdf_sha256": "5df8cac5b204bbdd7b8629d9f01cd792d7d2923953d92e025e0555c7ed69ba2b"
     },
     {
       "title": "Deterministic Zero-Variance Radiance Gathering and Caustic Density Estimation over 1M Oriented Surfels",
@@ -261,17 +261,17 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/RADIANCE.pdf",
       "markdown": "xeno/RADIANCE.md",
-      "pdf_bytes": 110684,
-      "pdf_sha256": "770d034c86c4a0202f6909eb8ef04353ed2d2f72a5fd9bca38ad33feb2f4edd9"
+      "pdf_bytes": 111370,
+      "pdf_sha256": "9ef46c66fc1d73b339ddf004a2a086900c4a4f0e149a26146402264590d1d527"
     },
     {
-      "title": "Repulsive Partition-Function Ascent (",
+      "title": "Repulsive Partition-Function Ascent (x lnZ) for Hyperspherical Blind-Spot Discovery",
       "abstract": "Modern continuous Hopfield networks [1] descend the energy E x β ln Z β , x toward stored patterns via fixed-point updates x I E β K t xIE β t . Inverting the sign of the partition gradient yields repulsive anti-Hopfield ascent: x k Π S D x k η E β K t x k x S k",
       "category": "Applied & domain papers",
       "pdf": "xeno/Repulsive%20Partition-Function%20Ascent.pdf",
       "markdown": "xeno/Repulsive%20Partition-Function%20Ascent.md",
-      "pdf_bytes": 62868,
-      "pdf_sha256": "b2bafb3167c5faca8f029ea4af04857768f856096fd7da98bd46a76be1e54499"
+      "pdf_bytes": 63279,
+      "pdf_sha256": "0993993d5991d3494b2eb9fe61046b501396f4a63142f2ace74581873d682b62"
     },
     {
       "title": "Spectral Heat-Kernel Forensics for Detecting Cyclic Money-Laundering Rings Across 1M Transaction Subgraphs",
@@ -279,8 +279,8 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/Spectral%20Heat-Kernel%20Forensics%20for%20Detec.pdf",
       "markdown": "xeno/Spectral%20Heat-Kernel%20Forensics%20for%20Detec.md",
-      "pdf_bytes": 106993,
-      "pdf_sha256": "6386bb8d2e53468f5dcc5a05f60882e86dd257167dd4db5697ab769ceaf1aa48"
+      "pdf_bytes": 107697,
+      "pdf_sha256": "dfcfc17d9c4140cf84e6e9ca7ddc2d7d8bdcef1eaddb4c8786b5906bd1637c25"
     },
     {
       "title": "Sub-11 ms Exact Retrieval and Histogram Softmax over 1.074 Billion Residual-Quantized Vectors in 1 GiB RAM",
@@ -288,8 +288,8 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/Sub-11%20ms%20Exact%20Retrieval%20and%20Histogram%20Softmax%20over%201.074%20Billion%20Residual-Quantized%20Vectors%20in%201%20GiB%20RAM.pdf",
       "markdown": "xeno/Sub-11%20ms%20Exact%20Retrieval%20and%20Histogram%20Softmax%20over%201.074%20Billion%20Residual-Quantized%20Vectors%20in%201%20GiB%20RAM.md",
-      "pdf_bytes": 61080,
-      "pdf_sha256": "289e530750b865afae67f941f79f02d21f4f8ae0c520800921d051ce653ae407"
+      "pdf_bytes": 61352,
+      "pdf_sha256": "6105b582c41834d2873a6e4870884a37d20aa783b6d1b40d10d86c1f2e2cdce9"
     },
     {
       "title": "Sub-Millisecond Bayesian Hypocenter Inversion Under Sensor Dropouts via Active-Mask AABB-L2 Pruning",
@@ -297,8 +297,8 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/Sub-Millisecond%20Bayesian%20Hypocenter%20Inve.pdf",
       "markdown": "xeno/Sub-Millisecond%20Bayesian%20Hypocenter%20Inve.md",
-      "pdf_bytes": 120909,
-      "pdf_sha256": "d1a64d579a0419486df4326e8dd90b861fbefdf459a9987d38b97d1bb2f0bb0b"
+      "pdf_bytes": 121804,
+      "pdf_sha256": "8f720bac83da8cc854ca8a6aa25cdd53601eeb86cb4a818ebb67a17d1639d26b"
     },
     {
       "title": "XENO: Bit-Exact Exponent-Factored Arithmetic, Sub-Byte SIMD Unpacking, and L1-Resident Entropy Coding for BF16 Weights and Continuous Tensors",
@@ -306,8 +306,8 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/XENOTRUEPAPER.pdf",
       "markdown": "xeno/XENOTRUEPAPER.md",
-      "pdf_bytes": 447284,
-      "pdf_sha256": "ffcc04d61bdb42fc5907f2c3fbf86e8597d2f764f7d5415d42fa5ac923677881"
+      "pdf_bytes": 449667,
+      "pdf_sha256": "0f11eca9d7f23c846098bdf7546db292b251e704dbc14ee00d786eb436c2dc19"
     },
     {
       "title": "Zero-Epoch Local Kernel Ridge Regression and Non-Linear Classification via Dual-BVH Frontier Extraction",
@@ -315,8 +315,8 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/Zero-Epoch%20Local%20Kernel%20Ridge%20Regression.pdf",
       "markdown": "xeno/Zero-Epoch%20Local%20Kernel%20Ridge%20Regression.md",
-      "pdf_bytes": 64694,
-      "pdf_sha256": "2f2dc510ac34615bb6a5a3109b5c10a9487f33becc2fc43d5e3d3c120393798a"
+      "pdf_bytes": 64969,
+      "pdf_sha256": "1de649cf1ebfdf47872004130742fe47cba20d0fe2990d4b95df1cd425387c3a"
     },
     {
       "title": "Zero-MCMC Exoplanet Transmission Retrieval Under Saturated Detector Bands via Active-Mask Dual BVH",
@@ -324,8 +324,8 @@
       "category": "Applied & domain papers",
       "pdf": "xeno/Zero-MCMC%20Exoplanet%20Transmission%20Retriev.pdf",
       "markdown": "xeno/Zero-MCMC%20Exoplanet%20Transmission%20Retriev.md",
-      "pdf_bytes": 90019,
-      "pdf_sha256": "2fcadb2a42388415ef154a43a9be98b7eb1d88c5ece2c4b35a9d3f6b95f18256"
+      "pdf_bytes": 90559,
+      "pdf_sha256": "a73ee301c4720f863ef48a9ca5d3c0521fc6134e0ff232e6ed7b955b32b0d547"
     }
   ]
 }

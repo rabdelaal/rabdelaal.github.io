@@ -25,7 +25,32 @@ def clean(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+# Full titles recovered from each PDF's first page. The .md/.html exports cut
+# them at a line break (or lost inline math), so these stems would otherwise
+# show a truncated title. Every entry below is read straight off the PDF text;
+# the ambiguous math is resolved from the paper body when noted.
+CORRECTIONS = {
+    "Exact 40-Qubit Bounded-Cut Spin-Glass Gr":
+        "Exact 40-Qubit Bounded-Cut Spin-Glass Ground States and Partition Functions "
+        "via 4-Level Kronecker Dual Bounds",
+    "Exact Bound-Pruned Transfer-Tensor Contr":
+        "Exact Bound-Pruned Transfer-Tensor Contraction over Weakly-Coupled Modular Spin States",
+    "Repulsive Partition-Function Ascent":
+        "Repulsive Partition-Function Ascent (x lnZ) for Hyperspherical Blind-Spot Discovery",
+    "XENO-BLIND-ISOMETRY":
+        "Zero-Overhead Isometry-Preserving Search via O(D) Rotation Invariance of Euclidean Ball Bounds",
+    "XENO-KNOT-B3":
+        "Z-Invariant Fibonacci Anyon (B3) Braid Compiling and Dinkelbach Length Compression over 1M Braids",
+    # body: "bounded by the intersection of two exact algebraic upper bounds"
+    "Exact Continuous-Query Retrieval over 100M":
+        "Exact Continuous-Query Retrieval over 100M 64-Bit Bipolar Vectors in 768 MiB "
+        "via Dual Bitmask \u2229 Weighted Hamming Bounds",
+}
+
+
 def md_title(stem):
+    if stem in CORRECTIONS:
+        return CORRECTIONS[stem]
     p = os.path.join(SRC, stem + ".md")
     if os.path.exists(p):
         with open(p, encoding="utf-8", errors="replace") as fh:
