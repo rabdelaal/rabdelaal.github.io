@@ -14,14 +14,14 @@ body.v3 {
     --v-panel-2: #faf6ec;
     --v-ink: #17120d;
     --v-muted: #6b6152;
-    --v-faint: #9a8f7a;
+    --v-faint: #6f6452;
     --v-line: rgba(23, 18, 13, 0.16);
     --v-line-soft: rgba(23, 18, 13, 0.08);
     --v-accent: #b93a12;
     --v-accent-soft: rgba(185, 58, 18, 0.09);
     --v-accent-2: #14544f;
     --v-ok: #1d7a4f;
-    --v-warn: #a86a00;
+    --v-warn: #8a5700;
     --v-radius: 2px;
     --v-glow: none;
     --v-shadow: 0 1px 0 rgba(23, 18, 13, 0.05);
@@ -37,7 +37,7 @@ html[data-theme="dark"] body.v3 {
     --v-panel-2: #0e1620;
     --v-ink: #e6f0f8;
     --v-muted: #8ba0b5;
-    --v-faint: #566b80;
+    --v-faint: #93a7bd;
     --v-line: rgba(140, 190, 220, 0.16);
     --v-line-soft: rgba(140, 190, 220, 0.07);
     --v-accent: #35f0c0;

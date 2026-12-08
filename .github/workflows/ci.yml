@@ -19,10 +19,20 @@ jobs:
           node-version: '18'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Validate HTML
         run: npx html-validate "index.html" "calculator.html" "404.html" "blog/*.html" "papers/*.html"
+
+      - name: Check paper fetch targets
+        run: |
+          fail=0
+          for f in papers/*.html; do
+            for t in $(grep -oP "fetch\('\K[^']+" "$f"); do
+              test -f "papers/$t" || { echo "missing: papers/$t (from $f)"; fail=1; }
+            done
+          done
+          exit $fail
 
       - name: Link check (internal links)
         run: npx linkinator ./index.html --recurse --skip "https://"

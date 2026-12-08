@@ -3,7 +3,7 @@
 Personal site of Romain Abdel-Aal: COO of Levier IA, independent researcher and solution architect.
 Designed as a **preprint** — an editorial, print-inspired system (Fraunces · Spectral · IBM Plex Mono).
 Two palettes: dark cyberpunk by default, warm paper (oxide-red accent) via the theme toggle.
-No frameworks, no CDN scripts: vanilla HTML/CSS/JS.
+No frameworks: vanilla HTML/CSS/JS, scripts served locally.
 
 ## What's on the site
 
@@ -16,11 +16,19 @@ No frameworks, no CDN scripts: vanilla HTML/CSS/JS.
 - `blog/` — Lab Notes: short technical essays (`index.html` + 3 notes).
 - `papers/` — research papers: preprints and engineering reports as PDF, plus Markdown manuscripts
   (`*.md`) with lightweight HTML readers.
+- `papers/archive/` — unlinked preliminary manuscripts kept for the record (not peer-reviewed; see
+  `papers/archive/README.md` and `docs/full-md-quarantine.md`).
 - `papers/artifacts/` — downloadable OMEGA V11/V12 research artifacts (code, checkpoints, logs and
   SHA-256 manifests).
+- `docs/` — working documentation: artifact notes, research repositories, account synergies and the
+  `full.md` quarantine review. Publicly readable once deployed.
 - `404.html` — static not-found page (served automatically by GitHub Pages).
-- `calculator.html` — AI architecture cost calculator (client-side only).
+- `calculator.html` — AI architecture cost calculator (client-side only), linked from the footer.
 - `images/` — portrait.
+- `scripts/` · `styles/` — site JavaScript and the two stylesheets (`main.css` for readers/blog/
+  calculator, `v3.css` for the homepage).
+- Root files: `sitemap.xml`, `robots.txt`, `LLM.txt`, `humans.txt`, `AGENTS.md`, `package.json`,
+  `.htmlvalidate.json`, `.github/workflows/ci.yml`.
 
 ## Local preview
 
@@ -36,7 +44,7 @@ it client-side with the vendored `scripts/marked.min.js`.
 GitHub Actions validates HTML and internal links on every push/PR to `main`:
 
 ```bash
-npm install
+npm ci
 npm run ci:validate
 ```
 
