@@ -6,7 +6,9 @@ prefix. Idempotent: rerun after adding a PDF.
 
 usage: python scripts/build_xeno_corpus.py
 """
+import hashlib
 import html
+import json
 import os
 import re
 from urllib.parse import quote
@@ -61,6 +63,16 @@ def group_of(stem):
 def main():
     files = sorted(f for f in os.listdir(SRC)
                    if f.lower().endswith(".pdf") and not f.startswith("submission-roadmap"))
+    sha_seen, aliases, uniq = {}, {}, []
+    for f in files:
+        with open(os.path.join(SRC, f), "rb") as fh:
+            d = hashlib.sha256(fh.read()).hexdigest()
+        if d in sha_seen:
+            aliases.setdefault(sha_seen[d], []).append(f[:-4])
+            continue
+        sha_seen[d] = f[:-4]
+        uniq.append(f)
+    files = uniq
     groups = {}
     seen = {}
     for f in files:
@@ -151,6 +163,9 @@ def main():
     <input id="xsearch" type="search" placeholder="Filter by title or abstract\u2026" aria-label="Filter papers">
     <a href="https://github.com/bahira/bahira" target="_blank" rel="noopener">bahira \u2197</a>
     <a href="https://github.com/bahira/xeno-2765" target="_blank" rel="noopener">xeno-2765 \u2197</a>
+    <a href="xeno/manifest.json">manifest.json</a>
+    <a href="xeno/llms.txt">llms.txt</a>
+    <a href="xeno/agents.txt">agents.txt</a>
   </div>
   <p class="corpus-empty" id="xempty">No paper matches that filter.</p>
   {chr(10).join(cards)}
@@ -185,7 +200,89 @@ def main():
 '''
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write(page)
-    print(f"wrote {OUT}: {len(files)} papers in {len(groups)} groups")
+    write_agent_index(files, groups, order, aliases)
+    print(f"wrote {OUT}: {len(files)} papers in {len(groups)} groups"
+          + (f" ({sum(len(v) for v in aliases.values())} byte-identical duplicates merged)" if aliases else ""))
+
+
+SITE = "https://rabdelaal.github.io"
+REPOS = ["https://github.com/bahira/bahira", "https://github.com/bahira/xeno-2765"]
+
+
+def write_agent_index(files, groups, order, aliases=None):
+    aliases = aliases or {}
+    entries = []
+    for g in order:
+        for title, abstract, stem in groups.get(g, []):
+            pdf = os.path.join(SRC, stem + ".pdf")
+            with open(pdf, "rb") as fh:
+                digest = hashlib.sha256(fh.read()).hexdigest()
+            entry = {
+                "title": title,
+                "abstract": abstract,
+                "category": g,
+                "pdf": f"xeno/{quote(stem + '.pdf')}",
+                "markdown": f"xeno/{quote(stem + '.md')}",
+                "pdf_bytes": os.path.getsize(pdf),
+                "pdf_sha256": digest,
+            }
+            if stem in aliases:
+                entry["aliases"] = [f"xeno/{quote(a + '.pdf')}" for a in aliases[stem]]
+            entries.append(entry)
+
+    manifest = {
+        "corpus": "XENO",
+        "author": "Abdel-Aal Romain",
+        "overview": f"{SITE}/papers/xeno-corpus.html",
+        "repositories": REPOS,
+        "paper_count": len(entries),
+        "notes": "PDF is authoritative; some Markdown exports have a broken text encoding.",
+        "papers": entries,
+    }
+    with open(os.path.join(SRC, "manifest.json"), "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh, ensure_ascii=False, indent=2)
+
+    lines = [
+        "# XENO research corpus",
+        "",
+        f"> {len(entries)} manuscripts by Abdel-Aal Romain on bit-exact compression, bounded exact",
+        "> retrieval, compressed-domain systems and the mathematics behind them.",
+        "",
+        "Access:",
+        f"- HTML overview: {SITE}/papers/xeno-corpus.html",
+        f"- Machine manifest (title, abstract, pdf, markdown, sha256): {SITE}/papers/xeno/manifest.json",
+        f"- PDF: {SITE}/papers/xeno/<file>.pdf  |  Markdown: {SITE}/papers/xeno/<file>.md",
+        "- Source repositories: " + " , ".join(REPOS),
+        "",
+        "Conventions: the PDF is authoritative; the Markdown export may contain a broken text",
+        "encoding. Every PDF is listed in manifest.json with its sha256.",
+        "",
+    ]
+    for g in order:
+        if g not in groups:
+            continue
+        lines.append(f"## {g}")
+        lines.append("")
+        for title, abstract, stem in groups[g]:
+            lines.append(f"- [{title}]({SITE}/papers/xeno/{quote(stem + '.pdf')})"
+                         + (f": {abstract}" if abstract else ""))
+        lines.append("")
+    llms = "\n".join(lines)
+    with open(os.path.join(SRC, "llms.txt"), "w", encoding="utf-8") as fh:
+        fh.write(llms)
+
+    agents = llms + f"""
+## For agents
+
+- Prefer `manifest.json` for structured data; it is regenerated with the corpus.
+- PDF is the source of truth. If a Markdown file looks garbled, read the PDF instead.
+- Corrections and additions are welcome as pull requests against
+  https://github.com/rabdelaal/rabdelaal.github.io (see papers/CONTRIBUTING.md).
+- Do not edit files under papers/xeno/ by hand: rerun scripts/build_xeno_corpus.py
+  after changing the source PDFs, so the index, manifest and this file stay in sync.
+"""
+    with open(os.path.join(SRC, "agents.txt"), "w", encoding="utf-8") as fh:
+        fh.write(agents)
 
 
 if __name__ == "__main__":
