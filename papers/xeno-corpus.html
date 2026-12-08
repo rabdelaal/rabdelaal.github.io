@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XENO research corpus — Romain Abdel-Aal</title>
+<link rel="stylesheet" href="/styles/main.css">
+<link rel="icon" href="/images/profileromain.jpg" type="image/jpeg">
+<meta name="description" content="The XENO research corpus: 36 manuscripts on exact compression, bounded retrieval and compressed-domain systems.">
+<link rel="canonical" href="https://rabdelaal.github.io/papers/xeno-corpus.html">
+<style>
+  .corpus-wrap { max-width: 1100px; margin: 0 auto; padding: 0 var(--space-lg, 1.5rem) 5rem; }
+  .corpus-head { padding: 3rem 0 1.5rem; border-bottom: 1px solid rgba(128,128,128,.25); }
+  .corpus-head h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0 0 .5rem; }
+  .corpus-head p { max-width: 60ch; opacity: .75; margin: 0; }
+  .corpus-bar { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: 1.4rem 0 .5rem; }
+  .corpus-bar input { flex: 1 1 240px; padding: .6rem .9rem; border-radius: 8px; border: 1px solid rgba(128,128,128,.4); background: transparent; color: inherit; font: inherit; }
+  .corpus-bar a { font-size: .85rem; opacity: .8; }
+  .xgroup { margin: 2.4rem 0 .8rem; font-size: 1.15rem; letter-spacing: .02em; }
+  .xcount { font-size: .8rem; opacity: .55; font-weight: 400; }
+  .xgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .xcard { position: relative; border: 1px solid rgba(128,128,128,.25); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; transition: border-color .15s, transform .15s; }
+  .xcard:hover { border-color: rgba(180,60,40,.6); transform: translateY(-2px); }
+  .xtag { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; opacity: .55; }
+  .xcard h3 { margin: 0; font-size: 1.02rem; line-height: 1.3; }
+  .xcard h3 a { color: inherit; text-decoration: none; }
+  .xcard p { margin: 0; font-size: .86rem; line-height: 1.45; opacity: .72; }
+  .xlinks { display: flex; gap: 1rem; margin-top: auto; padding-top: .4rem; font-size: .8rem; }
+  .xlinks a { text-decoration: none; border-bottom: 1px solid rgba(180,60,40,.5); }
+  .corpus-empty { display: none; padding: 2rem 0; opacity: .6; }
+</style>
+</head>
+<body>
+<div class="bg-gradient"></div>
+<div class="bg-noise"></div>
+<header class="paper-header">
+  <div class="container">
+    <a href="/" aria-label="Go to homepage">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back
+    </a>
+    <nav style="display:flex;align-items:center;gap:var(--space-md);">
+      <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Toggle theme">◑</button>
+    </nav>
+  </div>
+</header>
+<main class="corpus-wrap">
+  <div class="corpus-head">
+    <h1>XENO research corpus</h1>
+    <p>36 manuscripts on bit-exact compression, bounded exact retrieval,
+    compressed-domain systems and the mathematics behind them. Sources and
+    implementations live in the <a href="https://github.com/bahira/bahira" target="_blank" rel="noopener">bahira</a>
+    and <a href="https://github.com/bahira/xeno-2765" target="_blank" rel="noopener">xeno-2765</a> repositories.</p>
+  </div>
+  <div class="corpus-bar">
+    <input id="xsearch" type="search" placeholder="Filter by title or abstract…" aria-label="Filter papers">
+    <a href="https://github.com/bahira/bahira" target="_blank" rel="noopener">bahira ↗</a>
+    <a href="https://github.com/bahira/xeno-2765" target="_blank" rel="noopener">xeno-2765 ↗</a>
+  </div>
+  <p class="corpus-empty" id="xempty">No paper matches that filter.</p>
+  <h2 class="xgroup">XENO papers <span class="xcount">16</span></h2>
+<article class="xcard" data-text="coarse-grained statistical phase-space atlas for 1m symplectic three-body gravitational encounters binary-single and three-body gravitational scattering exhibits fractal basin boundaries separating chaotic long-lived resonant capture from prompt hyperbolic ejection [1]. mapping statistical ejection probabilities and closest-approach distributions across impact parameters…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-3BODY-CHAOS.pdf" target="_blank" rel="noopener">Coarse-Grained Statistical Phase-Space Atlas for 1M Symplectic Three-Body Gravitational Encounters</a></h3>
+  <p>Binary-single and three-body gravitational scattering exhibits fractal basin boundaries separating chaotic long-lived resonant capture from prompt hyperbolic ejection [1]. Mapping statistical ejection probabilities and closest-approach distributions across impact parameters…</p>
+  <div class="xlinks"><a href="xeno/XENO-3BODY-CHAOS.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-3BODY-CHAOS.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="zero-rebuild acoustic intensity nulling via certified ball lower bounds and parametric dinkelbach focusing in focused ultrasound and phased-array wavefront synthesis through heterogeneous media, maximizing pressure at a target focus a a frequently produces collateral acoustic intensity at an adjacent sensitive organ b b . a naive linear ratio formulation using signed real pressure q…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-ACOUSTIC-SURGERY.pdf" target="_blank" rel="noopener">Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing</a></h3>
+  <p>In focused ultrasound and phased-array wavefront synthesis through heterogeneous media, maximizing pressure at a target focus A A frequently produces collateral acoustic intensity at an adjacent sensitive organ B B . A naive linear ratio formulation using signed real pressure Q…</p>
+  <div class="xlinks"><a href="xeno/XENO-ACOUSTIC-SURGERY.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-ACOUSTIC-SURGERY.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="zero-overhead isometry-preserving search via o when offloading large vector indices to semi-trusted servers, standard symmetric encryption prevents geometric pruning, while fully homomorphic encryption incurs prohibitive latency. we analyze xeno-blind-isometry, applying a secret orthogonal rotation r o to transform all…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-BLIND-ISOMETRY.pdf" target="_blank" rel="noopener">Zero-Overhead Isometry-Preserving Search via O</a></h3>
+  <p>When offloading large vector indices to semi-trusted servers, standard symmetric encryption prevents geometric pruning, while fully homomorphic encryption incurs prohibitive latency. We analyze XENO-BLIND-ISOMETRY, applying a secret orthogonal rotation R O to transform all…</p>
+  <div class="xlinks"><a href="xeno/XENO-BLIND-ISOMETRY.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-BLIND-ISOMETRY.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="exact 1m-entry non-parametric kernel memory, symbolic fhrr cleanup, and amortized pearl rung-3 counterfactual inference three distinct pillars of intelligent systems—non-parametric mixture memories, vector symbolic architectures (vsas), and structural causal model (scm) counterfactual reasoning—share a common computational bottleneck at n scale: evaluating exact softmax or argmax queries across n…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-CAUSAL-RUNG3ANMORE.pdf" target="_blank" rel="noopener">Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual Inference</a></h3>
+  <p>Three distinct pillars of intelligent systems—non-parametric mixture memories, Vector Symbolic Architectures (VSAs), and Structural Causal Model (SCM) counterfactual reasoning—share a common computational bottleneck at N scale: evaluating exact Softmax or argmax queries across N…</p>
+  <div class="xlinks"><a href="xeno/XENO-CAUSAL-RUNG3ANMORE.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-CAUSAL-RUNG3ANMORE.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="privacy-bounded exponential mechanism sampling via adaptive-cutoff bvh pruning the mcsherry-talwar exponential mechanism [1] achieves i i -differential privacy ( i i -dp) over a discrete candidate set k t t n t of utility u d , t q , k t t (sensitivity ∆ u ∆u ) by sampling one item t ∗ t ∗ with probability ∝ exp i ∆ u q , k t i t . a common implementation…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-DP-ORACLE.pdf" target="_blank" rel="noopener">Privacy-Bounded Exponential Mechanism Sampling via Adaptive-Cutoff BVH Pruning</a></h3>
+  <p>The McSherry-Talwar Exponential Mechanism [1] achieves I I -differential privacy ( I I -DP) over a discrete candidate set K t t N t of utility u D , t Q , K t t (sensitivity ∆ u ∆u ) by sampling one item t ∗ t ∗ with probability ∝ exp I ∆ u Q , K t I t . A common implementation…</p>
+  <div class="xlinks"><a href="xeno/XENO-DP-ORACLE.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-DP-ORACLE.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="feature-localized kuramoto mean-field dynamics in high dimensions via isometric dual bvh pruning (xeno-fmm-64d) classical all-to-all kuramoto synchronization reduces trivially to cost per timestep via the global complex order parameter. however, when phase oscillators interact through a localized gaussian kernel in a high-dimensional feature space ( , ), evaluating the local mean field…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-FMM-64D.pdf" target="_blank" rel="noopener">Feature-Localized Kuramoto Mean-Field Dynamics in High Dimensions via Isometric Dual BVH Pruning (XENO-FMM-64D)</a></h3>
+  <p>Classical all-to-all Kuramoto synchronization reduces trivially to cost per timestep via the global complex order parameter. However, when phase oscillators interact through a localized Gaussian kernel in a high-dimensional feature space ( , ), evaluating the local mean field…</p>
+  <div class="xlinks"><a href="xeno/XENO-FMM-64D.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-FMM-64D.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="orientation-gauge spectral inversion and quasi-isospectral ambiguity quantification for planar membranes mark kac&#x27;s classic inverse spectral problem (&quot;can one hear the shape of a drum?&quot;) [1]—later answered negatively in general by gordon, webb, and wolpert [2]—asks to what extent a planar domain&#x27;s boundary can be inferred from its dirichlet laplacian eigenvalues λ , , λ m m . we…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-HEAR-THE-DRUM.pdf" target="_blank" rel="noopener">Orientation-Gauge Spectral Inversion and Quasi-Isospectral Ambiguity Quantification for Planar Membranes</a></h3>
+  <p>Mark Kac&#x27;s classic inverse spectral problem (&quot;Can one hear the shape of a drum?&quot;) [1]—later answered negatively in general by Gordon, Webb, and Wolpert [2]—asks to what extent a planar domain&#x27;s boundary can be inferred from its Dirichlet Laplacian eigenvalues λ , , λ M M . We…</p>
+  <div class="xlinks"><a href="xeno/XENO-HEAR-THE-DRUM.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-HEAR-THE-DRUM.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="kernel-smoothed path-dependent heston option pricing and single-pass covariance greeks over 1m simulated paths pricing path-dependent exotic derivatives (asian and barrier options) and computing their hedging sensitivities ( ∆ ∆ ) under heston&#x27;s stochastic volatility model [1] typically requires simulating hundreds of thousands of fresh monte carlo trajectories per quote—and…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-HESTON-COV.pdf" target="_blank" rel="noopener">Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths</a></h3>
+  <p>Pricing path-dependent exotic derivatives (Asian and barrier options) and computing their hedging sensitivities ( ∆ ∆ ) under Heston&#x27;s stochastic volatility model [1] typically requires simulating hundreds of thousands of fresh Monte Carlo trajectories per quote—and…</p>
+  <div class="xlinks"><a href="xeno/XENO-HESTON-COV.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-HESTON-COV.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="sub-millisecond orbital conjunction screening across 1m keplerian trajectories via isometric dual bvh preventing collisional cascades in low earth orbit (the kessler syndrome [1]) requires screening active spacecraft ephemerides against hundreds of thousands of tracked debris fragments over multi-epoch lookahead windows. we present xeno-kessler-orbit, propagating n keplerian 3d…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-KESSLER-ORBIT.pdf" target="_blank" rel="noopener">Sub-Millisecond Orbital Conjunction Screening Across 1M Keplerian Trajectories via Isometric Dual BVH</a></h3>
+  <p>Preventing collisional cascades in Low Earth Orbit (the Kessler syndrome [1]) requires screening active spacecraft ephemerides against hundreds of thousands of tracked debris fragments over multi-epoch lookahead windows. We present XENO-KESSLER-ORBIT, propagating N Keplerian 3D…</p>
+  <div class="xlinks"><a href="xeno/XENO-KESSLER-ORBIT.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-KESSLER-ORBIT.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="xeno knot b3 in topological quantum computation with fibonacci anyons, braiding three quasiparticles in the braid group b b executes s u gates governed by golden-ratio f f • and r r -matrices, requiring long braid words to approximate non-topological gates such as the t t -gate [1]. we…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-KNOT-B3.pdf" target="_blank" rel="noopener">XENO KNOT B3</a></h3>
+  <p>In topological quantum computation with Fibonacci anyons, braiding three quasiparticles in the braid group B B executes S U gates governed by golden-ratio F F • and R R -matrices, requiring long braid words to approximate non-topological gates such as the T T -gate [1]. We…</p>
+  <div class="xlinks"><a href="xeno/XENO-KNOT-B3.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-KNOT-B3.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="fractional yield optimization and certified knockout pruning over 1m steady-state metabolic flux modes flux balance analysis (fba) identifies steady-state metabolic flux distributions v satisfying s v [1]. while standard linear objectives (e.g., maximal biomass or single-product yield) are solved rapidly to global optimality by linear programming (lp), maximizing non-linear…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-METABOLIC-FBA.pdf" target="_blank" rel="noopener">Fractional Yield Optimization and Certified Knockout Pruning over 1M Steady-State Metabolic Flux Modes</a></h3>
+  <p>Flux Balance Analysis (FBA) identifies steady-state metabolic flux distributions v satisfying S v [1]. While standard linear objectives (e.g., maximal biomass or single-product yield) are solved rapidly to global optimality by Linear Programming (LP), maximizing non-linear…</p>
+  <div class="xlinks"><a href="xeno/XENO-METABOLIC-FBA.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-METABOLIC-FBA.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="kilohertz closed-loop path-integral control over 1m pre-integrated rollouts via isometric advantage embedding model predictive path integral (mppi) control solves nonlinear stochastic optimal control problems without linearization by evaluating boltzmann-weighted expectations over sampled forward rollouts. however, online trajectory integration limits real-time gpu implementations to a…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-MPPI.pdf" target="_blank" rel="noopener">Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding</a></h3>
+  <p>Model Predictive Path Integral (MPPI) control solves nonlinear stochastic optimal control problems without linearization by evaluating Boltzmann-weighted expectations over sampled forward rollouts. However, online trajectory integration limits real-time GPU implementations to a…</p>
+  <div class="xlinks"><a href="xeno/XENO-MPPI.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-MPPI.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="fast local intrinsic dimension estimation and out-of-distribution detection via dual-scale gaussian partition functions estimating the local intrinsic dimension (lid) of high-dimensional point clouds is central to manifold learning, generative model evaluation, and out-of-distribution (ood) detection. classical nearest-neighbor estimators such as levina-bickel mle [1] and grassberger-procaccia…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-RICCI-DIMENSION.pdf" target="_blank" rel="noopener">Fast Local Intrinsic Dimension Estimation and Out-of-Distribution Detection via Dual-Scale Gaussian Partition Functions</a></h3>
+  <p>Estimating the local intrinsic dimension (LID) of high-dimensional point clouds is central to manifold learning, generative model evaluation, and out-of-distribution (OOD) detection. Classical nearest-neighbor estimators such as Levina-Bickel MLE [1] and Grassberger-Procaccia…</p>
+  <div class="xlinks"><a href="xeno/XENO-RICCI-DIMENSION.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-RICCI-DIMENSION.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="exact empirical score evaluation and thermodynamic memorization auditing for diffusion models at 1m-sample scale score-based generative models train billion-parameter neural networks to approximate the empirical score of a noise-perturbed training distribution. yet as shown in recent analyses of closed-form diffusion and neural memorization, the exact empirical tweedie denoiser over…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-SCHR%C3%96DINGER-FLOW.pdf" target="_blank" rel="noopener">Exact Empirical Score Evaluation and Thermodynamic Memorization Auditing for Diffusion Models at 1M-Sample Scale</a></h3>
+  <p>Score-based generative models train billion-parameter neural networks to approximate the empirical score of a noise-perturbed training distribution. Yet as shown in recent analyses of closed-form diffusion and neural memorization, the exact empirical Tweedie denoiser over…</p>
+  <div class="xlinks"><a href="xeno/XENO-SCHR%C3%96DINGER-FLOW.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-SCHR%C3%96DINGER-FLOW.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="pointwise thermodynamic rate-distortion evaluation via single-pass boltzmann partitioning evaluating empirical rate-distortion tradeoffs r d across massive codebooks traditionally requires computing full n n -way distortion tables across sweeping lagrange multipliers β β . using xpv4&#x27;s isometric euclidean o o operator ( γ , ln z β β score β s β lnz(β)=βiscorei β ),…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-SHANNON-RD.pdf" target="_blank" rel="noopener">Pointwise Thermodynamic Rate-Distortion Evaluation via Single-Pass Boltzmann Partitioning</a></h3>
+  <p>Evaluating empirical Rate-Distortion tradeoffs R D across massive codebooks traditionally requires computing full N N -way distortion tables across sweeping Lagrange multipliers β β . Using XPv4&#x27;s isometric Euclidean O O operator ( γ , ln Z β β Score β S β lnZ(β)=βIScoreI β ),…</p>
+  <div class="xlinks"><a href="xeno/XENO-SHANNON-RD.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-SHANNON-RD.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="zero-backpropagation lora weight synthesis from noisy calibration probes via isometric dual bvh adapting a neural weight matrix from a handful of noisy observations ( shots) via gradient descent from scratch suffers severe underdetermination whenever support probes span only a low-rank subspace of the input space, leaving orthogonal dimensions unadapted. we evaluate…">
+  <div class="xtag">XENO</div>
+  <h3><a href="xeno/XENO-SYNAPSE-LORA.pdf" target="_blank" rel="noopener">Zero-Backpropagation LoRA Weight Synthesis from Noisy Calibration Probes via Isometric Dual BVH</a></h3>
+  <p>Adapting a neural weight matrix from a handful of noisy observations ( shots) via gradient descent from scratch suffers severe underdetermination whenever support probes span only a low-rank subspace of the input space, leaving orthogonal dimensions unadapted. We evaluate…</p>
+  <div class="xlinks"><a href="xeno/XENO-SYNAPSE-LORA.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENO-SYNAPSE-LORA.md">Markdown</a></div>
+</article>
+<h2 class="xgroup">XPv4 — exact evaluation <span class="xcount">2</span></h2>
+<article class="xcard" data-text="évaluation exacte de fonctions de partition sur des espaces d&#x27;états non matérialisables (xpv4-exact-factorized-evaluation) de nombreux objets combinatoires sont trop grands pour être énumérés ( états), mais admettent une description implicite comme produit ou somme structurée de petits facteurs. nous décrivons xpv4, un cadre de branch-and-bound (bb) qui calcule le minimum, la fonction de partition,…">
+  <div class="xtag">XPv4</div>
+  <h3><a href="xeno/XPv4-EXACT-FACTORIZED-EVALUATION.pdf" target="_blank" rel="noopener">Évaluation exacte de fonctions de partition sur des espaces d&#x27;états non matérialisables (XPv4-EXACT-FACTORIZED-EVALUATION)</a></h3>
+  <p>De nombreux objets combinatoires sont trop grands pour être énumérés ( états), mais admettent une description implicite comme produit ou somme structurée de petits facteurs. Nous décrivons XPv4, un cadre de branch-and-bound (BB) qui calcule le minimum, la fonction de partition,…</p>
+  <div class="xlinks"><a href="xeno/XPv4-EXACT-FACTORIZED-EVALUATION.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XPv4-EXACT-FACTORIZED-EVALUATION.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="évaluation exacte de fonctions de partition sur des espaces d&#x27;états non matérialisables (xpv4) de nombreux objets combinatoires sont trop grands pour être énumérés ( états), mais admettent une description implicite comme produit ou somme structurée de petits facteurs. nous décrivons xpv4, un cadre de branch-and-bound (bb) qui calcule le minimum, la fonction de partition,…">
+  <div class="xtag">XPv4</div>
+  <h3><a href="xeno/XPv4.pdf" target="_blank" rel="noopener">Évaluation exacte de fonctions de partition sur des espaces d&#x27;états non matérialisables (XPv4)</a></h3>
+  <p>De nombreux objets combinatoires sont trop grands pour être énumérés ( états), mais admettent une description implicite comme produit ou somme structurée de petits facteurs. Nous décrivons XPv4, un cadre de branch-and-bound (BB) qui calcule le minimum, la fonction de partition,…</p>
+  <div class="xlinks"><a href="xeno/XPv4.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XPv4.md">Markdown</a></div>
+</article>
+<h2 class="xgroup">Applied &amp; domain papers <span class="xcount">18</span></h2>
+<article class="xcard" data-text="anchor-conditioned 3d protein loop inpainting in 1.63 ms across 1m backbone conformations in protein structure determination and modeling, flexible surface loops frequently lack clear electron density while flanking n- and c-terminal anchor residues remain well-resolved. database loop modeling methods such as fread [1] search structural fragment libraries using…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Anchor-Conditioned%203D%20Protein%20Loop%20Inpai.pdf" target="_blank" rel="noopener">Anchor-Conditioned 3D Protein Loop Inpainting in 1.63 ms Across 1M Backbone Conformations</a></h3>
+  <p>In protein structure determination and modeling, flexible surface loops frequently lack clear electron density while flanking N- and C-terminal anchor residues remain well-resolved. Database loop modeling methods such as FREAD [1] search structural fragment libraries using…</p>
+  <div class="xlinks"><a href="xeno/Anchor-Conditioned%203D%20Protein%20Loop%20Inpai.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Anchor-Conditioned%203D%20Protein%20Loop%20Inpai.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="arbitrary-subset marginalization over 1m-entry joint manifolds via sign-safe active-mask aabb-l2 pruning real-world inference frequently requires conditioning a high-dimensional joint distribution on an arbitrary, dynamically changing subset of observed variables s ⊆ , , d —such as asynchronous robotics sensors or heavily occluded graphical models—without rebuilding the spatial…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Arbitrary-Subset%20Marginalization%20over%201M.pdf" target="_blank" rel="noopener">Arbitrary-Subset Marginalization over 1M-Entry Joint Manifolds via Sign-Safe Active-Mask AABB-L2 Pruning</a></h3>
+  <p>Real-world inference frequently requires conditioning a high-dimensional joint distribution on an arbitrary, dynamically changing subset of observed variables S ⊆ , , D —such as asynchronous robotics sensors or heavily occluded graphical models—without rebuilding the spatial…</p>
+  <div class="xlinks"><a href="xeno/Arbitrary-Subset%20Marginalization%20over%201M.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Arbitrary-Subset%20Marginalization%20over%201M.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="genome-scale crispr-cas9 off-target partition functions and single-snp allelic discrimination via exact dual bvh safe therapeutic crispr-cas9 guide design requires quantifying genome-wide off-target cleavage risk across millions of candidate genomic loci and, in allele-specific editing, discriminating a mutant oncogene from the healthy wild-type (wt) allele differing by a single nucleotide…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/CRISPR.pdf" target="_blank" rel="noopener">Genome-Scale CRISPR-Cas9 Off-Target Partition Functions and Single-SNP Allelic Discrimination via Exact Dual BVH</a></h3>
+  <p>Safe therapeutic CRISPR-Cas9 guide design requires quantifying genome-wide off-target cleavage risk across millions of candidate genomic loci and, in allele-specific editing, discriminating a mutant oncogene from the healthy wild-type (WT) allele differing by a single nucleotide…</p>
+  <div class="xlinks"><a href="xeno/CRISPR.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/CRISPR.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="compact random-fourier neural networks via 1m-candidate greedy omp grafting random kitchen sinks [1] approximate shift-invariant kernels via random cosine features , typically requiring hundreds or thousands of random features to achieve high regression accuracy. conversely, compressing the network down to a handful of neurons normally requires…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Compact%20Random-Fourier%20Neural%20Networks%20v.pdf" target="_blank" rel="noopener">Compact Random-Fourier Neural Networks via 1M-Candidate Greedy OMP Grafting</a></h3>
+  <p>Random Kitchen Sinks [1] approximate shift-invariant kernels via random cosine features , typically requiring hundreds or thousands of random features to achieve high regression accuracy. Conversely, compressing the network down to a handful of neurons normally requires…</p>
+  <div class="xlinks"><a href="xeno/Compact%20Random-Fourier%20Neural%20Networks%20v.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Compact%20Random-Fourier%20Neural%20Networks%20v.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="data-driven subgrid-scale les turbulence closure at 0.36 ms via isometric kernel regression over 1m eddy patches large eddy simulation (les) of turbulent navier-stokes flows requires modeling the unresolved subgrid-scale (sgs) stress tensor τ i j sgs τ ij sgs and local energy backscatter. classical closures such as smagorinsky [1] and dynamic germano models [2] impose algebraic…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Data-Driven%20Subgrid-Scale%20LES%20Turbulence.pdf" target="_blank" rel="noopener">Data-Driven Subgrid-Scale LES Turbulence Closure at 0.36 ms via Isometric Kernel Regression over 1M Eddy Patches</a></h3>
+  <p>Large Eddy Simulation (LES) of turbulent Navier-Stokes flows requires modeling the unresolved subgrid-scale (SGS) stress tensor τ i j SGS τ ij SGS and local energy backscatter. Classical closures such as Smagorinsky [1] and dynamic Germano models [2] impose algebraic…</p>
+  <div class="xlinks"><a href="xeno/Data-Driven%20Subgrid-Scale%20LES%20Turbulence.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Data-Driven%20Subgrid-Scale%20LES%20Turbulence.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="exact 40-qubit bounded-cut spin-glass ground states and partition functions ( enumerating states of a 40-qubit ising spin glass exceeds ram capacity by orders of magnitude. for hamiltonians partitioned into two 20-qubit halves ( m states each) coupled across a bounded interface of d cut d cut boundary spins— e a , b e a a e b b φ a a , ψ b b a b a b">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Exact%2040-Qubit%20Bounded-Cut%20Spin-Glass%20Gr.pdf" target="_blank" rel="noopener">Exact 40-Qubit Bounded-Cut Spin-Glass Ground States and Partition Functions (</a></h3>
+  <p>Enumerating states of a 40-qubit Ising spin glass exceeds RAM capacity by orders of magnitude. For Hamiltonians partitioned into two 20-qubit halves ( M states each) coupled across a bounded interface of D cut D cut boundary spins— E a , b E A a E B b Φ A a , Ψ B b A B A B</p>
+  <div class="xlinks"><a href="xeno/Exact%2040-Qubit%20Bounded-Cut%20Spin-Glass%20Gr.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Exact%2040-Qubit%20Bounded-Cut%20Spin-Glass%20Gr.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="exact bound-pruned transfer-tensor contraction over for 1d modular chains of l coupled 16-qubit blocks ( ≈ total states) interacting via rank- d b d b boundary couplings φ i s i , ψ i s i i i bounded by i φ i , ψ i i c max i ,ψ max">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Exact%20Bound-Pruned%20Transfer-Tensor%20Contr.pdf" target="_blank" rel="noopener">Exact Bound-Pruned Transfer-Tensor Contraction over</a></h3>
+  <p>For 1D modular chains of L coupled 16-qubit blocks ( ≈ total states) interacting via rank- D b D b boundary couplings Φ I s I , Ψ I s I I I bounded by I Φ I , Ψ I I C max I ,Ψ max</p>
+  <div class="xlinks"><a href="xeno/Exact%20Bound-Pruned%20Transfer-Tensor%20Contr.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Exact%20Bound-Pruned%20Transfer-Tensor%20Contr.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="exact continuous-query retrieval over 100m 64-bit bipolar vectors in 768 mib via dual bitmask ∩ ∩ weighted hamming bounds binary hashing (e.g., simhash [1]) compresses 64d embeddings into 8-byte signatures (768 mib for 100.66m vectors), yet exact asymmetric scoring against continuous floating-point queries q r typically requires scanning all n n entries. we present xeno-100m-bitbucket, organizing n…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Exact%20Continuous-Query%20Retrieval%20over%20100M.pdf" target="_blank" rel="noopener">Exact Continuous-Query Retrieval over 100M 64-Bit Bipolar Vectors in 768 MiB via Dual Bitmask ∩ ∩ Weighted Hamming Bounds</a></h3>
+  <p>Binary hashing (e.g., SimHash [1]) compresses 64D embeddings into 8-byte signatures (768 MiB for 100.66M vectors), yet exact asymmetric scoring against continuous floating-point queries Q R typically requires scanning all N N entries. We present XENO-100M-BITBUCKET, organizing N…</p>
+  <div class="xlinks"><a href="xeno/Exact%20Continuous-Query%20Retrieval%20over%20100M.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Exact%20Continuous-Query%20Retrieval%20over%20100M.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="greedy rank-1 dictionary pursuit for 3d tensor cp factorization over 1m pre-indexed atoms unlike matrix svd, computing the best rank-1 approximation and spectral norm of a 3rd-order tensor t r i j k in candecomp/parafac (cp) decomposition is np-hard in general [1]. rather than solving continuous alternating least squares from scratch per residual, we explore discrete…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Greedy%20Rank-1%20Dictionary%20Pursuit%20for%203D%20Tensor%20CP%20Factorization%20over%201M%20Pre-Indexed%20Atoms.pdf" target="_blank" rel="noopener">Greedy Rank-1 Dictionary Pursuit for 3D Tensor CP Factorization over 1M Pre-Indexed Atoms</a></h3>
+  <p>Unlike matrix SVD, computing the best rank-1 approximation and spectral norm of a 3rd-order tensor T R I J K in CANDECOMP/PARAFAC (CP) decomposition is NP-hard in general [1]. Rather than solving continuous alternating least squares from scratch per residual, we explore discrete…</p>
+  <div class="xlinks"><a href="xeno/Greedy%20Rank-1%20Dictionary%20Pursuit%20for%203D%20Tensor%20CP%20Factorization%20over%201M%20Pre-Indexed%20Atoms.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Greedy%20Rank-1%20Dictionary%20Pursuit%20for%203D%20Tensor%20CP%20Factorization%20over%201M%20Pre-Indexed%20Atoms.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="sub-millisecond semantic fingerprinting and greedy l2 residual pursuit over 1m symbolic asts syntax-guided program synthesis (sygus) and symbolic regression over large expression libraries suffer from combinatorial search bottlenecks when matching noisy numerical observations against millions of candidate abstract syntax trees (asts). we present xeno-program-synth,…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Program-Synth.pdf" target="_blank" rel="noopener">Sub-Millisecond Semantic Fingerprinting and Greedy L2 Residual Pursuit over 1M Symbolic ASTs</a></h3>
+  <p>Syntax-guided program synthesis (SyGuS) and symbolic regression over large expression libraries suffer from combinatorial search bottlenecks when matching noisy numerical observations against millions of candidate abstract syntax trees (ASTs). We present XENO-PROGRAM-SYNTH,…</p>
+  <div class="xlinks"><a href="xeno/Program-Synth.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Program-Synth.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="deterministic zero-variance radiance gathering and caustic density estimation over 1m oriented surfels monte carlo path tracing suffers from high variance (&quot;fireflies&quot;) on refractive caustics, whereas classical photon mapping [1] trades unbiasedness for approximate k k -nearest-neighbor (knn) spatial lookups across kd-trees. we present xeno-radiance-caustic, a deterministic,…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/RADIANCE.pdf" target="_blank" rel="noopener">Deterministic Zero-Variance Radiance Gathering and Caustic Density Estimation over 1M Oriented Surfels</a></h3>
+  <p>Monte Carlo path tracing suffers from high variance (&quot;fireflies&quot;) on refractive caustics, whereas classical photon mapping [1] trades unbiasedness for approximate k k -nearest-neighbor (kNN) spatial lookups across kd-trees. We present XENO-RADIANCE-CAUSTIC, a deterministic,…</p>
+  <div class="xlinks"><a href="xeno/RADIANCE.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/RADIANCE.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="repulsive partition-function ascent ( modern continuous hopfield networks [1] descend the energy e x β ln z β , x toward stored patterns via fixed-point updates x i e β k t xie β t . inverting the sign of the partition gradient yields repulsive anti-hopfield ascent: x k π s d x k η e β k t x k x s k">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Repulsive%20Partition-Function%20Ascent.pdf" target="_blank" rel="noopener">Repulsive Partition-Function Ascent (</a></h3>
+  <p>Modern continuous Hopfield networks [1] descend the energy E x β ln Z β , x toward stored patterns via fixed-point updates x I E β K t xIE β t . Inverting the sign of the partition gradient yields repulsive anti-Hopfield ascent: x k Π S D x k η E β K t x k x S k</p>
+  <div class="xlinks"><a href="xeno/Repulsive%20Partition-Function%20Ascent.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Repulsive%20Partition-Function%20Ascent.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="spectral heat-kernel forensics for detecting cyclic money-laundering rings across 1m transaction subgraphs anti-money laundering (aml) systems frequently attempt to detect circular wash-trading and smurfing rings via explicit subgraph isomorphism queries, which scale poorly across millions of local transaction neighborhoods. conversely, netlsd [1] maps each graph to a compact 64d…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Spectral%20Heat-Kernel%20Forensics%20for%20Detec.pdf" target="_blank" rel="noopener">Spectral Heat-Kernel Forensics for Detecting Cyclic Money-Laundering Rings Across 1M Transaction Subgraphs</a></h3>
+  <p>Anti-money laundering (AML) systems frequently attempt to detect circular wash-trading and smurfing rings via explicit subgraph isomorphism queries, which scale poorly across millions of local transaction neighborhoods. Conversely, NetLSD [1] maps each graph to a compact 64D…</p>
+  <div class="xlinks"><a href="xeno/Spectral%20Heat-Kernel%20Forensics%20for%20Detec.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Spectral%20Heat-Kernel%20Forensics%20for%20Detec.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="sub-11 ms exact retrieval and histogram softmax over 1.074 billion residual-quantized vectors in 1 gib ram inverted-file and residual vector quantization (ivf-vq / pq) [1] compress billion-scale vector indices into 1 byte per entry, yet exhaustive scanning of 10^9 codes remains memory-bound and exact softmax evaluation requires 10^9 exponential evaluations. we introduce xeno-giga-1b,…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Sub-11%20ms%20Exact%20Retrieval%20and%20Histogram%20Softmax%20over%201.074%20Billion%20Residual-Quantized%20Vectors%20in%201%20GiB%20RAM.pdf" target="_blank" rel="noopener">Sub-11 ms Exact Retrieval and Histogram Softmax over 1.074 Billion Residual-Quantized Vectors in 1 GiB RAM</a></h3>
+  <p>Inverted-file and residual vector quantization (IVF-VQ / PQ) [1] compress billion-scale vector indices into 1 byte per entry, yet exhaustive scanning of 10^9 codes remains memory-bound and exact Softmax evaluation requires 10^9 exponential evaluations. We introduce XENO-GIGA-1B,…</p>
+  <div class="xlinks"><a href="xeno/Sub-11%20ms%20Exact%20Retrieval%20and%20Histogram%20Softmax%20over%201.074%20Billion%20Residual-Quantized%20Vectors%20in%201%20GiB%20RAM.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Sub-11%20ms%20Exact%20Retrieval%20and%20Histogram%20Softmax%20over%201.074%20Billion%20Residual-Quantized%20Vectors%20in%201%20GiB%20RAM.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="sub-millisecond bayesian hypocenter inversion under sensor dropouts via active-mask aabb-l2 pruning in earthquake early warning (eew), rapid posterior hypocenter inversion lat , lon , depth , mag (lat,lon,depth,mag) over heterogeneous 3d crustal travel-time models typically relies on global grid searches or markov chain monte carlo sampling [1], trading off latency against…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Sub-Millisecond%20Bayesian%20Hypocenter%20Inve.pdf" target="_blank" rel="noopener">Sub-Millisecond Bayesian Hypocenter Inversion Under Sensor Dropouts via Active-Mask AABB-L2 Pruning</a></h3>
+  <p>In earthquake early warning (EEW), rapid posterior hypocenter inversion Lat , Lon , Depth , Mag (Lat,Lon,Depth,Mag) over heterogeneous 3D crustal travel-time models typically relies on global grid searches or Markov Chain Monte Carlo sampling [1], trading off latency against…</p>
+  <div class="xlinks"><a href="xeno/Sub-Millisecond%20Bayesian%20Hypocenter%20Inve.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Sub-Millisecond%20Bayesian%20Hypocenter%20Inve.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="xeno: bit-exact exponent-factored arithmetic, sub-byte simd unpacking, and l1-resident entropy coding for bf16 weights and continuous tensors general-purpose lossless compressors (e.g., zlib, zstd, lzma) ignore ieee-754 bit structure and impose sequential decoding dependencies that prevent direct execution over compressed streams. conversely, recent lossless neural-weight formats such as dfloat11, zipnn, and zipserv…">
+  <div class="xtag">XENOTRUEPAPER</div>
+  <h3><a href="xeno/XENOTRUEPAPER.pdf" target="_blank" rel="noopener">XENO: Bit-Exact Exponent-Factored Arithmetic, Sub-Byte SIMD Unpacking, and L1-Resident Entropy Coding for BF16 Weights and Continuous Tensors</a></h3>
+  <p>General-purpose lossless compressors (e.g., zlib, zstd, lzma) ignore IEEE-754 bit structure and impose sequential decoding dependencies that prevent direct execution over compressed streams. Conversely, recent lossless neural-weight formats such as DFloat11, ZipNN, and ZipServ…</p>
+  <div class="xlinks"><a href="xeno/XENOTRUEPAPER.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/XENOTRUEPAPER.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="zero-epoch local kernel ridge regression and non-linear classification via dual-bvh frontier extraction in bottou and vapnik&#x27;s local learning paradigm [1], fitting a lightweight local model strictly on the immediate neighborhood of a test query avoids global gradient descent while capturing non-linear decision boundaries—provided exact neighbor extraction over points runs in…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Zero-Epoch%20Local%20Kernel%20Ridge%20Regression.pdf" target="_blank" rel="noopener">Zero-Epoch Local Kernel Ridge Regression and Non-Linear Classification via Dual-BVH Frontier Extraction</a></h3>
+  <p>In Bottou and Vapnik&#x27;s local learning paradigm [1], fitting a lightweight local model strictly on the immediate neighborhood of a test query avoids global gradient descent while capturing non-linear decision boundaries—provided exact neighbor extraction over points runs in…</p>
+  <div class="xlinks"><a href="xeno/Zero-Epoch%20Local%20Kernel%20Ridge%20Regression.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Zero-Epoch%20Local%20Kernel%20Ridge%20Regression.md">Markdown</a></div>
+</article>
+<article class="xcard" data-text="zero-mcmc exoplanet transmission retrieval under saturated detector bands via active-mask dual bvh bayesian retrieval of atmospheric molecular abundances ( h o , ch , co h o,ch ,co ) and equilibrium temperature ( t eq t eq ) from infrared exoplanet transmission spectra [1] typically requires hours of nested sampling over radiative-transfer forward models. pre-indexing n…">
+  <div class="xtag">paper</div>
+  <h3><a href="xeno/Zero-MCMC%20Exoplanet%20Transmission%20Retriev.pdf" target="_blank" rel="noopener">Zero-MCMC Exoplanet Transmission Retrieval Under Saturated Detector Bands via Active-Mask Dual BVH</a></h3>
+  <p>Bayesian retrieval of atmospheric molecular abundances ( H O , CH , CO H O,CH ,CO ) and equilibrium temperature ( T eq T eq ) from infrared exoplanet transmission spectra [1] typically requires hours of nested sampling over radiative-transfer forward models. Pre-indexing N…</p>
+  <div class="xlinks"><a href="xeno/Zero-MCMC%20Exoplanet%20Transmission%20Retriev.pdf" target="_blank" rel="noopener">PDF</a><a href="xeno/Zero-MCMC%20Exoplanet%20Transmission%20Retriev.md">Markdown</a></div>
+</article>
+</main>
+<script>
+  const q = document.getElementById('xsearch');
+  const cards = [...document.querySelectorAll('.xcard')];
+  const groups = [...document.querySelectorAll('.xgroup')];
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(c => {
+      const hit = !v || c.dataset.text.includes(v);
+      c.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    groups.forEach((g, i) => {
+      // hide a group heading when no card below it up to the next heading is visible
+      let node = g.nextElementSibling, any = false;
+      while (node && !node.classList.contains('xgroup')) {
+        if (node.classList.contains('xcard') && node.style.display !== 'none') any = true;
+        node = node.nextElementSibling;
+      }
+      g.style.display = any ? '' : 'none';
+    });
+    document.getElementById('xempty').style.display = shown ? 'none' : '';
+  });
+</script>
+<script src="/scripts/theme.js"></script>
+</body>
+</html>
