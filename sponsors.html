@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XENO Benchmarks, Sponsors &amp; CPU Audits — Romain Abdel-Aal</title>
+
+    <!-- Styles -->
+    <link rel="preload" href="/styles/main.css" as="style">
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/v3.css?v=1">
+    <link rel="icon" href="/images/profileromain.jpg" type="image/jpeg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- SEO / Open Graph -->
+    <meta name="description"
+        content="Verified CPU-only benchmarks for XENO-2765, XPv4 Dual-Bound Retrieval, MapViewOfFile out-of-core paging, and Vocabulary Horizon LM-head decoding. Corporate GitHub Sponsors and 5-day CPU/RAG audits.">
+    <meta name="author" content="Romain Abdel-Aal">
+    <meta name="theme-color" content="#06090e">
+    <meta property="og:title" content="XENO Benchmarks, Sponsors &amp; CPU Audits — Romain Abdel-Aal">
+    <meta property="og:description"
+        content="17.00× exact LM-head, 314× RAM reduction, 311.99× VectorDB, 66.6% bit-exact BF16 — verified on a 2C/4T laptop CPU with 0 misses.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rabdelaal.github.io/sponsors.html">
+    <meta property="og:image" content="https://rabdelaal.github.io/images/profileromain.jpg">
+    <link rel="canonical" href="https://rabdelaal.github.io/sponsors.html">
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "XENO Benchmarks, Sponsors & CPU Audits",
+            "url": "https://rabdelaal.github.io/sponsors.html",
+            "author": {
+                "@type": "Person",
+                "name": "Romain Abdel-Aal",
+                "url": "https://rabdelaal.github.io/",
+                "sameAs": [
+                    "https://github.com/bahira",
+                    "https://github.com/sponsors/bahira",
+                    "https://github.com/bahira/xeno-2765",
+                    "https://levier-ia.fr/"
+                ]
+            }
+        }
+    </script>
+
+    <style>
+        .sp-code-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            margin-bottom: 0.85rem;
+        }
+        .sp-code-box {
+            border: 1px solid var(--v-line);
+            background: var(--v-panel);
+            padding: 1.1rem 1.25rem;
+            font-family: var(--v-mono);
+            font-size: 0.8rem;
+            line-height: 1.65;
+            color: var(--v-ink);
+            overflow-x: auto;
+            white-space: pre;
+            margin: 0 0 0.9rem;
+        }
+        .sp-tier-price {
+            font-family: var(--v-display);
+            font-size: clamp(1.7rem, 3vw, 2.3rem);
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--v-ink);
+        }
+        .sp-tier-price span {
+            font-family: var(--v-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--v-faint);
+            font-weight: 400;
+        }
+        .sp-tier-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 0.45rem;
+            flex: 1;
+        }
+        .sp-tier-list li {
+            position: relative;
+            padding-left: 0.95rem;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--v-muted);
+        }
+        .sp-tier-list li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--v-accent);
+            font-size: 0.75rem;
+        }
+        .sp-audit-banner {
+            margin-top: 1.8rem;
+            border: 1px solid var(--v-accent);
+            background: var(--v-panel);
+            padding: 1.75rem 1.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .sp-audit-banner h3 {
+            font-family: var(--v-display);
+            font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+            margin: 0.35rem 0 0.55rem;
+            color: var(--v-ink);
+        }
+        .sp-audit-banner p {
+            margin: 0;
+            max-width: 62ch;
+            color: var(--v-muted);
+            font-size: 0.96rem;
+            line-height: 1.65;
+        }
+        .sp-status {
+            font-family: var(--v-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--v-accent);
+        }
+    </style>
+</head>
+
+<body class="v3">
+    <a class="skip-link" href="#benchmarks">Skip to content</a>
+
+    <!-- Masthead -->
+    <header class="v-masthead">
+        <div class="container v-masthead-inner">
+            <a href="/" class="v-brand">
+                <span class="v-brand-mark">RA</span>
+                <span>Romain Abdel-Aal</span>
+                <span class="v-brand-sub">XENO · Sponsors</span>
+            </a>
+            <div class="v-masthead-right">
+                <nav class="v-nav" aria-label="Main navigation">
+                    <a href="/">Home</a>
+                    <a href="/#systems">Systems</a>
+                    <a href="/#research">Research</a>
+                    <a href="/papers/xeno-corpus.html">XENO Corpus</a>
+                    <a href="#repro">Repro</a>
+                    <a href="#sponsor">Sponsor</a>
+                    <a href="/#contact">Contact</a>
+                </nav>
+                <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Toggle theme"
+                    title="Toggle theme">◐</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero -->
+        <section class="v-hero" aria-label="XENO CPU-Optimal Overview">
+            <div class="container">
+                <p class="v-eyebrow" data-stagger="1">Romain Abdel-Aal · Paris · C99 / AVX2 / BMI2 · Zero GPU</p>
+                <h1 class="v-title" data-stagger="2">Bit-Exact AI<br><em>Without GPUs.</em></h1>
+                <p class="v-subtitle" data-stagger="3"><b>XENO-2765 · XPv4 · Vocabulary Horizon</b> — Verified live on a 2-core Intel i7-7660U laptop</p>
+                <p class="v-lede" data-stagger="4">
+                    Bit-exact BF16 weight compression (<code>memcmp == 0</code>), 0-miss exact dual-bound retrieval
+                    (<code>O1</code> Top-K, <code>O2</code> Softmax, Dinkelbach, Active-Mask), out-of-core
+                    <code>MapViewOfFile</code> paging, and certified INT8 LM-head decoding — verified against FP64 and
+                    dense oracles with zero misses.
+                </p>
+                <div class="v-cta" data-stagger="5">
+                    <a href="#audit" class="v-btn v-btn--solid">Book 5-Day Audit <span>→</span></a>
+                    <a href="https://github.com/sponsors/bahira" target="_blank" rel="noopener" class="v-btn">Sponsor on GitHub <span>↗</span></a>
+                    <a href="#repro" class="v-btn">1-Command Repro</a>
+                    <a href="https://github.com/bahira/xeno-2765" target="_blank" rel="noopener" class="v-btn v-btn--quiet">bahira/xeno-2765 <span>↗</span></a>
+                </div>
+
+                <!-- Evidence strip -->
+                <div class="v-strip">
+                    <div class="v-strip-grid">
+                        <div class="v-cell">
+                            <span class="v-cell-num">17.00<sup>×</sup></span>
+                            <span class="v-cell-label">Vocabulary Horizon Top-50<br>(12.83× @ Qwen2.5 152K)</span>
+                        </div>
+                        <div class="v-cell">
+                            <span class="v-cell-num">314<sup>×</sup></span>
+                            <span class="v-cell-label">RAM reduction via mmap<br>(1.75 MiB for 2M keys)</span>
+                        </div>
+                        <div class="v-cell">
+                            <span class="v-cell-num">311.99<sup>×</sup></span>
+                            <span class="v-cell-label">xeno_py.VectorDB speedup<br>(committed 256K vs BLAS)</span>
+                        </div>
+                        <div class="v-cell">
+                            <span class="v-cell-num">66.6<sup>%</sup></span>
+                            <span class="v-cell-label">Bit-exact BF16 weights<br>+ 2.17× AVX2 INT8 GEMV</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- §01 Verified Benchmarks -->
+        <section class="v-sec" id="benchmarks">
+            <div class="container">
+                <div class="v-sec-head">
+                    <div data-reveal>
+                        <span class="v-sec-no">§ 01 · Empirical Ledger</span>
+                        <h2 class="v-sec-title">Verified on <em>2C/4T CPU</em></h2>
+                    </div>
+                    <p class="v-sec-desc" data-reveal>Every figure below was independently compiled with <code>-Wall -Wextra -Werror -ffp-contract=off</code> (GCC 15.2.0 MinGW, Python 3.10.4, OpenBLAS 0.3.29) on an Intel Core i7-7660U (0 GPU) and verified at 0 misses.</p>
+                </div>
+
+                <div class="v-cap-grid" data-reveal>
+                    <div class="v-cap">
+                        <div class="v-cap-head">
+                            <h3>Vocabulary Horizon LM-Head</h3><span class="v-cap-id">0 MISSES</span>
+                        </div>
+                        <ul>
+                            <li><strong>Clustered-32K (<code>32,768×896</code>):</strong> dense <code>7.65 ms</code> → Argmax <code>0.65 ms</code> (<strong>11.77×</strong>), Top-50 <code>0.45 ms</code> (<strong>17.00×</strong>, <code>98.44%</code> skipped)</li>
+                            <li><strong>Qwen2.5 shape (<code>151,936×896</code>):</strong> dense <code>56.94 ms</code> → Argmax <code>4.44 ms</code> (<strong>12.83×</strong>), Gumbel-Max <code>T=0.7</code> <code>11.38 ms</code> (<strong>5.01×</strong>)</li>
+                            <li><strong>Negative control (Flat-32K/152K):</strong> adaptive dense fallback (<code>10/10</code>, <code>8/8</code>), 0 misses</li>
+                        </ul>
+                    </div>
+
+                    <div class="v-cap">
+                        <div class="v-cap-head">
+                            <h3>XPv4 In-RAM &amp; Out-of-Core</h3><span class="v-cap-id">0 MISSES</span>
+                        </div>
+                        <ul>
+                            <li><strong>In-RAM 1M × 64D (<code>274.9 MiB</code>):</strong> Top-8 <code>4.16×–14.55×</code> (<code>19.3×</code> in <code>bench_all.ps1</code>), Dinkelbach <code>9.00×</code> (2 iters), Active-Mask <code>10.97×</code>, <code>O2</code> Softmax <code>err=3.0e-8</code></li>
+                            <li><strong>Out-of-Core <code>MapViewOfFile</code> (2M × 64D, <code>549.8 MiB</code> disk):</strong> <strong><code>1.75 MiB</code></strong> RAM header (<strong>314× smaller</strong>), <code>99.95%</code> super-pages untouched, <code>11/11</code> parity</li>
+                            <li><strong>Isotropic-1M negative control:</strong> 0 misses, <code>1.77×–2.17×</code> (no regression)</li>
+                        </ul>
+                    </div>
+
+                    <div class="v-cap">
+                        <div class="v-cap-head">
+                            <h3>Codecs, GEMV &amp; Python</h3><span class="v-cap-id">MEMCMP==0</span>
+                        </div>
+                        <ul>
+                            <li><strong><code>xeno_py.VectorDB</code> (256K):</strong> <code>6.18 ms/q</code> in-memory (<strong>32.38×</strong>) and <code>5.65 ms/q</code> committed (<strong>311.99×</strong> vs decompress+BLAS)</li>
+                            <li><strong>Real Qwen2.5-0.5B BF16 (290 tensors):</strong> <code>v7e</code> <strong>66.62%</strong> bit-exact (<code>~186×–340×</code> faster encode than <code>lzma-9</code>); <code>xeno_int8_gemv.dll</code> <strong>2.17×</strong> (<code>0.800 ms</code>, <code>cos=0.999946</code>, lossy)</li>
+                            <li><strong>Honest 2C caveat:</strong> lossless dense BF16 GEMV stays <code>&lt;1×</code> on 2 cores; use <code>v7e</code> for storage/streaming and <code>xeno_int8_gemv</code> for compute</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- §02 1-Command Reproducibility -->
+        <section class="v-sec" id="repro">
+            <div class="container">
+                <div class="v-sec-head">
+                    <div data-reveal>
+                        <span class="v-sec-no">§ 02 · Reproducibility</span>
+                        <h2 class="v-sec-title">Verify on <em>your machine</em></h2>
+                    </div>
+                    <p class="v-sec-desc" data-reveal>Clone <a href="https://github.com/bahira/xeno-2765" target="_blank" rel="noopener"><code>bahira/xeno-2765</code></a> and run one command. Auto-builds any missing binaries/DLLs, runs all 4 suites, and exits <code>0</code> with <code>0 misses</code> (<code>55.7s</code> for XPv4 CPU alone; <code>534.5s</code> / <code>~9 min</code> for all 4 full-scale 1M/2M/152K suites on 2C/4T).</p>
+                </div>
+
+                <div data-reveal>
+                    <div class="sp-code-bar">
+                        <button type="button" class="v-btn v-btn--solid" data-tab="ps">Windows (PowerShell)</button>
+                        <button type="button" class="v-btn" data-tab="sh">Linux / macOS (bash)</button>
+                        <button type="button" class="v-btn" id="sp-copy">Copy command</button>
+                        <span id="sp-copy-msg" class="sp-status" role="status"></span>
+                    </div>
+                    <pre class="sp-code-box" id="sp-cmd">git clone https://github.com/bahira/xeno-2765.git
+cd xeno-2765
+powershell -ExecutionPolicy Bypass -File bench_repro.ps1</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- §03 Sponsors & Commercial Audits -->
+        <section class="v-sec" id="sponsor">
+            <div class="container">
+                <div class="v-sec-head">
+                    <div data-reveal>
+                        <span class="v-sec-no">§ 03 · Sponsorship &amp; Audits</span>
+                        <h2 class="v-sec-title">Fund the stack or <em>book a sprint</em></h2>
+                    </div>
+                    <p class="v-sec-desc" data-reveal>Corporate GitHub Sponsors supports <strong>invoiced billing</strong> for finance and AP teams. Production engagements and fixed-price optimization sprints are invoiced cleanly through <a href="https://levier-ia.fr" target="_blank" rel="noopener">Levier IA</a> (Paris).</p>
+                </div>
+
+                <div class="v-sys-grid" data-reveal>
+                    <article class="v-card">
+                        <div class="v-card-top">
+                            <span>TIER 01</span>
+                            <span class="v-pill v-pill--live">GitHub Sponsors</span>
+                        </div>
+                        <h3>Bronze</h3>
+                        <div class="sp-tier-price">500€ <span>/ month</span></div>
+                        <ul class="sp-tier-list">
+                            <li>Organization logo in README &amp; benchmark pages</li>
+                            <li>Priority issue triage across XENO-2765 &amp; xeno_py</li>
+                            <li>Corporate invoiced billing via GitHub Sponsors</li>
+                        </ul>
+                        <div class="v-card-links">
+                            <a href="https://github.com/sponsors/bahira" target="_blank" rel="noopener">Sponsor Bronze <span>↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="v-card">
+                        <div class="v-card-top">
+                            <span>TIER 02</span>
+                            <span class="v-pill v-pill--live">GitHub Sponsors</span>
+                        </div>
+                        <h3>Silver</h3>
+                        <div class="sp-tier-price">1,500€ <span>/ month</span></div>
+                        <ul class="sp-tier-list">
+                            <li>Everything in Bronze</li>
+                            <li>Monthly 2h architecture &amp; profiling office hours</li>
+                            <li>Custom model/dataset benchmark &amp; parity runs</li>
+                        </ul>
+                        <div class="v-card-links">
+                            <a href="https://github.com/sponsors/bahira" target="_blank" rel="noopener">Sponsor Silver <span>↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="v-card">
+                        <div class="v-card-top">
+                            <span>TIER 03</span>
+                            <span class="v-pill v-pill--live">Invoiced SLA</span>
+                        </div>
+                        <h3>Gold</h3>
+                        <div class="sp-tier-price">5,000€ <span>/ month</span></div>
+                        <ul class="sp-tier-list">
+                            <li>Everything in Silver</li>
+                            <li>Priority kernel &amp; codec roadmap alignment</li>
+                            <li>Commercial SLA + private AVX-512 / ARM NEON builds</li>
+                        </ul>
+                        <div class="v-card-links">
+                            <a href="https://github.com/sponsors/bahira" target="_blank" rel="noopener">Sponsor Gold <span>↗</span></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="sp-audit-banner" id="audit" data-reveal>
+                    <div>
+                        <div class="v-sec-no" style="margin-bottom:0.25rem;">FIXED PRICE · 5 DAYS · VIA LEVIER IA (PARIS)</div>
+                        <h3>5-Day CPU / RAG Bottleneck Audit — 3,500 € HT</h3>
+                        <p>I profile your CPU inference, KV-cache, or vector-retrieval pipeline on your actual hardware and data, delivering a reproducible AVX2/mmap benchmark suite plus a drop-in patch roadmap (2–3 week integration PoCs available from 9,000 € HT).</p>
+                    </div>
+                    <div class="v-cta">
+                        <a href="mailto:romainabdelaal@gmail.com?subject=5-Day%20CPU%2FRAG%20Bottleneck%20Audit%20(XENO-2765)" class="v-btn v-btn--solid">Book Audit by Email <span>→</span></a>
+                        <a href="https://levier-ia.fr" target="_blank" rel="noopener" class="v-btn">Levier IA <span>↗</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- §04 Ecosystem & Links -->
+        <section class="v-sec" id="ecosystem">
+            <div class="container">
+                <div class="v-sec-head">
+                    <div data-reveal>
+                        <span class="v-sec-no">§ 04 · Repositories &amp; Papers</span>
+                        <h2 class="v-sec-title">Source code &amp; <em>manuscripts</em></h2>
+                    </div>
+                    <p class="v-sec-desc" data-reveal>Explore the full C99/AVX2 codebase, Python bindings, 40+ manuscripts, and interactive architecture tools.</p>
+                </div>
+
+                <div class="v-sys-grid" data-reveal>
+                    <article class="v-card">
+                        <div class="v-card-top"><span>REPO</span><span class="v-pill v-pill--live">Core Stack</span></div>
+                        <h3>XENO-2765</h3>
+                        <p>Bit-exact BF16 compression, XPv4 in-RAM &amp; out-of-core mmap retrieval, Vocabulary Horizon LM-head, AVX2 INT8 GEMV, and <code>xeno_py</code>.</p>
+                        <div class="v-card-links">
+                            <a href="https://github.com/bahira/xeno-2765" target="_blank" rel="noopener">Repository <span>↗</span></a>
+                            <a href="https://github.com/bahira/xeno-2765/blob/main/docs/CPU_OPTIMAL_MASTER_PLAN.md" target="_blank" rel="noopener">Master Plan <span>↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="v-card">
+                        <div class="v-card-top"><span>ARCHIVE</span><span class="v-pill v-pill--live">36+ Papers</span></div>
+                        <h3>XENO &amp; OMEGA Papers</h3>
+                        <p>Indexed research corpus on this domain alongside the full XENO/XPv4/GROUNDED preprints and downloadable SHA-256 artifacts.</p>
+                        <div class="v-card-links">
+                            <a href="/papers/xeno-corpus.html">XENO Corpus <span>→</span></a>
+                            <a href="https://bahira.github.io/bahira/" target="_blank" rel="noopener">bahira.github.io <span>↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="v-card">
+                        <div class="v-card-top"><span>TOOLING</span><span class="v-pill v-pill--live">Live</span></div>
+                        <h3>Portfolio &amp; Cost Tooling</h3>
+                        <p>Return to the main research portfolio, preprints (P1–P4), career timeline, or estimate LLM inference budgets in-browser.</p>
+                        <div class="v-card-links">
+                            <a href="/">Portfolio Home <span>→</span></a>
+                            <a href="/calculator.html">Cost Calculator <span>→</span></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="v-footer">
+        <div class="container v-footer-inner">
+            <nav class="v-footer-nav" aria-label="Footer navigation">
+                <a href="/">Home</a>
+                <a href="/#systems">Systems</a>
+                <a href="/#research">Research</a>
+                <a href="/papers/xeno-corpus.html">XENO Corpus</a>
+                <a href="#repro">Repro</a>
+                <a href="/#contact">Contact</a>
+            </nav>
+            <p class="v-colophon">© 2026 Romain Abdel-Aal · Paris, France. Verified benchmarks measured on Intel i7-7660U (2C/4T, GCC 15.2.0 MinGW, Python 3.10.4, 0 GPU). Results vary by hardware; run the repro script to verify.</p>
+        </div>
+    </footer>
+
+    <script src="/scripts/theme.js" defer></script>
+    <script src="/scripts/site.js" defer></script>
+    <script>
+        (function () {
+            var CMDS = {
+                ps: "git clone https://github.com/bahira/xeno-2765.git\ncd xeno-2765\npowershell -ExecutionPolicy Bypass -File bench_repro.ps1",
+                sh: "git clone https://github.com/bahira/xeno-2765.git\ncd xeno-2765\nbash bench_repro.sh"
+            };
+            var cur = "ps";
+            var box = document.getElementById("sp-cmd");
+            var msg = document.getElementById("sp-copy-msg");
+            var tabs = document.querySelectorAll("[data-tab]");
+            function show() {
+                if (box) box.textContent = CMDS[cur];
+            }
+            tabs.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    cur = btn.getAttribute("data-tab") || "ps";
+                    tabs.forEach(function (b) { b.classList.toggle("v-btn--solid", b === btn); });
+                    show();
+                });
+            });
+            var copyBtn = document.getElementById("sp-copy");
+            if (copyBtn) {
+                copyBtn.addEventListener("click", function () {
+                    var txt = CMDS[cur];
+                    function ok() {
+                        if (!msg) return;
+                        msg.textContent = "Copied!";
+                        setTimeout(function () { msg.textContent = ""; }, 2000);
+                    }
+                    function fallback() {
+                        var ta = document.createElement("textarea");
+                        ta.value = txt;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try { document.execCommand("copy"); ok(); } catch (e) { if (msg) msg.textContent = "Press Ctrl+C to copy"; }
+                        document.body.removeChild(ta);
+                    }
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(txt).then(ok, fallback);
+                    } else {
+                        fallback();
+                    }
+                });
+            }
+            show();
+        })();
+    </script>
+</body>
+
+</html>

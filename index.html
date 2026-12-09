@@ -44,6 +44,7 @@
             "image": "https://rabdelaal.github.io/images/profileromain.jpg",
             "sameAs": [
                 "https://github.com/bahira",
+                "https://github.com/sponsors/bahira",
                 "https://github.com/rabdelaal",
                 "https://huggingface.co/5dimension",
                 "https://www.linkedin.com/in/romain-a-03204450/",
@@ -93,6 +94,7 @@
                     <a href="#trajectory">Trajectory</a>
                     <a href="#labs">Labs</a>
                     <a href="#notes">Notes</a>
+                    <a href="/sponsors.html">Sponsors</a>
                     <a href="#contact">Contact</a>
                 </nav>
                 <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Toggle theme"
@@ -123,6 +125,7 @@
                         </p>
                         <div class="v-cta" data-stagger="6">
                             <a href="#systems" class="v-btn v-btn--solid">Explore the work <span>→</span></a>
+                            <a href="/sponsors.html" class="v-btn">XENO Benchmarks &amp; Sponsors <span>→</span></a>
                             <a href="#contact" class="v-btn">Discuss an opportunity</a>
                             <button type="button" class="v-btn v-btn--quiet" onclick="window.print()">Print / PDF</button>
                         </div>
@@ -151,8 +154,8 @@
                             <span class="v-cell-label">Listed manuscripts<br>&amp; preprints</span>
                         </div>
                         <div class="v-cell">
-                            <span class="v-cell-num">4</span>
-                            <span class="v-cell-label">Public repositories<br>in the SPEAR / MCP family</span>
+                            <span class="v-cell-num">7</span>
+                            <span class="v-cell-label">Public repositories<br>across XENO, SPEAR &amp; OMEGA</span>
                         </div>
                         <div class="v-cell">
                             <span class="v-cell-num">1</span>
@@ -269,6 +272,61 @@
                                 class="v-tag">Operations</span></div>
                         <div class="v-card-links">
                             <a href="https://levier-ia.fr" target="_blank" rel="noopener">levier-ia.fr <span>↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="v-card">
+                        <div class="v-card-top">
+                            <span>FIG. 07</span>
+                            <span class="v-pill v-pill--live">Public repository</span>
+                        </div>
+                        <h3>XENO-2765</h3>
+                        <p>Bit-exact BF16 weight compression (<code>66.6%</code> via <code>v7e</code>,
+                            <code>memcmp == 0</code>), 8-row blocked AVX2 INT8 GEMV (<code>2.17×</code> vs OpenBLAS),
+                            and a 10-engine CPU stack verified with 1-command reproducibility.</p>
+                        <div class="v-tags"><span class="v-tag">C99</span><span class="v-tag">AVX2</span><span
+                                class="v-tag">BF16</span><span class="v-tag">memcmp == 0</span></div>
+                        <div class="v-card-links">
+                            <a href="https://github.com/bahira/xeno-2765" target="_blank" rel="noopener">Source
+                                <span>↗</span></a>
+                            <a href="/sponsors.html">Benchmarks &amp; Sponsors <span>→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="v-card">
+                        <div class="v-card-top">
+                            <span>FIG. 08</span>
+                            <span class="v-pill v-pill--live">Public repository</span>
+                        </div>
+                        <h3>XPv4 &amp; xeno_py</h3>
+                        <p>Zero-miss dual-bound exact retrieval (<code>O1</code> Top-K, <code>O2</code> Softmax,
+                            Dinkelbach, Active-Mask), Win32/POSIX <code>mmap</code> paging (<code>314×</code> less RAM:
+                            <code>1.75 MiB</code> for 2M keys), and Python <code>VectorDB</code> (<code>32×–312×</code>).</p>
+                        <div class="v-tags"><span class="v-tag">Dual AABB∩L2</span><span
+                                class="v-tag">MapViewOfFile</span><span class="v-tag">0 misses</span></div>
+                        <div class="v-card-links">
+                            <a href="https://github.com/bahira/xeno-2765" target="_blank" rel="noopener">Source
+                                <span>↗</span></a>
+                            <a href="/papers/xeno-corpus.html">Corpus <span>→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="v-card">
+                        <div class="v-card-top">
+                            <span>FIG. 09</span>
+                            <span class="v-pill v-pill--live">Public repository</span>
+                        </div>
+                        <h3>Vocabulary Horizon (C99)</h3>
+                        <p>Certified exact INT8 AVX2 LM-head decoding on Qwen2.5-0.5B shape
+                            (<code>151,936×896</code>): <code>12.83×</code> argmax, up to <code>17.00×</code> Top-50
+                            at 32K, Gumbel-Max sampling, and flat adaptive fallback — 0 misses.</p>
+                        <div class="v-tags"><span class="v-tag">INT8 LM-Head</span><span
+                                class="v-tag">Gumbel-Max</span><span class="v-tag">0 misses</span></div>
+                        <div class="v-card-links">
+                            <a href="https://github.com/bahira/xeno-2765" target="_blank" rel="noopener">Source
+                                <span>↗</span></a>
+                            <a href="/papers/vocabulary-horizon.pdf" target="_blank" rel="noopener">Preprint
+                                <span>↗</span></a>
                         </div>
                     </article>
                 </div>
@@ -697,8 +755,10 @@
                     </div>
 
                     <div class="v-contact-block" data-reveal>
-                        <h3>Elsewhere</h3>
+                        <h3>Elsewhere &amp; Sponsorship</h3>
                         <ul class="v-links">
+                            <li><a href="/sponsors.html"><span>XENO Benchmarks, Sponsors &amp; 5-Day Audits</span><span>→</span></a></li>
+                            <li><a href="https://github.com/sponsors/bahira" target="_blank" rel="noopener me"><span>GitHub Sponsors (invoiced)</span><span>↗</span></a></li>
                             <li><a href="https://github.com/bahira" target="_blank" rel="noopener me"><span>GitHub —
                                         active</span><span>↗</span></a></li>
                             <li><a href="https://github.com/rabdelaal" target="_blank" rel="noopener me"><span>GitHub —
@@ -726,6 +786,7 @@
                 <a href="#top">Top</a>
                 <a href="#systems">Systems</a>
                 <a href="#research">Research</a>
+                <a href="/sponsors.html">Sponsors</a>
                 <a href="#trajectory">Trajectory</a>
                 <a href="#contact">Contact</a>
             </nav>

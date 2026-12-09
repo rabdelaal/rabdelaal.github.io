@@ -19,6 +19,7 @@ No frameworks, no CDN scripts: vanilla HTML/CSS/JS.
 - `papers/artifacts/` — downloadable OMEGA V11/V12 research artifacts (code, checkpoints, logs and
   SHA-256 manifests).
 - `404.html` — static not-found page (served automatically by GitHub Pages).
+- `sponsors.html` — verified CPU-only benchmarks for XENO-2765 / XPv4 / Vocabulary Horizon, 1-command repro instructions, corporate GitHub Sponsors tiers, and 5-day CPU/RAG audit booking.
 - `calculator.html` — AI architecture cost calculator (client-side only).
 - `images/` — portrait.
 

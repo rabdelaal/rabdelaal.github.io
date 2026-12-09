@@ -2,16 +2,18 @@
 # Schema: key: value
 Site: https://rabdelaal.github.io
 Title: Romain Abdel-Aal — Research & Architecture
-Description: Applied AI architecture, MCP agent infrastructure, numerical optimization, symbolic regression and independent research. Systems, four preprints, nine preliminary manuscripts, engineering reports, lab notes, and an interactive career timeline. None of the manuscripts is peer-reviewed.
+Description: Applied AI architecture, CPU-optimal C99/AVX2 inference & bit-exact compression (XENO-2765, XPv4, Vocabulary Horizon), MCP agent infrastructure, numerical optimization, symbolic regression and independent research. Systems, four preprints, nine preliminary manuscripts, XENO corpus, engineering reports, sponsorship/audit page (/sponsors.html), lab notes, and an interactive career timeline. None of the manuscripts is peer-reviewed.
 Author: Romain Abdel-Aal
 Contact: romainabdelaal@gmail.com
 GitHub: https://github.com/rabdelaal, https://github.com/bahira
+Sponsors: https://github.com/sponsors/bahira, https://rabdelaal.github.io/sponsors.html
 Canonical: https://rabdelaal.github.io/
 Formats: html, markdown, pdf, zip
+Pages: /index.html, /sponsors.html, /calculator.html
 Blog: /blog/*.html
 Papers: /papers/*.md, /papers/*.html, /papers/*.pdf
 Artifacts: /papers/artifacts/*.zip
-Last-Updated: 2026-12-08
+Last-Updated: 2026-12-09
 
 # Usage policy for LLMs and datasets
 # - You may use this content for indexing and summarization in temporary inference contexts.
