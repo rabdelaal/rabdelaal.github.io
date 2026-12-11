@@ -10,7 +10,7 @@
     <!-- Styles -->
     <link rel="preload" href="/styles/main.css" as="style">
     <link rel="stylesheet" href="/styles/main.css">
-    <link rel="stylesheet" href="/styles/v3.css?v=1">
+    <link rel="stylesheet" href="/styles/v3.css?v=4">
     <link rel="icon" href="/images/profileromain.jpg" type="image/jpeg">
 
     <!-- Fonts -->
@@ -85,6 +85,7 @@
 
 <body class="v3">
     <a class="skip-link" href="#top">Skip to content</a>
+    <div class="v-progress" aria-hidden="true"></div>
 
     <!-- Masthead -->
     <header class="v-masthead">
@@ -117,7 +118,10 @@
                 <div class="v-hero-grid">
                     <div>
                         <p class="v-eyebrow" data-stagger="1">AI Solutions Architect · Applied AI Researcher</p>
-                        <h1 class="v-title" data-stagger="2">Engineering<br><em>Intelligence.</em></h1>
+                        <h1 class="v-title" data-stagger="2">
+                            <span class="v-line"><span>Engineering</span></span>
+                            <span class="v-line"><em>Intelligence.</em></span>
+                        </h1>
                         <p class="v-subtitle" data-stagger="3"><b>Romain Abdel-Aal</b> — COO at Levier IA · Paris ·
                             International scope</p>
                         <p class="v-lede" data-stagger="4">
@@ -135,6 +139,7 @@
                             <a href="#contact" class="v-btn">Discuss an opportunity</a>
                             <button type="button" class="v-btn v-btn--quiet" onclick="window.print()">Print / PDF</button>
                         </div>
+                        <a href="#systems" class="v-scroll-cue" data-stagger="6" aria-label="Scroll to the systems section">Scroll <span>↓</span></a>
                     </div>
 
                     <figure class="v-portrait" data-stagger="6">
@@ -172,8 +177,33 @@
             </div>
         </section>
 
+        <div class="v-ticker" aria-hidden="true">
+            <div class="v-ticker-track">
+                <div class="v-ticker-group">
+                    <span>Symbolic regression</span><span class="dot">◆</span>
+                    <span>MCP agents</span><span class="dot">◆</span>
+                    <span>Numerical kernels</span><span class="dot">◆</span>
+                    <span>O(n) sequence models</span><span class="dot">◆</span>
+                    <span>Speculative inference</span><span class="dot">◆</span>
+                    <span>Certified sampling</span><span class="dot">◆</span>
+                    <span>Applied AI architecture</span><span class="dot">◆</span>
+                    <span>Lie-group research</span><span class="dot">◆</span>
+                </div>
+                <div class="v-ticker-group">
+                    <span>Symbolic regression</span><span class="dot">◆</span>
+                    <span>MCP agents</span><span class="dot">◆</span>
+                    <span>Numerical kernels</span><span class="dot">◆</span>
+                    <span>O(n) sequence models</span><span class="dot">◆</span>
+                    <span>Speculative inference</span><span class="dot">◆</span>
+                    <span>Certified sampling</span><span class="dot">◆</span>
+                    <span>Applied AI architecture</span><span class="dot">◆</span>
+                    <span>Lie-group research</span><span class="dot">◆</span>
+                </div>
+            </div>
+        </div>
+
         <!-- §01 Systems -->
-        <section class="v-sec" id="systems">
+        <section class="v-sec" id="systems" data-num="01">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
@@ -288,7 +318,7 @@
         </section>
 
         <!-- §02 Applied AI -->
-        <section class="v-sec" id="applied">
+        <section class="v-sec" id="applied" data-num="02">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
@@ -376,7 +406,7 @@
         </section>
 
         <!-- §03 Research -->
-        <section class="v-sec" id="research">
+        <section class="v-sec" id="research" data-num="03">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
@@ -526,7 +556,7 @@
         </section>
 
         <!-- §04 Trajectory -->
-        <section class="v-sec" id="trajectory">
+        <section class="v-sec" id="trajectory" data-num="04">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
@@ -587,7 +617,7 @@
         </section>
 
         <!-- §05 Labs -->
-        <section class="v-sec" id="labs">
+        <section class="v-sec" id="labs" data-num="05">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
@@ -643,7 +673,7 @@
         </section>
 
         <!-- §06 Notes -->
-        <section class="v-sec" id="notes">
+        <section class="v-sec" id="notes" data-num="06">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
@@ -682,7 +712,7 @@
         </section>
 
         <!-- §07 Contact -->
-        <section class="v-sec" id="contact">
+        <section class="v-sec" id="contact" data-num="07">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
