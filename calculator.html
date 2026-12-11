@@ -4,10 +4,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');</script>
     <title>AI Architecture Cost Calculator — Romain Abdel-Aal</title>
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="icon" href="/images/profileromain.jpg" type="image/jpeg">
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
@@ -70,17 +71,17 @@
 
                         <div class="form-group">
                             <label for="input-tokens">Input tokens (per request)</label>
-                            <input type="number" id="input-tokens" name="input-tokens" min="1" value="1000">
+                            <input type="number" id="input-tokens" name="input-tokens" min="1" step="1" inputmode="numeric" value="1000">
                         </div>
 
                         <div class="form-group">
                             <label for="output-tokens">Output tokens (per request)</label>
-                            <input type="number" id="output-tokens" name="output-tokens" min="1" value="500">
+                            <input type="number" id="output-tokens" name="output-tokens" min="1" step="1" inputmode="numeric" value="500">
                         </div>
 
                         <div class="form-group">
                             <label for="requests">Requests (per month)</label>
-                            <input type="number" id="requests" name="requests" min="1" value="1000">
+                            <input type="number" id="requests" name="requests" min="1" step="1" inputmode="numeric" value="1000">
                         </div>
 
                         <button type="submit" class="btn btn--solid">Calculate Cost</button>

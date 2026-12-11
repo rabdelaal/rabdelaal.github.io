@@ -62,6 +62,8 @@ body.v3 {
 
 body.v3 a { text-decoration: none; }
 
+body.v3 p { text-wrap: pretty; }
+
 body.v3 .container { max-width: 1180px; }
 
 body.v3 ::selection { background: var(--v-accent); color: var(--v-bg); }
@@ -1070,7 +1072,7 @@ body.v3 #modal-content strong { color: var(--v-ink); }
     .v-brand { font-size: 0.95rem; }
     .v-masthead-right { flex: 1 1 100%; justify-content: space-between; }
     .v-nav { flex-wrap: wrap; overflow: visible; gap: 0.5rem 1rem; }
-    .v-nav a { font-size: 0.6rem; letter-spacing: 0.06em; }
+    .v-nav a { font-size: 0.6rem; letter-spacing: 0.06em; padding: 0.5rem 0; }
     .v-cta { gap: 0.55rem; }
     .v-cta .v-btn { padding: 0.72rem 1rem; }
     .v-sys-grid, .v-cap-grid, .v-notes-grid, .v-labs-grid { grid-template-columns: 1fr; }
@@ -1115,4 +1117,16 @@ body.v3 #modal-content strong { color: var(--v-ink); }
     .v-arch-row, .v-lab-list li { break-inside: avoid; }
     .v-links a span:last-child { display: none; }
     a { text-decoration: none; color: #000; }
+}
+
+/* ---------- 17. User preferences ---------- */
+@media (prefers-contrast: more) {
+    body.v3 { --v-muted: var(--v-ink); --v-faint: var(--v-ink); --v-line: currentColor; }
+}
+
+@media (forced-colors: active) {
+    body.v3 .v-card, body.v3 .v-cap, body.v3 .v-note-card, body.v3 .v-btn, body.v3 .v-pill {
+        border: 1px solid CanvasText;
+    }
+    body.v3 :focus-visible { outline: 2px solid Highlight; }
 }
