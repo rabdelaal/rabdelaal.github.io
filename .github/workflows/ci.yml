@@ -28,9 +28,9 @@ jobs:
         run: |
           fail=0
           for f in papers/*.html; do
-            for t in $(grep -oP "fetch\('\K[^']+" "$f"); do
+            while IFS= read -r t; do
               test -f "papers/$t" || { echo "missing: papers/$t (from $f)"; fail=1; }
-            done
+            done < <(grep -oP "fetch\('\K[^']+" "$f")
           done
           exit $fail
 
