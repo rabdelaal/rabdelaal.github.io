@@ -1,6 +1,8 @@
 (function () {
     function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f1e7' : '#06090e');
         const btn = document.getElementById('theme-toggle');
         if (btn) {
             const isLight = theme === 'light';

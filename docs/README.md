@@ -9,6 +9,7 @@ Working documentation for the GROUNDED / OMEGA research published on this site.
 | `research-repos.md` | Mapping from the preprints to their public GitHub repositories |
 | `account-synergies.md` | How the two GitHub accounts connect to each other and to the research |
 | `full-md-quarantine.md` | Review of the consolidated `full.md`: what it contains and what must not be published |
+| `goal/` | GOAL-mode plan and audit reports (accessibility, metadata, repo hygiene, content accuracy) |
 
 All of it describes preliminary research: nothing here is peer-reviewed, and the
 manuscripts' claims have not been independently replicated.

@@ -1,6 +1,5 @@
-# Dependencies — never commit (vendor files are bundled explicitly)
+# Dependencies — node_modules is never committed; the lockfile is, for reproducible CI
 node_modules/
-package-lock.json
 
 # OS files
 .DS_Store

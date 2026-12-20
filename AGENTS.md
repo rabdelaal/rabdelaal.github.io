@@ -14,3 +14,5 @@ For non-trivial work, default to this protocol:
    change, work directly instead of swarming: the protocol must not add overhead or risk.
 5. **No irreversible action without approval.** Never push, publish, create public
    repositories or upload artifacts without explicit confirmation.
+6. **End every reply with 1 concrete next action.** One line, at the bottom: what to do next,
+   done as "**Prochaine action :** ...".

@@ -4,16 +4,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');</script>
     <title>Romain Abdel-Aal | AI Solutions Architect &amp; Applied AI Researcher</title>
 
     <!-- Styles -->
     <link rel="preload" href="/styles/main.css" as="style">
     <link rel="stylesheet" href="/styles/main.css">
-    <link rel="stylesheet" href="/styles/v3.css?v=1">
+    <link rel="stylesheet" href="/styles/v3.css?v=4">
     <link rel="icon" href="/images/profileromain.jpg" type="image/jpeg">
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
@@ -30,6 +31,9 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://rabdelaal.github.io/">
     <meta property="og:image" content="https://rabdelaal.github.io/images/profileromain.jpg">
+    <meta property="og:image:width" content="400">
+    <meta property="og:image:height" content="400">
+    <meta property="og:image:alt" content="Portrait of Romain Abdel-Aal">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="fr_FR">
     <link rel="canonical" href="https://rabdelaal.github.io/">
@@ -46,7 +50,7 @@
                 "https://github.com/bahira",
                 "https://github.com/sponsors/bahira",
                 "https://github.com/rabdelaal",
-                "https://huggingface.co/5dimension",
+                "https://huggingface.co/ichibanm",
                 "https://www.linkedin.com/in/romain-a-03204450/",
                 "https://x.com/RomainAbdelAal"
             ],
@@ -73,10 +77,16 @@
             ]
         }
     </script>
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Romain Abdel-Aal | AI Solutions Architect &amp; Applied AI Researcher">
+  <meta name="twitter:description" content="Applied AI architecture, MCP agent infrastructure, numerical optimization, symbolic regression and independent research. Based in Paris, working internationally.">
+  <meta name="twitter:image" content="https://rabdelaal.github.io/images/profileromain.jpg">
+  <meta name="twitter:image:alt" content="Portrait of Romain Abdel-Aal">
 </head>
 
 <body class="v3">
-    <a class="skip-link" href="#systems">Skip to content</a>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <div class="v-progress" aria-hidden="true"></div>
 
     <!-- Masthead -->
     <header class="v-masthead">
@@ -110,7 +120,10 @@
                 <div class="v-hero-grid">
                     <div>
                         <p class="v-eyebrow" data-stagger="1">AI Solutions Architect · Applied AI Researcher</p>
-                        <h1 class="v-title" data-stagger="2">Engineering<br><em>Intelligence.</em></h1>
+                        <h1 class="v-title" data-stagger="2">
+                            <span class="v-line"><span>Engineering</span></span>
+                            <span class="v-line"><em>Intelligence.</em></span>
+                        </h1>
                         <p class="v-subtitle" data-stagger="3"><b>Romain Abdel-Aal</b> — COO at Levier IA · Paris ·
                             International scope</p>
                         <p class="v-lede" data-stagger="4">
@@ -129,6 +142,7 @@
                             <a href="#contact" class="v-btn">Discuss an opportunity</a>
                             <button type="button" class="v-btn v-btn--quiet" onclick="window.print()">Print / PDF</button>
                         </div>
+                        <a href="#systems" class="v-scroll-cue" data-stagger="6" aria-label="Scroll to the systems section">Scroll <span>↓</span></a>
                     </div>
 
                     <figure class="v-portrait" data-stagger="6">
@@ -166,8 +180,33 @@
             </div>
         </section>
 
+        <div class="v-ticker" aria-hidden="true">
+            <div class="v-ticker-track">
+                <div class="v-ticker-group">
+                    <span>Symbolic regression</span><span class="dot">◆</span>
+                    <span>MCP agents</span><span class="dot">◆</span>
+                    <span>Numerical kernels</span><span class="dot">◆</span>
+                    <span>O(n) sequence models</span><span class="dot">◆</span>
+                    <span>Speculative inference</span><span class="dot">◆</span>
+                    <span>Certified sampling</span><span class="dot">◆</span>
+                    <span>Applied AI architecture</span><span class="dot">◆</span>
+                    <span>Lie-group research</span><span class="dot">◆</span>
+                </div>
+                <div class="v-ticker-group">
+                    <span>Symbolic regression</span><span class="dot">◆</span>
+                    <span>MCP agents</span><span class="dot">◆</span>
+                    <span>Numerical kernels</span><span class="dot">◆</span>
+                    <span>O(n) sequence models</span><span class="dot">◆</span>
+                    <span>Speculative inference</span><span class="dot">◆</span>
+                    <span>Certified sampling</span><span class="dot">◆</span>
+                    <span>Applied AI architecture</span><span class="dot">◆</span>
+                    <span>Lie-group research</span><span class="dot">◆</span>
+                </div>
+            </div>
+        </div>
+
         <!-- §01 Systems -->
-        <section class="v-sec" id="systems">
+        <section class="v-sec" id="systems" data-num="01">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
@@ -175,7 +214,9 @@
                         <h2 class="v-sec-title">Built, tested, <em>published</em></h2>
                     </div>
                     <p class="v-sec-desc" data-reveal>Flagship engineering work: symbolic discovery of numerical
-                        kernels, portable exports, and agent infrastructure. Each card links to the public source.</p>
+                        kernels, portable exports, and agent infrastructure. Each card links to the public source,
+                        mostly under <a href="https://github.com/bahira" target="_blank" rel="noopener me"
+                            style="border-bottom:1px solid var(--v-accent)">github.com/bahira</a>.</p>
                 </div>
 
                 <div class="v-sys-grid" data-reveal>
@@ -255,8 +296,10 @@
                         <div class="v-tags"><span class="v-tag">Compact models</span><span
                                 class="v-tag">Quantization</span></div>
                         <div class="v-card-links">
-                            <a href="https://huggingface.co/5dimension" target="_blank" rel="noopener">Portfolio
+                            <a href="https://huggingface.co/ichibanm" target="_blank" rel="noopener">Models
                                 <span>↗</span></a>
+                            <a href="https://huggingface.co/ichibanm/Qwen4-35B-A3B-XENO" target="_blank"
+                                rel="noopener">Qwen4 XENO <span>↗</span></a>
                         </div>
                     </article>
 
@@ -280,16 +323,15 @@
                             <span>FIG. 07</span>
                             <span class="v-pill v-pill--live">Public repository</span>
                         </div>
-                        <h3>XENO-2765</h3>
-                        <p>Bit-exact BF16 weight compression (<code>66.6%</code> via <code>v7e</code>,
-                            <code>memcmp == 0</code>), 8-row blocked AVX2 INT8 GEMV (<code>2.17×</code> vs OpenBLAS),
-                            and a 10-engine CPU stack verified with 1-command reproducibility.</p>
-                        <div class="v-tags"><span class="v-tag">C99</span><span class="v-tag">AVX2</span><span
-                                class="v-tag">BF16</span><span class="v-tag">memcmp == 0</span></div>
+                        <h3>XL / Xeno-Lang</h3>
+                        <p>An AI-native language that puts tensor shapes in the type system and compiles to
+                            SIMD-aware C99. v0.1 ships a real compiler, a runtime and a reproducible 73-kernel
+                            benchmark; it is not yet a production language.</p>
+                        <div class="v-tags"><span class="v-tag">Language design</span><span
+                                class="v-tag">C99 codegen</span><span class="v-tag">SIMD</span></div>
                         <div class="v-card-links">
-                            <a href="https://github.com/bahira/xeno-2765" target="_blank" rel="noopener">Source
+                            <a href="https://github.com/bahira/xeno-lang" target="_blank" rel="noopener">Source
                                 <span>↗</span></a>
-                            <a href="/sponsors.html">Benchmarks &amp; Sponsors <span>→</span></a>
                         </div>
                     </article>
 
@@ -298,34 +340,14 @@
                             <span>FIG. 08</span>
                             <span class="v-pill v-pill--live">Public repository</span>
                         </div>
-                        <h3>XPv4 &amp; xeno_py</h3>
-                        <p>Zero-miss dual-bound exact retrieval (<code>O1</code> Top-K, <code>O2</code> Softmax,
-                            Dinkelbach, Active-Mask), Win32/POSIX <code>mmap</code> paging (<code>314×</code> less RAM:
-                            <code>1.75 MiB</code> for 2M keys), and Python <code>VectorDB</code> (<code>32×–312×</code>).</p>
-                        <div class="v-tags"><span class="v-tag">Dual AABB∩L2</span><span
-                                class="v-tag">MapViewOfFile</span><span class="v-tag">0 misses</span></div>
+                        <h3>XENO</h3>
+                        <p>Bit-exact lossless BF16 compression plus compressed-domain compute: lower storage and
+                            live RAM for LLM weights, exact retrieval and pure-C SIMD kernels. Every lossless
+                            result is verified <code>memcmp == 0</code>.</p>
+                        <div class="v-tags"><span class="v-tag">Lossless codec</span><span
+                                class="v-tag">BF16</span><span class="v-tag">AVX2</span></div>
                         <div class="v-card-links">
                             <a href="https://github.com/bahira/xeno-2765" target="_blank" rel="noopener">Source
-                                <span>↗</span></a>
-                            <a href="/papers/xeno-corpus.html">Corpus <span>→</span></a>
-                        </div>
-                    </article>
-
-                    <article class="v-card">
-                        <div class="v-card-top">
-                            <span>FIG. 09</span>
-                            <span class="v-pill v-pill--live">Public repository</span>
-                        </div>
-                        <h3>Vocabulary Horizon (C99)</h3>
-                        <p>Certified exact INT8 AVX2 LM-head decoding on Qwen2.5-0.5B shape
-                            (<code>151,936×896</code>): <code>12.83×</code> argmax, up to <code>17.00×</code> Top-50
-                            at 32K, Gumbel-Max sampling, and flat adaptive fallback — 0 misses.</p>
-                        <div class="v-tags"><span class="v-tag">INT8 LM-Head</span><span
-                                class="v-tag">Gumbel-Max</span><span class="v-tag">0 misses</span></div>
-                        <div class="v-card-links">
-                            <a href="https://github.com/bahira/xeno-2765" target="_blank" rel="noopener">Source
-                                <span>↗</span></a>
-                            <a href="/papers/vocabulary-horizon.pdf" target="_blank" rel="noopener">Preprint
                                 <span>↗</span></a>
                         </div>
                     </article>
@@ -337,7 +359,7 @@
         </section>
 
         <!-- §02 Applied AI -->
-        <section class="v-sec" id="applied">
+        <section class="v-sec" id="applied" data-num="02">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
@@ -425,16 +447,16 @@
         </section>
 
         <!-- §03 Research -->
-        <section class="v-sec" id="research">
+        <section class="v-sec" id="research" data-num="03">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
                         <span class="v-sec-no">§ 03 · Research</span>
                         <h2 class="v-sec-title">The research <em>record</em></h2>
                     </div>
-                    <p class="v-sec-desc" data-reveal>Four preprints (PDF, v0.1, not peer-reviewed) on certified feature
+                    <p class="v-sec-desc" data-reveal>Four preprints (PDF, not peer-reviewed) on certified feature
                         acquisition, exact early stopping, envelope-based sampling and certificate-aware training.
-                        Below them, nine older working manuscripts are kept as preliminary drafts: their claims have
+                        Below them, nine older working manuscripts are kept as preliminary drafts (nine more are archived and unlinked): their claims have
                         not been independently verified, and several are under reconstruction. A tenth entry indexes
                         the XENO corpus (35 papers, PDF and Markdown).</p>
                 </div>
@@ -467,7 +489,7 @@
                     </a>
                 </div>
 
-                <p class="v-note" data-reveal>Code &amp; artifacts for the preprints:
+                <p class="v-note" data-reveal>Code &amp; artifacts for three of the preprints (Learning to Prove has no public artifact yet):
                     <a href="https://github.com/bahira/proof-elasticity">proof-elasticity</a> ·
                     <a href="https://github.com/bahira/omega-inference">omega-inference</a> ·
                     <a href="https://github.com/bahira/superspear">superspear</a>.
@@ -500,6 +522,7 @@
                         <span class="v-arch-year">2026 · ZIP</span>
                     </a>
                 </div>
+                <p class="v-note"><a href="/papers/artifacts/README.md">Artifact notes and SHA-256 manifests</a></p>
 
                 <p class="v-arch-group">Archive · preliminary</p>
                 <div class="v-arch" data-reveal>
@@ -548,7 +571,7 @@
                     <a class="v-arch-row" href="/papers/cognitive-resonance.html">
                         <span class="v-arch-no">[8]</span>
                         <span class="v-arch-title">Cognitive Resonance Cascade</span>
-                        <span class="v-arch-theme">Exploratory · layered reasoning architecture</span>
+                        <span class="v-arch-theme">Exploratory · metaheuristic for black-box optimization</span>
                         <span class="v-arch-year">2026</span>
                     </a>
                     <a class="v-arch-row" href="/papers/spear.html">
@@ -567,14 +590,14 @@
 
                 <p class="v-note" data-reveal>Status (December 2026): this archive is under review. The older
                     architecture drafts are kept for transparency, not as validated results: several contain claims
-                    under reconstruction, and none has a venue, DOI, independent replication or peer review.
+                    under reconstruction, and none has a recorded publication, DOI, independent replication or peer review.
                     Complexity claims are theoretical unless a measurement is attached. Nothing here should be cited
                     as established work.</p>
             </div>
         </section>
 
         <!-- §04 Trajectory -->
-        <section class="v-sec" id="trajectory">
+        <section class="v-sec" id="trajectory" data-num="04">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
@@ -635,7 +658,7 @@
         </section>
 
         <!-- §05 Labs -->
-        <section class="v-sec" id="labs">
+        <section class="v-sec" id="labs" data-num="05">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
@@ -691,7 +714,7 @@
         </section>
 
         <!-- §06 Notes -->
-        <section class="v-sec" id="notes">
+        <section class="v-sec" id="notes" data-num="06">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
@@ -730,7 +753,7 @@
         </section>
 
         <!-- §07 Contact -->
-        <section class="v-sec" id="contact">
+        <section class="v-sec" id="contact" data-num="07">
             <div class="container">
                 <div class="v-sec-head">
                     <div data-reveal>
@@ -764,14 +787,12 @@
                                         active</span><span>↗</span></a></li>
                             <li><a href="https://github.com/rabdelaal" target="_blank" rel="noopener me"><span>GitHub —
                                         professional</span><span>↗</span></a></li>
-                            <li><a href="https://huggingface.co/5dimension" target="_blank" rel="noopener me"><span>Hugging
+                            <li><a href="https://huggingface.co/ichibanm" target="_blank" rel="noopener me"><span>Hugging
                                         Face</span><span>↗</span></a></li>
                             <li><a href="https://www.linkedin.com/in/romain-a-03204450/" target="_blank"
                                     rel="noopener me"><span>LinkedIn</span><span>↗</span></a></li>
                             <li><a href="https://x.com/RomainAbdelAal" target="_blank" rel="noopener me"><span>X /
                                         Twitter</span><span>↗</span></a></li>
-                            <li><a href="https://warpcast.com/rabdelaal" target="_blank"
-                                    rel="noopener me"><span>Warpcast</span><span>↗</span></a></li>
                             <li><a href="https://levier-ia.fr" target="_blank" rel="noopener"><span>Levier
                                         IA</span><span>↗</span></a></li>
                         </ul>
@@ -789,10 +810,11 @@
                 <a href="#research">Research</a>
                 <a href="/sponsors.html">Sponsors</a>
                 <a href="#trajectory">Trajectory</a>
+                <a href="/calculator.html">Calculator</a>
                 <a href="#contact">Contact</a>
             </nav>
             <p class="v-colophon">© 2026 Romain Abdel-Aal. All rights reserved. · Set in Fraunces, Spectral and IBM
-                Plex Mono. No frameworks, no CDN scripts, no trackers.</p>
+                Plex Mono. No frameworks, no trackers; scripts are served locally.</p>
         </div>
     </footer>
 

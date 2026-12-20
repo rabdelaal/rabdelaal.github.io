@@ -20,7 +20,7 @@ The archive (`v12`) contains:
   `temporal.py` (synthetic temporal envelopes), `trace.py` (learned-state envelopes),
   `learn.py` (envelope-aware distillation).
 - **Results**: `joint.json`, `audit.json`, `temporal.json`, `trace.json`, `learn.json`,
-  `joint_learned.json` (plus `audit.archived.json`, a preserved copy of the archived audit).
+  `joint_learned.json`.
 - **Logs**: one `.log` per script for the archived run.
 - **Checkpoints**: eight trained students, `char_{standard,balanced_entropy}_lambda_{0,0.005,0.02,0.08}.npz`.
 - **Inputs**: `inputs/` with the V10 base checkpoints (`char_standard.{npz,pt}`,

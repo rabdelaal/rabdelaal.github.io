@@ -2,7 +2,7 @@
 
 **Auteurs :** Romain Abdel-Aal, Équipe de Recherche en Systèmes Autonomes Embarqués  
 **Date :** Août 2026  
-**Statut :** Publication de Recherche Validée — *Architecture & Benchmark System*  
+**Statut :** Manuscrit preliminaire (non evalue par les pairs)
 **Domaine :** Algorithmes Évolutionnaires Multi-Objectifs / Théorie du Contrôle / Systèmes Temps-Réel Embarqués  
 
 ---

@@ -4,10 +4,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');</script>
     <title>AI Architecture Cost Calculator — Romain Abdel-Aal</title>
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="icon" href="/images/profileromain.jpg" type="image/jpeg">
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
@@ -15,6 +16,14 @@
     <meta name="description"
         content="Free AI Architecture Cost Calculator — estimate monthly inference costs across model providers from your usage parameters.">
     <link rel="canonical" href="https://rabdelaal.github.io/calculator.html">
+  <meta name="theme-color" content="#06090e">
+  <meta property="og:title" content="AI Architecture Cost Calculator — Romain Abdel-Aal">
+  <meta property="og:description" content="Free AI Architecture Cost Calculator — estimate monthly inference costs across model providers from your usage parameters.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rabdelaal.github.io/calculator.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI Architecture Cost Calculator — Romain Abdel-Aal">
+  <meta name="twitter:description" content="Free AI Architecture Cost Calculator — estimate monthly inference costs across model providers from your usage parameters.">
 </head>
 
 <body>
@@ -29,7 +38,7 @@
             </a>
             <nav class="masthead-nav" aria-label="Main navigation">
                 <a href="/">Home</a>
-                <a href="/#services">Services</a>
+                <a href="/#applied">Services</a>
                 <a href="/#contact">Contact</a>
                 <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
             </nav>
@@ -41,7 +50,7 @@
             <div class="container">
                 <div class="section-head">
                     <span class="section-no">§ Tool · Estimation</span>
-                    <h2 class="section-title">AI Architecture Cost <em>Calculator</em></h2>
+                    <h1 class="section-title">AI Architecture Cost <em>Calculator</em></h1>
                     <p class="section-description">Estimate the monthly cost of running AI models from your usage
                         parameters. All computation happens in your browser.</p>
                 </div>
@@ -62,24 +71,24 @@
 
                         <div class="form-group">
                             <label for="input-tokens">Input tokens (per request)</label>
-                            <input type="number" id="input-tokens" name="input-tokens" min="1" value="1000">
+                            <input type="number" id="input-tokens" name="input-tokens" min="1" step="1" inputmode="numeric" value="1000">
                         </div>
 
                         <div class="form-group">
                             <label for="output-tokens">Output tokens (per request)</label>
-                            <input type="number" id="output-tokens" name="output-tokens" min="1" value="500">
+                            <input type="number" id="output-tokens" name="output-tokens" min="1" step="1" inputmode="numeric" value="500">
                         </div>
 
                         <div class="form-group">
                             <label for="requests">Requests (per month)</label>
-                            <input type="number" id="requests" name="requests" min="1" value="1000">
+                            <input type="number" id="requests" name="requests" min="1" step="1" inputmode="numeric" value="1000">
                         </div>
 
                         <button type="submit" class="btn btn--solid">Calculate Cost</button>
                     </form>
 
-                    <div id="results" class="calculator-results">
-                        <h3>Estimated Monthly Cost</h3>
+                    <div id="results" class="calculator-results" aria-live="polite">
+                        <h2>Estimated Monthly Cost</h2>
                         <div class="result-item">
                             <span class="result-label">Total Cost</span>
                             <span id="total-cost" class="result-value">—</span>
@@ -111,7 +120,7 @@
         <div class="container footer-inner">
             <nav class="footer-nav" aria-label="Footer navigation">
                 <a href="/">Home</a>
-                <a href="/#papers">Papers</a>
+                <a href="/#research">Papers</a>
                 <a href="/#contact">Contact</a>
             </nav>
             <div class="footer-colophon">

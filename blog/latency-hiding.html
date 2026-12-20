@@ -4,10 +4,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');</script>
     <title>Latency Hiding: Why Speculation Wins — Lab Notes · Romain Abdel-Aal</title>
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="icon" href="/images/profileromain.jpg" type="image/jpeg">
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
@@ -15,6 +16,14 @@
     <meta name="description"
         content="From serial Chain-of-Thought to parallel, speculative reasoning — why latency-hiding architectures win.">
     <link rel="canonical" href="https://rabdelaal.github.io/blog/latency-hiding.html">
+  <meta name="theme-color" content="#06090e">
+  <meta property="og:title" content="Latency Hiding: Why Speculation Wins — Lab Notes · Romain Abdel-Aal">
+  <meta property="og:description" content="From serial Chain-of-Thought to parallel, speculative reasoning — why latency-hiding architectures win.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rabdelaal.github.io/blog/latency-hiding.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Latency Hiding: Why Speculation Wins — Lab Notes · Romain Abdel-Aal">
+  <meta name="twitter:description" content="From serial Chain-of-Thought to parallel, speculative reasoning — why latency-hiding architectures win.">
 </head>
 
 <body>
@@ -28,7 +37,7 @@
                 <span class="brand-vol">Vol. 2012–2026</span>
             </a>
             <nav class="masthead-nav" aria-label="Main navigation">
-                <a href="/#papers">Papers</a>
+                <a href="/#research">Papers</a>
                 <a href="/#notes">Notes</a>
                 <a href="/#contact">Contact</a>
                 <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
@@ -95,7 +104,7 @@
         <div class="container footer-inner">
             <nav class="footer-nav" aria-label="Footer navigation">
                 <a href="/">Top</a>
-                <a href="/#papers">Papers</a>
+                <a href="/#research">Papers</a>
                 <a href="/#contact">Contact</a>
             </nav>
             <div class="footer-colophon">

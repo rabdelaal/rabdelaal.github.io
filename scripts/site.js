@@ -153,7 +153,10 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('deep-dive-btn').addEventListener('click', () => showModal(p));
     }
 
+    let modalOpener = null;
+
     function showModal(p) {
+        modalOpener = document.activeElement;
         modalTitle.textContent = p.title;
         modalBody.innerHTML = p.deepDive;
         modalContainer.classList.add('visible');
@@ -164,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeModal() {
         modalContainer.classList.remove('visible');
         modalContainer.setAttribute('aria-hidden', 'true');
+        if (modalOpener) { modalOpener.focus(); modalOpener = null; }
     }
 
     /* --- Search filter --- */
@@ -244,7 +248,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeModal();
-        if (modalContainer.classList.contains('visible')) return;
+        if (modalContainer.classList.contains('visible')) {
+            if (e.key === 'Tab') {
+                const f = modalContainer.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])');
+                if (f.length) {
+                    const first = f[0], last = f[f.length - 1];
+                    if (!modalContainer.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+                    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+                }
+            }
+            return;
+        }
         if (e.key === 'ArrowRight' && isVisible(viewport)) centerOn(currentIndex + 1);
         if (e.key === 'ArrowLeft' && isVisible(viewport)) centerOn(currentIndex - 1);
     });
