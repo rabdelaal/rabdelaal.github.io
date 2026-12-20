@@ -1,8 +1,8 @@
 # Romain Abdel-Aal — Research & Architecture
 
 Personal site of Romain Abdel-Aal: COO of Levier IA, independent researcher and solution architect.
-Designed as a **preprint** — an editorial, print-inspired system (Fraunces · Spectral · IBM Plex Mono).
-Two palettes: dark cyberpunk by default, warm paper (oxide-red accent) via the theme toggle.
+Designed as a **specimen poster** — kinetic lab-sheet maximalism (Unbounded · Fraunces · IBM Plex Mono).
+Two palettes: ink-slab dark by default, warm paper (vermilion pins) via the theme toggle.
 No frameworks: vanilla HTML/CSS/JS, scripts served locally.
 
 ## What's on the site
@@ -11,8 +11,8 @@ No frameworks: vanilla HTML/CSS/JS, scripts served locally.
   §02 Applied AI (capabilities), §03 Research (4 preprints, 2 engineering reports and 9 archived
   manuscripts), §04 Trajectory (interactive
   timeline with search/drag/keyboard), §05 Labs (incubating work), §06 Lab Notes, §07 Contact.
-  The homepage styles live in `styles/v3.css` (scoped to `body.v3`); `styles/main.css` still
-  drives the paper readers, blog pages and the calculator.
+  The homepage styles live in `styles/v4.css` + `styles/v4-layout.css` (scoped to `body.v4`); `styles/main.css` still
+  drives the paper readers, blog pages and the calculator, and `styles/v3.css` still dresses `sponsors.html`, `calculator.html` and `404.html`.
 - `blog/` — Lab Notes: short technical essays (`index.html` + 3 notes).
 - `papers/` — research papers: preprints and engineering reports as PDF, plus Markdown manuscripts
   (`*.md`) with lightweight HTML readers.
