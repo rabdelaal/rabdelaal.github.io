@@ -4,163 +4,1869 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');</script>
-    <title>AI Architecture Cost Calculator — Romain Abdel-Aal</title>
+    <title>Inference, Retrieval &amp; Local CPU TCO Console — Romain Abdel-Aal</title>
+
+    <!-- Styles -->
+    <link rel="preload" href="/styles/main.css" as="style">
     <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/v3.css?v=1">
     <link rel="icon" href="/images/profileromain.jpg" type="image/jpeg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap"
         rel="stylesheet">
+
+    <!-- SEO / Open Graph -->
     <meta name="description"
-        content="Free AI Architecture Cost Calculator — estimate monthly inference costs across model providers from your usage parameters.">
+        content="Interactive Inference, Retrieval &amp; Local CPU Break-Even TCO Console. Compare editable API rates, prompt caching, FP32 vs XPv4 MapViewOfFile RAM footprint, v7e BF16 weight storage, and 5-day CPU audit payback.">
+    <meta name="author" content="Romain Abdel-Aal">
+    <meta name="theme-color" content="#06090e">
+    <meta property="og:title" content="Inference, Retrieval &amp; Local CPU TCO Console — Romain Abdel-Aal">
+    <meta property="og:description"
+        content="Live in-browser LLM API, RAG vector footprint, and XENO-2765 local CPU break-even TCO simulator with 12-month trajectory and instant brief export.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rabdelaal.github.io/calculator.html">
+    <meta property="og:image" content="https://rabdelaal.github.io/images/profileromain.jpg">
     <link rel="canonical" href="https://rabdelaal.github.io/calculator.html">
-  <meta name="theme-color" content="#06090e">
-  <meta property="og:title" content="AI Architecture Cost Calculator — Romain Abdel-Aal">
-  <meta property="og:description" content="Free AI Architecture Cost Calculator — estimate monthly inference costs across model providers from your usage parameters.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://rabdelaal.github.io/calculator.html">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="AI Architecture Cost Calculator — Romain Abdel-Aal">
-  <meta name="twitter:description" content="Free AI Architecture Cost Calculator — estimate monthly inference costs across model providers from your usage parameters.">
+
+    <style>
+        /* Scoped TCO Console Styles — inherits all tokens from styles/v3.css */
+        .calc-num {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .v-nav a[aria-current="page"] {
+            color: var(--v-accent);
+            border-bottom-color: var(--v-accent);
+        }
+
+        .calc-hero {
+            padding: clamp(2.4rem, 5vh, 4rem) 0 clamp(1.8rem, 3.5vh, 2.6rem);
+        }
+
+        .calc-hero .v-title {
+            font-size: clamp(2.25rem, 5.4vw, 4.1rem);
+            margin-bottom: 1rem;
+        }
+
+        .calc-hero .v-lede {
+            max-width: 60ch;
+            margin-bottom: 1.4rem;
+        }
+
+        .calc-strip {
+            margin-top: 1.8rem;
+        }
+
+        .calc-strip .v-cell-num {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .calc-strip .v-cell-sub {
+            display: block;
+            margin-top: 0.25rem;
+            font-family: var(--v-mono);
+            font-size: 0.68rem;
+            color: var(--v-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Main split workbench */
+        .calc-workbench {
+            display: grid;
+            grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+            gap: clamp(1.4rem, 3vw, 2.2rem);
+            align-items: start;
+        }
+
+        .calc-col {
+            display: grid;
+            gap: 1.25rem;
+            min-width: 0;
+        }
+
+        .calc-col--sticky {
+            position: sticky;
+            top: 5rem;
+        }
+
+        .calc-panel {
+            position: relative;
+            border: 1px solid var(--v-line);
+            background: var(--v-panel);
+            padding: 1.35rem 1.4rem;
+            min-width: 0;
+        }
+
+        .calc-panel::before,
+        .calc-panel::after {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-color: var(--v-accent);
+            border-style: solid;
+            pointer-events: none;
+        }
+
+        .calc-panel::before {
+            top: -1px;
+            left: -1px;
+            border-width: 1px 0 0 1px;
+        }
+
+        .calc-panel::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 1px 1px 0;
+        }
+
+        .calc-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-bottom: 0.85rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--v-line);
+        }
+
+        .calc-panel-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-family: var(--v-mono);
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--v-ink);
+            margin: 0;
+        }
+
+        .calc-ico {
+            width: 15px;
+            height: 15px;
+            stroke: var(--v-accent);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: square;
+            stroke-linejoin: miter;
+            flex-shrink: 0;
+        }
+
+        .calc-preset-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.45rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .calc-preset-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.2rem;
+            min-height: 44px;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid var(--v-line);
+            background: var(--v-bg);
+            color: var(--v-ink);
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+        }
+
+        .calc-preset-btn:hover {
+            border-color: var(--v-accent);
+            background: var(--v-panel-2);
+        }
+
+        .calc-preset-btn[aria-pressed="true"] {
+            border-color: var(--v-accent);
+            background: var(--v-accent-soft);
+        }
+
+        .calc-preset-name {
+            font-family: var(--v-mono);
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--v-ink);
+        }
+
+        .calc-preset-btn[aria-pressed="true"] .calc-preset-name {
+            color: var(--v-accent);
+        }
+
+        .calc-preset-meta {
+            font-family: var(--v-mono);
+            font-size: 0.62rem;
+            color: var(--v-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .calc-ref-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+            padding: 0.6rem 0.75rem;
+            margin-bottom: 1.05rem;
+            border-left: 2px solid var(--v-accent);
+            background: var(--v-accent-soft);
+            font-family: var(--v-mono);
+            font-size: 0.65rem;
+            line-height: 1.55;
+            letter-spacing: 0.03em;
+            color: var(--v-muted);
+        }
+
+        .calc-ref-note strong {
+            color: var(--v-ink);
+            font-weight: 600;
+        }
+
+        .calc-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.9rem 1rem;
+        }
+
+        .calc-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            min-width: 0;
+        }
+
+        .calc-field--full {
+            grid-column: 1 / -1;
+        }
+
+        .calc-label-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .calc-field label {
+            font-family: var(--v-mono);
+            font-size: 0.64rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--v-muted);
+        }
+
+        .calc-field-val {
+            font-family: var(--v-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--v-accent);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .calc-input,
+        .calc-select {
+            width: 100%;
+            min-height: 44px;
+            padding: 0.55rem 0.75rem;
+            border: 1px solid var(--v-line);
+            background: var(--v-bg);
+            color: var(--v-ink);
+            font-family: var(--v-mono);
+            font-size: 0.84rem;
+            font-variant-numeric: tabular-nums;
+            border-radius: 0;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .calc-input:focus,
+        .calc-select:focus {
+            outline: none;
+            border-color: var(--v-accent);
+            box-shadow: 0 0 0 3px var(--v-accent-soft);
+        }
+
+        .calc-range {
+            width: 100%;
+            height: 28px;
+            margin: 0.15rem 0 0;
+            accent-color: var(--v-accent);
+            cursor: pointer;
+        }
+
+        .calc-snaps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.25rem;
+        }
+
+        .calc-snap {
+            min-height: 32px;
+            padding: 0.2rem 0.55rem;
+            border: 1px solid var(--v-line);
+            background: var(--v-bg);
+            color: var(--v-muted);
+            font-family: var(--v-mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.06em;
+            font-variant-numeric: tabular-nums;
+            cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .calc-snap:hover,
+        .calc-snap.is-active {
+            border-color: var(--v-accent);
+            color: var(--v-accent);
+            background: var(--v-accent-soft);
+        }
+
+        .calc-toggle-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 36px;
+            cursor: pointer;
+            font-family: var(--v-mono);
+            font-size: 0.64rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--v-ink);
+        }
+
+        .calc-toggle-wrap input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--v-accent);
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .calc-sim-body.is-disabled {
+            opacity: 0.48;
+        }
+
+        /* Readout KPIs */
+        .calc-kpi-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1px;
+            background: var(--v-line);
+            border: 1px solid var(--v-line);
+            margin-bottom: 1.1rem;
+        }
+
+        .calc-kpi {
+            background: var(--v-bg);
+            padding: 0.85rem 0.9rem;
+        }
+
+        .calc-kpi-label {
+            display: block;
+            font-family: var(--v-mono);
+            font-size: 0.58rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--v-muted);
+            margin-bottom: 0.35rem;
+        }
+
+        .calc-kpi-val {
+            display: block;
+            font-family: var(--v-display);
+            font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--v-ink);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .calc-kpi-val--accent {
+            color: var(--v-accent);
+        }
+
+        .calc-kpi-sub {
+            display: block;
+            margin-top: 0.25rem;
+            font-family: var(--v-mono);
+            font-size: 0.62rem;
+            color: var(--v-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* SVG Containers */
+        .calc-svg-box {
+            width: 100%;
+            display: block;
+            margin: 0.4rem 0 0.75rem;
+        }
+
+        .calc-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem 1.1rem;
+            margin-bottom: 0.9rem;
+            font-family: var(--v-mono);
+            font-size: 0.64rem;
+            color: var(--v-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .calc-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .calc-swatch {
+            width: 10px;
+            height: 10px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .calc-swatch--uncached { background: var(--v-accent); }
+        .calc-swatch--cached { background: var(--v-ok); opacity: 0.55; }
+        .calc-swatch--output { background: var(--v-accent-2); }
+        .calc-swatch--rag { background: var(--v-warn); }
+
+        /* Breakdown table */
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--v-mono);
+            font-size: 0.72rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .calc-table th,
+        .calc-table td {
+            padding: 0.5rem 0.4rem;
+            border-bottom: 1px solid var(--v-line-soft);
+            text-align: right;
+        }
+
+        .calc-table th:first-child,
+        .calc-table td:first-child {
+            text-align: left;
+            padding-left: 0;
+        }
+
+        .calc-table th:last-child,
+        .calc-table td:last-child {
+            padding-right: 0;
+        }
+
+        .calc-table th {
+            font-size: 0.58rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--v-muted);
+            font-weight: 500;
+            border-bottom: 1px solid var(--v-line);
+        }
+
+        .calc-table td {
+            color: var(--v-ink);
+        }
+
+        .calc-table tr.calc-row-total td {
+            border-top: 1px solid var(--v-line);
+            border-bottom: 0;
+            font-weight: 600;
+            color: var(--v-accent);
+            padding-top: 0.65rem;
+        }
+
+        /* Local CPU Telemetry Ledger */
+        .calc-infra-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1px;
+            background: var(--v-line);
+            border: 1px solid var(--v-line);
+            margin-bottom: 0.9rem;
+        }
+
+        .calc-infra-cell {
+            background: var(--v-bg);
+            padding: 0.9rem 0.95rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .calc-infra-k {
+            font-family: var(--v-mono);
+            font-size: 0.58rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--v-muted);
+        }
+
+        .calc-infra-v {
+            font-family: var(--v-display);
+            font-size: 1.28rem;
+            font-weight: 600;
+            line-height: 1.15;
+            color: var(--v-ink);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .calc-infra-v em {
+            font-style: normal;
+            color: var(--v-accent);
+        }
+
+        .calc-infra-d {
+            font-family: var(--v-mono);
+            font-size: 0.64rem;
+            line-height: 1.55;
+            color: var(--v-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Honest Caveat Box */
+        .calc-caveat {
+            padding: 0.8rem 0.95rem;
+            border: 1px solid var(--v-line);
+            border-left: 2px solid var(--v-warn);
+            background: var(--v-bg);
+            font-family: var(--v-mono);
+            font-size: 0.66rem;
+            line-height: 1.65;
+            color: var(--v-muted);
+        }
+
+        .calc-caveat.is-alert {
+            border-color: color-mix(in srgb, var(--v-warn) 55%, transparent);
+            border-left: 3px solid var(--v-warn);
+            background: color-mix(in srgb, var(--v-warn) 7%, var(--v-bg));
+        }
+
+        .calc-caveat strong {
+            color: var(--v-ink);
+            font-weight: 600;
+        }
+
+        /* Payback banner inside Trajectory card */
+        .calc-payback-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.75rem 0.9rem;
+            margin-top: 0.6rem;
+            border: 1px solid var(--v-line);
+            background: var(--v-bg);
+        }
+
+        .calc-payback-title {
+            font-family: var(--v-mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--v-muted);
+            display: block;
+        }
+
+        .calc-payback-num {
+            font-family: var(--v-display);
+            font-size: 1.22rem;
+            font-weight: 600;
+            color: var(--v-accent);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .calc-payback-meta {
+            font-family: var(--v-mono);
+            font-size: 0.65rem;
+            color: var(--v-muted);
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+
+        /* Action / Export Row */
+        .calc-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .calc-actions .v-btn {
+            min-height: 44px;
+            padding: 0.65rem 1.05rem;
+        }
+
+        .calc-status {
+            font-family: var(--v-mono);
+            font-size: 0.66rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--v-accent);
+            min-height: 1.2em;
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .calc-workbench {
+                grid-template-columns: 1fr;
+            }
+            .calc-col--sticky {
+                position: static;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .calc-panel {
+                padding: 1.1rem 1rem;
+            }
+            .calc-preset-grid,
+            .calc-fields,
+            .calc-kpi-row,
+            .calc-infra-grid {
+                grid-template-columns: 1fr;
+            }
+            .calc-payback-meta {
+                text-align: left;
+            }
+            .calc-actions .v-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 
-<body>
-    <a class="skip-link" href="#calculator">Skip to content</a>
+<body class="v3">
+    <a class="skip-link" href="#calculator">Skip to TCO console</a>
 
-    <header class="masthead">
-        <div class="container masthead-inner">
-            <a href="/" class="brand">
-                <span class="brand-mark">RA</span>
-                <span class="brand-name">Romain Abdel-Aal</span>
-                <span class="brand-vol">Free Tool</span>
+    <!-- Masthead -->
+    <header class="v-masthead">
+        <div class="container v-masthead-inner">
+            <a href="/" class="v-brand">
+                <span class="v-brand-mark">RA</span>
+                <span>Romain Abdel-Aal</span>
+                <span class="v-brand-sub">TCO Console</span>
             </a>
-            <nav class="masthead-nav" aria-label="Main navigation">
-                <a href="/">Home</a>
-                <a href="/#applied">Services</a>
-                <a href="/#contact">Contact</a>
-                <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
-            </nav>
+            <div class="v-masthead-right">
+                <nav class="v-nav" aria-label="Main navigation">
+                    <a href="/">Home</a>
+                    <a href="/#systems">Systems</a>
+                    <a href="/#research">Research</a>
+                    <a href="/sponsors.html">Sponsors</a>
+                    <a href="/calculator.html" aria-current="page">Calculator</a>
+                    <a href="/#contact">Contact</a>
+                </nav>
+                <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Toggle theme"
+                    title="Toggle theme">◐</button>
+            </div>
         </div>
     </header>
 
-    <main>
-        <section class="section" id="calculator" style="border-top: 0;">
+    <main id="top">
+        <!-- Compact Instrument Hero -->
+        <section class="v-hero calc-hero" aria-label="TCO Console Overview">
             <div class="container">
-                <div class="section-head">
-                    <span class="section-no">§ Tool · Estimation</span>
-                    <h1 class="section-title">AI Architecture Cost <em>Calculator</em></h1>
-                    <p class="section-description">Estimate the monthly cost of running AI models from your usage
-                        parameters. All computation happens in your browser.</p>
+                <p class="v-eyebrow" data-stagger="1">§ Instrument · Client-Side TCO &amp; Hardware Sizing</p>
+                <h1 class="v-title" data-stagger="2">Inference, Retrieval &amp; <em>Local CPU TCO.</em></h1>
+                <p class="v-subtitle" data-stagger="3"><b>Editable API Contract Rates · XPv4 MapViewOfFile · v7e BF16 · 5-Day Audit Payback</b></p>
+                <p class="v-lede" data-stagger="4">
+                    Model monthly API token spend with prompt caching alongside self-hosted CPU retrieval and weight
+                    delivery using verified <code>XENO-2765</code> telemetry. Every parameter recalculates live in your
+                    browser — zero uploads, zero external scripts.
+                </p>
+
+                <!-- Live 4-Cell Executive Telemetry Ribbon -->
+                <div class="v-strip calc-strip" aria-live="polite">
+                    <div class="v-strip-grid">
+                        <div class="v-cell">
+                            <span class="v-cell-num" id="hero-api-monthly">$3,500</span>
+                            <span class="v-cell-sub" id="hero-api-annual">$42,000 / yr · €3,220 / mo</span>
+                            <span class="v-cell-label">Monthly API Token Spend</span>
+                        </div>
+                        <div class="v-cell">
+                            <span class="v-cell-num" id="hero-mmap-ram">1.75<sup>MiB</sup></span>
+                            <span class="v-cell-sub" id="hero-mmap-ratio">vs 549.8 MiB disk · 314× RAM cut</span>
+                            <span class="v-cell-label">XPv4 MapViewOfFile Header</span>
+                        </div>
+                        <div class="v-cell">
+                            <span class="v-cell-num" id="hero-12m-net">$12,398</span>
+                            <span class="v-cell-sub" id="hero-12m-sub">After €3,500 HT audit fee</span>
+                            <span class="v-cell-label">12-Month Net Savings</span>
+                        </div>
+                        <div class="v-cell">
+                            <span class="v-cell-num" id="hero-payback">86<sup>days</sup></span>
+                            <span class="v-cell-sub" id="hero-payback-sub">2.8 months vs €3,500 HT</span>
+                            <span class="v-cell-label">5-Day Audit Payback</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- § 01 Live Workbench -->
+        <section class="v-sec" id="calculator" aria-label="Interactive TCO Calculator">
+            <div class="container">
+                <div class="calc-workbench">
+                    <!-- LEFT COLUMN: CONTROL DECK -->
+                    <div class="calc-col">
+                        <!-- Panel A: API Workload & Editable Contract Rates -->
+                        <div class="calc-panel">
+                            <div class="calc-panel-head">
+                                <h2 class="calc-panel-title">
+                                    <svg class="calc-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M4 6h16M4 12h16M4 18h10"></path>
+                                        <circle cx="18" cy="18" r="2.5"></circle>
+                                    </svg>
+                                    01 · API Workload &amp; Contract Rates
+                                </h2>
+                                <span class="v-pill v-pill--live">Live</span>
+                            </div>
+
+                            <div class="calc-preset-grid" role="group" aria-label="API workload presets">
+                                <button type="button" class="calc-preset-btn" data-preset="frontier" aria-pressed="false">
+                                    <span class="calc-preset-name">Frontier Flagship API</span>
+                                    <span class="calc-preset-meta">$3.00 in / $15.00 out · 75% cache</span>
+                                </button>
+                                <button type="button" class="calc-preset-btn" data-preset="coding" aria-pressed="true">
+                                    <span class="calc-preset-name">Fast Production Coding API</span>
+                                    <span class="calc-preset-meta">$1.25 in / $5.00 out · 80% cache</span>
+                                </button>
+                                <button type="button" class="calc-preset-btn" data-preset="mini" aria-pressed="false">
+                                    <span class="calc-preset-name">High-Volume Mini / Edge API</span>
+                                    <span class="calc-preset-meta">$0.25 in / $1.00 out · 75% cache</span>
+                                </button>
+                                <button type="button" class="calc-preset-btn" data-preset="custom" aria-pressed="false">
+                                    <span class="calc-preset-name">Custom API Rate</span>
+                                    <span class="calc-preset-meta">Edit exact vendor contract rates</span>
+                                </button>
+                            </div>
+
+                            <div class="calc-ref-note">
+                                <svg class="calc-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <path d="M12 8v5M12 16.5h.01"></path>
+                                </svg>
+                                <span><strong>Reference Preset</strong> — edit Input $/1M, Output $/1M, and Cached Input Discount (%) below to match your exact contract rate.</span>
+                            </div>
+
+                            <div class="calc-fields">
+                                <div class="calc-field">
+                                    <label for="rate-input">Input Rate ($ / 1M tokens)</label>
+                                    <input class="calc-input" type="number" id="rate-input" min="0" max="500" step="0.05" value="1.25">
+                                </div>
+
+                                <div class="calc-field">
+                                    <label for="rate-output">Output Rate ($ / 1M tokens)</label>
+                                    <input class="calc-input" type="number" id="rate-output" min="0" max="1000" step="0.05" value="5.00">
+                                </div>
+
+                                <div class="calc-field">
+                                    <div class="calc-label-row">
+                                        <label for="cache-discount">Cached Input Discount (%)</label>
+                                        <span class="calc-field-val" id="cache-discount-val">80%</span>
+                                    </div>
+                                    <input class="calc-input" type="number" id="cache-discount" min="0" max="95" step="1" value="80">
+                                </div>
+
+                                <div class="calc-field">
+                                    <div class="calc-label-row">
+                                        <label for="cache-hit">Prompt Cache Hit Ratio (%)</label>
+                                        <span class="calc-field-val" id="cache-hit-val">60%</span>
+                                    </div>
+                                    <input class="calc-range" type="range" id="cache-hit" min="0" max="95" step="5" value="60">
+                                </div>
+
+                                <div class="calc-field">
+                                    <label for="input-tokens">Input Tokens / Request</label>
+                                    <input class="calc-input" type="number" id="input-tokens" min="0" max="2000000" step="100" value="10000">
+                                </div>
+
+                                <div class="calc-field">
+                                    <label for="output-tokens">Output Tokens / Request</label>
+                                    <input class="calc-input" type="number" id="output-tokens" min="0" max="200000" step="50" value="1500">
+                                </div>
+
+                                <div class="calc-field">
+                                    <label for="requests">API Requests / Month</label>
+                                    <input class="calc-input" type="number" id="requests" min="0" max="100000000" step="5000" value="250000">
+                                </div>
+
+                                <div class="calc-field">
+                                    <label for="fx-rate">EUR per USD (Audit FX)</label>
+                                    <input class="calc-input" type="number" id="fx-rate" min="0.50" max="1.50" step="0.01" value="0.92">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel B: RAG + Self-Hosted XENO-2765 Offload Simulator -->
+                        <div class="calc-panel">
+                            <div class="calc-panel-head">
+                                <h2 class="calc-panel-title">
+                                    <svg class="calc-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect x="4" y="4" width="16" height="6"></rect>
+                                        <rect x="4" y="14" width="16" height="6"></rect>
+                                        <path d="M8 7h2M8 17h2"></path>
+                                    </svg>
+                                    02 · RAG &amp; XENO-2765 CPU Offload
+                                </h2>
+                                <label class="calc-toggle-wrap" for="enable-offload">
+                                    <input type="checkbox" id="enable-offload" checked>
+                                    <span>Simulate Offload</span>
+                                </label>
+                            </div>
+
+                            <div class="calc-sim-body" id="sim-body">
+                                <div class="calc-fields">
+                                    <div class="calc-field calc-field--full">
+                                        <div class="calc-label-row">
+                                            <label for="corpus-keys">Vector Corpus Size (100K – 20M keys)</label>
+                                            <span class="calc-field-val" id="corpus-keys-val">2.00M keys</span>
+                                        </div>
+                                        <input class="calc-range" type="range" id="corpus-keys" min="100000" max="20000000" step="100000" value="2000000">
+                                        <div class="calc-snaps" role="group" aria-label="Corpus size quick presets">
+                                            <button type="button" class="calc-snap" data-keys="256000">256K</button>
+                                            <button type="button" class="calc-snap" data-keys="1000000">1M</button>
+                                            <button type="button" class="calc-snap is-active" data-keys="2000000">2M (verified)</button>
+                                            <button type="button" class="calc-snap" data-keys="10000000">10M</button>
+                                            <button type="button" class="calc-snap" data-keys="20000000">20M</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="calc-field">
+                                        <label for="vector-dim">Embedding Dimension (D)</label>
+                                        <select class="calc-select" id="vector-dim">
+                                            <option value="64" selected>D = 64 (XPv4 anchor)</option>
+                                            <option value="128">D = 128</option>
+                                            <option value="256">D = 256</option>
+                                            <option value="384">D = 384 (MiniLM / E5-sm)</option>
+                                            <option value="512">D = 512</option>
+                                            <option value="768">D = 768 (BGE / Nomic)</option>
+                                            <option value="1024">D = 1024 (BGE-large)</option>
+                                            <option value="1536">D = 1536 (OpenAI-3-sm)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="calc-field">
+                                        <label for="rag-calls">RAG Retrieval Calls / Month</label>
+                                        <input class="calc-input" type="number" id="rag-calls" min="0" max="500000000" step="25000" value="500000">
+                                    </div>
+
+                                    <div class="calc-field">
+                                        <label for="weight-precision">Model Weight Precision</label>
+                                        <select class="calc-select" id="weight-precision">
+                                            <option value="bf16" selected>BF16 — Bit-Exact v7e (66.62%)</option>
+                                            <option value="int8">INT8 — AVX2 GEMV (2.17×, lossy)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="calc-field">
+                                        <label for="model-params">Local Model Scale (Params)</label>
+                                        <select class="calc-select" id="model-params">
+                                            <option value="0.5" selected>0.5B (Qwen2.5-0.5B receipt)</option>
+                                            <option value="3">3B (Edge Instruct)</option>
+                                            <option value="7">7B (Workhorse CPU)</option>
+                                            <option value="14">14B (High-RAM CPU)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="calc-field calc-field--full">
+                                        <label for="vocab-regime">LM-Head / Distribution Regime</label>
+                                        <select class="calc-select" id="vocab-regime">
+                                            <option value="qwen152k" selected>Clustered Qwen2.5 (151,936×896) — 12.83× Argmax</option>
+                                            <option value="clust32k">Clustered 32K (32,768×896) — 17.00× Top-50</option>
+                                            <option value="flat">Flat / Isotropic (Negative Control) — Adaptive Dense Fallback</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="calc-field">
+                                        <div class="calc-label-row">
+                                            <label for="offload-pct">API Offload / Compaction (%)</label>
+                                            <span class="calc-field-val" id="offload-pct-val">40%</span>
+                                        </div>
+                                        <input class="calc-range" type="range" id="offload-pct" min="0" max="90" step="5" value="40">
+                                    </div>
+
+                                    <div class="calc-field">
+                                        <label for="node-cost">Dedicated Local CPU Node ($/mo)</label>
+                                        <input class="calc-input" type="number" id="node-cost" min="0" max="5000" step="10" value="120">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: LIVE TELEMETRY & VISUALIZATIONS -->
+                    <div class="calc-col calc-col--sticky">
+                        <!-- Readout 1: Monthly & Annual Spend + Stacked SVG -->
+                        <div class="calc-panel">
+                            <div class="calc-panel-head">
+                                <h2 class="calc-panel-title">
+                                    <svg class="calc-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M4 19h16M6 15V9M12 15V5M18 15v-3"></path>
+                                    </svg>
+                                    Spend Breakdown &amp; Unit Economics
+                                </h2>
+                                <span class="v-pill" id="active-preset-pill">Coding Preset</span>
+                            </div>
+
+                            <div class="calc-kpi-row">
+                                <div class="calc-kpi">
+                                    <span class="calc-kpi-label">Status Quo / Mo</span>
+                                    <span class="calc-kpi-val calc-kpi-val--accent" id="out-monthly-total">$3,570</span>
+                                    <span class="calc-kpi-sub" id="out-monthly-eur">€3,285 / mo</span>
+                                </div>
+                                <div class="calc-kpi">
+                                    <span class="calc-kpi-label">Annual Run-Rate</span>
+                                    <span class="calc-kpi-val" id="out-annual-total">$42,842</span>
+                                    <span class="calc-kpi-sub" id="out-cache-saved">Cache saves $1,500/mo</span>
+                                </div>
+                                <div class="calc-kpi">
+                                    <span class="calc-kpi-label">Unit Cost</span>
+                                    <span class="calc-kpi-val" id="out-per-req">$0.0140</span>
+                                    <span class="calc-kpi-sub" id="out-blended-1m">$1.22 / 1M blended</span>
+                                </div>
+                            </div>
+
+                            <!-- Inline Crisp SVG Stacked Spend Bar -->
+                            <svg id="svg-stacked" class="calc-svg-box" viewBox="0 0 600 44" role="img" aria-label="Monthly spend stacked breakdown bar">
+                                <rect x="0" y="6" width="600" height="22" fill="var(--v-bg)" stroke="var(--v-line)" stroke-width="1"></rect>
+                                <rect id="bar-uncached" x="1" y="7" width="210" height="20" fill="var(--v-accent)"></rect>
+                                <rect id="bar-cached" x="211" y="7" width="63" height="20" fill="var(--v-ok)" fill-opacity="0.55"></rect>
+                                <rect id="bar-output" x="274" y="7" width="314" height="20" fill="var(--v-accent-2)"></rect>
+                                <rect id="bar-rag" x="588" y="7" width="11" height="20" fill="var(--v-warn)"></rect>
+                                <text id="bar-caption" x="0" y="40" fill="var(--v-muted)" font-family="IBM Plex Mono, monospace" font-size="10">STATUS QUO MIX: 35% UNCACHED · 11% CACHED · 53% OUTPUT · 2% MANAGED RAG</text>
+                            </svg>
+
+                            <div class="calc-legend">
+                                <span class="calc-legend-item"><span class="calc-swatch calc-swatch--uncached"></span>Uncached Input</span>
+                                <span class="calc-legend-item"><span class="calc-swatch calc-swatch--cached"></span>Cached Input</span>
+                                <span class="calc-legend-item"><span class="calc-swatch calc-swatch--output"></span>Output Tokens</span>
+                                <span class="calc-legend-item"><span class="calc-swatch calc-swatch--rag"></span>Managed Vector Proxy</span>
+                            </div>
+
+                            <table class="calc-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cost Component</th>
+                                        <th>Monthly</th>
+                                        <th>Annual</th>
+                                        <th>Share</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Uncached Input Tokens</td>
+                                        <td id="tbl-uncached-mo">$1,250.00</td>
+                                        <td id="tbl-uncached-yr">$15,000</td>
+                                        <td id="tbl-uncached-pct">35.0%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cached Input Tokens</td>
+                                        <td id="tbl-cached-mo">$375.00</td>
+                                        <td id="tbl-cached-yr">$4,500</td>
+                                        <td id="tbl-cached-pct">10.5%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Output Tokens</td>
+                                        <td id="tbl-output-mo">$1,875.00</td>
+                                        <td id="tbl-output-yr">$22,500</td>
+                                        <td id="tbl-output-pct">52.5%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Managed RAM-Vector / RAG Proxy</td>
+                                        <td id="tbl-rag-mo">$70.20</td>
+                                        <td id="tbl-rag-yr">$842</td>
+                                        <td id="tbl-rag-pct">2.0%</td>
+                                    </tr>
+                                    <tr class="calc-row-total">
+                                        <td>Total Baseline (API + RAG)</td>
+                                        <td id="tbl-total-mo">$3,570.20</td>
+                                        <td id="tbl-total-yr">$42,842</td>
+                                        <td>100.0%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Readout 2: 12-Month Trajectory & 5-Day Audit Payback SVG -->
+                        <div class="calc-panel">
+                            <div class="calc-panel-head">
+                                <h2 class="calc-panel-title">
+                                    <svg class="calc-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M4 19h16M5 16l5-4 4 2 5-7"></path>
+                                    </svg>
+                                    12-Month Trajectory &amp; €3,500 HT Audit Payback
+                                </h2>
+                                <span class="v-pill v-pill--live" id="payback-pill">Break-Even</span>
+                            </div>
+
+                            <svg id="svg-trajectory" class="calc-svg-box" viewBox="0 0 600 220" role="img" aria-label="12-month cumulative cost trajectory comparing status quo cloud spend against XENO-2765 hybrid offload including 3500 EUR audit">
+                                <!-- Gridlines -->
+                                <g stroke="var(--v-line-soft)" stroke-width="1">
+                                    <line x1="56" y1="24" x2="578" y2="24"></line>
+                                    <line x1="56" y1="66" x2="578" y2="66"></line>
+                                    <line x1="56" y1="108" x2="578" y2="108"></line>
+                                    <line x1="56" y1="150" x2="578" y2="150"></line>
+                                </g>
+                                <!-- Axes -->
+                                <line x1="56" y1="184" x2="578" y2="184" stroke="var(--v-line)" stroke-width="1"></line>
+                                <line x1="56" y1="20" x2="56" y2="184" stroke="var(--v-line)" stroke-width="1"></line>
+                                <!-- Y-axis labels -->
+                                <g fill="var(--v-muted)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">
+                                    <text id="traj-y-max" x="48" y="28">$45k</text>
+                                    <text id="traj-y-mid" x="48" y="108">$23k</text>
+                                    <text x="48" y="187">$0</text>
+                                </g>
+                                <!-- X-axis labels -->
+                                <g fill="var(--v-muted)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">
+                                    <text x="56" y="201">M0</text>
+                                    <text x="186" y="201">M3</text>
+                                    <text x="317" y="201">M6</text>
+                                    <text x="447" y="201">M9</text>
+                                    <text x="578" y="201">M12</text>
+                                </g>
+                                <!-- Savings wedge fill -->
+                                <polygon id="traj-wedge" points="56,184 578,184" fill="var(--v-accent)" fill-opacity="0.10"></polygon>
+                                <!-- Status quo cumulative line -->
+                                <polyline id="traj-line-sq" fill="none" stroke="var(--v-accent-2)" stroke-width="2" stroke-dasharray="5 4" points="56,184 578,24"></polyline>
+                                <!-- XENO hybrid + audit cumulative line -->
+                                <polyline id="traj-line-xeno" fill="none" stroke="var(--v-accent)" stroke-width="2.2" points="56,170 578,74"></polyline>
+                                <!-- Break-even crosshair -->
+                                <line id="traj-be-line" x1="178" y1="24" x2="178" y2="184" stroke="var(--v-accent)" stroke-width="1" stroke-dasharray="2 3"></line>
+                                <circle id="traj-be-dot" cx="178" cy="146" r="4.5" fill="var(--v-bg)" stroke="var(--v-accent)" stroke-width="2"></circle>
+                                <text id="traj-be-label" x="186" y="38" fill="var(--v-accent)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">PAYBACK: 2.8 MO</text>
+                                <!-- Endpoint labels -->
+                                <text id="traj-end-sq" x="574" y="16" fill="var(--v-accent-2)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">STATUS QUO: $42.8k</text>
+                                <text id="traj-end-xeno" x="574" y="66" fill="var(--v-accent)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">HYBRID + AUDIT: $30.4k</text>
+                            </svg>
+
+                            <div class="calc-payback-bar">
+                                <div>
+                                    <span class="calc-payback-title">5-Day CPU / RAG Audit (€3,500 HT)</span>
+                                    <span class="calc-payback-num" id="out-payback-summary">86 days (2.8 months)</span>
+                                </div>
+                                <div class="calc-payback-meta" id="out-payback-detail">
+                                    Hybrid run-rate: $2,220/mo · Saves $1,350/mo
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Readout 3: Local / CPU Infrastructure Telemetry (Verified Receipts) -->
+                        <div class="calc-panel">
+                            <div class="calc-panel-head">
+                                <h2 class="calc-panel-title">
+                                    <svg class="calc-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect x="6" y="6" width="12" height="12"></rect>
+                                        <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+                                    </svg>
+                                    Local / CPU Infrastructure Comparison (XENO-2765)
+                                </h2>
+                                <span class="v-pill v-pill--live">0 Misses</span>
+                            </div>
+
+                            <div class="calc-infra-grid">
+                                <div class="calc-infra-cell">
+                                    <span class="calc-infra-k">FP32 vs XPv4 MapViewOfFile RAM</span>
+                                    <span class="calc-infra-v"><em id="infra-mmap-ram">1.75 MiB</em> <small id="infra-ram-ratio">314×</small></span>
+                                    <span class="calc-infra-d" id="infra-ram-detail">FP32 raw: 488.3 MiB · XPv4 disk: 549.8 MiB · 99.95% super-pages untouched (11/11 parity)</span>
+                                </div>
+
+                                <div class="calc-infra-cell">
+                                    <span class="calc-infra-k">Weight Storage &amp; Codec</span>
+                                    <span class="calc-infra-v"><em id="infra-weight-size">635 MiB</em> <small id="infra-weight-ratio">66.62%</small></span>
+                                    <span class="calc-infra-d" id="infra-weight-detail">v7e bit-exact BF16 (memcmp == 0, ~186–340× faster encode than lzma-9) vs 954 MiB raw</span>
+                                </div>
+
+                                <div class="calc-infra-cell">
+                                    <span class="calc-infra-k">Vocabulary Horizon LM-Head</span>
+                                    <span class="calc-infra-v"><em id="infra-vocab-speed">12.83×</em> <small id="infra-vocab-tag">Qwen2.5-152K</small></span>
+                                    <span class="calc-infra-d" id="infra-vocab-detail">4.44 ms vs 56.94 ms dense Argmax (5.01× Gumbel T=0.7) · 32K Top-50: 17.00× (98.44% skipped)</span>
+                                </div>
+
+                                <div class="calc-infra-cell">
+                                    <span class="calc-infra-k">Compute &amp; Retrieval Kernels</span>
+                                    <span class="calc-infra-v"><em id="infra-kernel-speed">2.17×</em> <small id="infra-kernel-tag">INT8 GEMV</small></span>
+                                    <span class="calc-infra-d" id="infra-kernel-detail">xeno_int8_gemv (0.800 ms, cos=0.999946, lossy) · xeno_py.VectorDB 256K: 311.99× committed / 32.38× in-RAM</span>
+                                </div>
+                            </div>
+
+                            <div class="calc-caveat is-alert" id="infra-caveat">
+                                <strong>Honest 2C &amp; Negative-Control Caveat:</strong> On a 2-core CPU (Intel i7-7660U), lossless dense BF16 GEMV stays <code>&lt;1×</code> — use <code>v7e</code> (<code>66.62%</code>, <code>memcmp == 0</code>) for storage/streaming and <code>xeno_int8_gemv</code> (<code>2.17×</code>, lossy) for compute. Flat vocabularies trigger adaptive dense fallback (<code>10/10</code>, <code>8/8</code>) with <code>0 misses</code>; Isotropic-1M stays <code>1.77×–2.17×</code>.
+                            </div>
+                        </div>
+
+                        <!-- Readout 4: 1-Click Export & Next Step -->
+                        <div class="calc-panel">
+                            <div class="calc-panel-head">
+                                <h2 class="calc-panel-title">
+                                    <svg class="calc-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 3v12M7 10l5 5 5-5M5 20h14"></path>
+                                    </svg>
+                                    Export Architecture Brief &amp; Scope Audit
+                                </h2>
+                                <span class="calc-status" id="export-status" role="status" aria-live="polite"></span>
+                            </div>
+
+                            <div class="calc-actions">
+                                <button type="button" class="v-btn" id="btn-copy-md">Copy Markdown Brief</button>
+                                <button type="button" class="v-btn" id="btn-copy-json">Copy JSON</button>
+                                <button type="button" class="v-btn v-btn--quiet" id="btn-reset">Reset</button>
+                                <a href="/sponsors.html#audit" class="v-btn v-btn--solid">Scope 5-Day Audit <span>→</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- § 02 Methodology & Hardware Receipts -->
+        <section class="v-sec" id="methodology">
+            <div class="container">
+                <div class="v-sec-head">
+                    <div data-reveal>
+                        <span class="v-sec-no">§ 02 · Methodology &amp; Receipts</span>
+                        <h2 class="v-sec-title">Transparent math, <em>verified hardware</em></h2>
+                    </div>
+                    <p class="v-sec-desc" data-reveal>Every architectural ratio in this console is anchored to open C99/AVX2 benchmarks compiled with <code>-Wall -Wextra -Werror -ffp-contract=off</code> on a 2C/4T laptop CPU (0 GPU). Reproduce them locally via <a href="/sponsors.html#repro"><code>bench_repro.ps1</code></a>.</p>
                 </div>
 
-                <div class="calculator-container">
-                    <form id="cost-form" class="calculator-form">
-                        <div class="form-group">
-                            <label for="model">Model</label>
-                            <select id="model" name="model">
-                                <option value="gpt-4">GPT-4</option>
-                                <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
-                                <option value="claude-3-opus">Claude 3 Opus</option>
-                                <option value="claude-3-sonnet">Claude 3 Sonnet</option>
-                                <option value="claude-3-haiku">Claude 3 Haiku</option>
-                                <option value="gemini-pro">Gemini Pro</option>
-                            </select>
+                <div class="v-cap-grid" data-reveal>
+                    <div class="v-cap">
+                        <div class="v-cap-head">
+                            <h3>API &amp; Managed RAG Formula</h3><span class="v-cap-id">CLIENT-SIDE</span>
                         </div>
+                        <ul>
+                            <li><strong>Token Spend:</strong> splits input tokens by <code>Cache Hit %</code>, applies <code>Cached Input Discount %</code>, and prices output tokens directly at your edited <code>$/1M</code> contract rates.</li>
+                            <li><strong>Managed Vector Proxy:</strong> estimates RAM-resident managed pods at <code>1.5× FP32</code> index RAM (<code>$42/GiB-mo</code>, <code>$70</code> floor) plus <code>$0.40/1M</code> RAG calls when offload simulation is active.</li>
+                            <li><strong>Payback:</strong> divides fixed <code>€3,500 HT</code> audit fee (converted at your editable FX rate) by net monthly savings after local CPU node hosting.</li>
+                        </ul>
+                    </div>
 
-                        <div class="form-group">
-                            <label for="input-tokens">Input tokens (per request)</label>
-                            <input type="number" id="input-tokens" name="input-tokens" min="1" step="1" inputmode="numeric" value="1000">
+                    <div class="v-cap">
+                        <div class="v-cap-head">
+                            <h3>XENO-2765 Verified Anchors</h3><span class="v-cap-id">i7-7660U · 0 GPU</span>
                         </div>
+                        <ul>
+                            <li><strong>XPv4 <code>MapViewOfFile</code>:</strong> <code>2M × 64D</code> (<code>549.8 MiB</code> on disk) runs in <strong><code>1.75 MiB</code></strong> resident RAM header (<strong><code>314×</code></strong> reduction), <code>99.95%</code> super-pages untouched, <code>11/11</code> parity.</li>
+                            <li><strong>Weights &amp; GEMV:</strong> real Qwen2.5-0.5B BF16 (290 tensors) compresses to <strong><code>66.62%</code></strong> bit-exact (<code>v7e</code>, <code>memcmp == 0</code>); <code>xeno_int8_gemv</code> reaches <strong><code>2.17×</code></strong> (<code>cos=0.999946</code>, lossy).</li>
+                            <li><strong>LM-Head &amp; Python:</strong> Vocabulary Horizon hits <strong><code>12.83×</code></strong> (Qwen2.5-152K Argmax) and <strong><code>17.00×</code></strong> (32K Top-50); <code>xeno_py.VectorDB</code> hits <strong><code>311.99×</code></strong> committed (256K).</li>
+                        </ul>
+                    </div>
 
-                        <div class="form-group">
-                            <label for="output-tokens">Output tokens (per request)</label>
-                            <input type="number" id="output-tokens" name="output-tokens" min="1" step="1" inputmode="numeric" value="500">
+                    <div class="v-cap">
+                        <div class="v-cap-head">
+                            <h3>Negative Controls &amp; Limits</h3><span class="v-cap-id">HONEST BOUNDS</span>
                         </div>
-
-                        <div class="form-group">
-                            <label for="requests">Requests (per month)</label>
-                            <input type="number" id="requests" name="requests" min="1" step="1" inputmode="numeric" value="1000">
-                        </div>
-
-                        <button type="submit" class="btn btn--solid">Calculate Cost</button>
-                    </form>
-
-                    <div id="results" class="calculator-results" aria-live="polite">
-                        <h2>Estimated Monthly Cost</h2>
-                        <div class="result-item">
-                            <span class="result-label">Total Cost</span>
-                            <span id="total-cost" class="result-value">—</span>
-                        </div>
-                        <div class="result-item">
-                            <span class="result-label">Cost per Request</span>
-                            <span id="cost-per-request" class="result-value">—</span>
-                        </div>
-                        <div class="result-item">
-                            <span class="result-label">Input Cost</span>
-                            <span id="input-cost" class="result-value">—</span>
-                        </div>
-                        <div class="result-item">
-                            <span class="result-label">Output Cost</span>
-                            <span id="output-cost" class="result-value">—</span>
-                        </div>
-                        <p class="calculator-hint">Fill in the form and press "Calculate Cost" — estimates appear
-                            here instantly.</p>
-                        <p class="disclaimer">* Estimates based on list pricing. Actual costs may vary. For precise
-                            quotes and architecture audits, <a href="/#contact"
-                                style="color: var(--accent);">get in touch</a>.</p>
+                        <ul>
+                            <li><strong>2C Dense BF16 GEMV:</strong> lossless dense BF16 GEMV remains <code>&lt;1×</code> on 2 cores due to unpack cost; pair <code>v7e</code> storage with INT8 compute or multi-core hosts.</li>
+                            <li><strong>Flat / Isotropic Data:</strong> flat vocabularies fall back cleanly to dense (<code>10/10</code>, <code>8/8</code>, <code>0 misses</code>); isotropic-1M vectors hold <code>1.77×–2.17×</code> without accuracy loss.</li>
+                            <li><strong>Low-Spend Workloads:</strong> if local node hosting exceeds offloaded API savings, the console flags negative ROI rather than forcing an artificial break-even.</li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-inner">
-            <nav class="footer-nav" aria-label="Footer navigation">
+    <footer class="v-footer">
+        <div class="container v-footer-inner">
+            <nav class="v-footer-nav" aria-label="Footer navigation">
                 <a href="/">Home</a>
-                <a href="/#research">Papers</a>
+                <a href="/#systems">Systems</a>
+                <a href="/#research">Research</a>
+                <a href="/sponsors.html">Sponsors</a>
+                <a href="/calculator.html">Calculator</a>
                 <a href="/#contact">Contact</a>
             </nav>
-            <div class="footer-colophon">
-                <p>© 2026 Romain Abdel-Aal. All rights reserved. · Set in Fraunces, Spectral, and IBM Plex Mono.</p>
-            </div>
+            <p class="v-colophon">© 2026 Romain Abdel-Aal · Paris, France. Set in Fraunces, Spectral, and IBM Plex Mono. All TCO calculations execute locally in-browser; XENO-2765 receipts verified on Intel i7-7660U (2C/4T, 0 GPU).</p>
         </div>
     </footer>
 
     <script src="/scripts/theme.js" defer></script>
+    <script src="/scripts/site.js" defer></script>
     <script>
-        const pricing = {
-            'gpt-4': { input: 0.03, output: 0.06 },
-            'gpt-3.5-turbo': { input: 0.0015, output: 0.002 },
-            'claude-3-opus': { input: 0.015, output: 0.075 },
-            'claude-3-sonnet': { input: 0.003, output: 0.015 },
-            'claude-3-haiku': { input: 0.00025, output: 0.00125 },
-            'gemini-pro': { input: 0.00025, output: 0.0005 }
-        };
+        (function () {
+            "use strict";
 
-        document.getElementById('cost-form').addEventListener('submit', function (e) {
-            e.preventDefault();
+            var AUDIT_EUR = 3500;
+            var ANCHOR_FP32_MIB = (2000000 * 64 * 4) / (1024 * 1024); // 488.28125 MiB
+            var ANCHOR_XPV4_DISK_MIB = 549.8;
+            var ANCHOR_XPV4_RAM_MIB = 1.75;
+            var DISK_TO_FP32 = ANCHOR_XPV4_DISK_MIB / ANCHOR_FP32_MIB;
+            var RAM_TO_DISK = ANCHOR_XPV4_RAM_MIB / ANCHOR_XPV4_DISK_MIB;
+            var V7E_RATIO = 0.6662;
 
-            const model = document.getElementById('model').value;
-            const inputTokens = parseInt(document.getElementById('input-tokens').value);
-            const outputTokens = parseInt(document.getElementById('output-tokens').value);
-            const requests = parseInt(document.getElementById('requests').value);
+            var PRESETS = {
+                frontier: {
+                    label: "Frontier Flagship",
+                    rateInput: 3.00,
+                    rateOutput: 15.00,
+                    cacheDiscount: 75,
+                    cacheHit: 40,
+                    inputTokens: 6000,
+                    outputTokens: 1200,
+                    requests: 120000
+                },
+                coding: {
+                    label: "Fast Coding",
+                    rateInput: 1.25,
+                    rateOutput: 5.00,
+                    cacheDiscount: 80,
+                    cacheHit: 60,
+                    inputTokens: 10000,
+                    outputTokens: 1500,
+                    requests: 250000
+                },
+                mini: {
+                    label: "Mini / Edge",
+                    rateInput: 0.25,
+                    rateOutput: 1.00,
+                    cacheDiscount: 75,
+                    cacheHit: 50,
+                    inputTokens: 2500,
+                    outputTokens: 450,
+                    requests: 1200000
+                }
+            };
 
-            const rates = pricing[model];
-            const inputCost = (inputTokens / 1000) * rates.input * requests;
-            const outputCost = (outputTokens / 1000) * rates.output * requests;
-            const totalCost = inputCost + outputCost;
-            const costPerRequest = totalCost / requests;
+            var VOCAB_INFO = {
+                qwen152k: {
+                    speed: "12.83×",
+                    tag: "Qwen2.5-152K",
+                    detail: "4.44 ms vs 56.94 ms dense Argmax (5.01× Gumbel T=0.7) · 32K Top-50: 17.00× (98.44% skipped)"
+                },
+                clust32k: {
+                    speed: "17.00×",
+                    tag: "32K Top-50",
+                    detail: "0.45 ms vs 7.65 ms dense (98.44% skipped, 11.77× Argmax) · Qwen2.5-152K Argmax: 12.83×"
+                },
+                flat: {
+                    speed: "1.00×",
+                    tag: "Dense Fallback",
+                    detail: "Flat vocab negative control triggers adaptive dense fallback (10/10, 8/8) with 0 misses · Isotropic-1M: 1.77×–2.17×"
+                }
+            };
 
-            document.getElementById('total-cost').textContent = `$${totalCost.toFixed(2)}`;
-            document.getElementById('cost-per-request').textContent = `$${costPerRequest.toFixed(4)}`;
-            document.getElementById('input-cost').textContent = `$${inputCost.toFixed(2)}`;
-            document.getElementById('output-cost').textContent = `$${outputCost.toFixed(2)}`;
+            var activePreset = "coding";
+            var lastSnapshot = null;
 
-            document.querySelector('.calculator-hint').style.display = 'none';
-        });
+            var els = {
+                presetBtns: document.querySelectorAll("[data-preset]"),
+                snapBtns: document.querySelectorAll("[data-keys]"),
+                rateInput: document.getElementById("rate-input"),
+                rateOutput: document.getElementById("rate-output"),
+                cacheDiscount: document.getElementById("cache-discount"),
+                cacheDiscountVal: document.getElementById("cache-discount-val"),
+                cacheHit: document.getElementById("cache-hit"),
+                cacheHitVal: document.getElementById("cache-hit-val"),
+                inputTokens: document.getElementById("input-tokens"),
+                outputTokens: document.getElementById("output-tokens"),
+                requests: document.getElementById("requests"),
+                fxRate: document.getElementById("fx-rate"),
+                enableOffload: document.getElementById("enable-offload"),
+                simBody: document.getElementById("sim-body"),
+                corpusKeys: document.getElementById("corpus-keys"),
+                corpusKeysVal: document.getElementById("corpus-keys-val"),
+                vectorDim: document.getElementById("vector-dim"),
+                ragCalls: document.getElementById("rag-calls"),
+                weightPrecision: document.getElementById("weight-precision"),
+                modelParams: document.getElementById("model-params"),
+                vocabRegime: document.getElementById("vocab-regime"),
+                offloadPct: document.getElementById("offload-pct"),
+                offloadPctVal: document.getElementById("offload-pct-val"),
+                nodeCost: document.getElementById("node-cost"),
+                // Hero ribbon
+                heroApiMonthly: document.getElementById("hero-api-monthly"),
+                heroApiAnnual: document.getElementById("hero-api-annual"),
+                heroMmapRam: document.getElementById("hero-mmap-ram"),
+                heroMmapRatio: document.getElementById("hero-mmap-ratio"),
+                hero12mNet: document.getElementById("hero-12m-net"),
+                hero12mSub: document.getElementById("hero-12m-sub"),
+                heroPayback: document.getElementById("hero-payback"),
+                heroPaybackSub: document.getElementById("hero-payback-sub"),
+                // Breakdown readouts
+                activePresetPill: document.getElementById("active-preset-pill"),
+                outMonthlyTotal: document.getElementById("out-monthly-total"),
+                outMonthlyEur: document.getElementById("out-monthly-eur"),
+                outAnnualTotal: document.getElementById("out-annual-total"),
+                outCacheSaved: document.getElementById("out-cache-saved"),
+                outPerReq: document.getElementById("out-per-req"),
+                outBlended1m: document.getElementById("out-blended-1m"),
+                barUncached: document.getElementById("bar-uncached"),
+                barCached: document.getElementById("bar-cached"),
+                barOutput: document.getElementById("bar-output"),
+                barRag: document.getElementById("bar-rag"),
+                barCaption: document.getElementById("bar-caption"),
+                tblUncachedMo: document.getElementById("tbl-uncached-mo"),
+                tblUncachedYr: document.getElementById("tbl-uncached-yr"),
+                tblUncachedPct: document.getElementById("tbl-uncached-pct"),
+                tblCachedMo: document.getElementById("tbl-cached-mo"),
+                tblCachedYr: document.getElementById("tbl-cached-yr"),
+                tblCachedPct: document.getElementById("tbl-cached-pct"),
+                tblOutputMo: document.getElementById("tbl-output-mo"),
+                tblOutputYr: document.getElementById("tbl-output-yr"),
+                tblOutputPct: document.getElementById("tbl-output-pct"),
+                tblRagMo: document.getElementById("tbl-rag-mo"),
+                tblRagYr: document.getElementById("tbl-rag-yr"),
+                tblRagPct: document.getElementById("tbl-rag-pct"),
+                tblTotalMo: document.getElementById("tbl-total-mo"),
+                tblTotalYr: document.getElementById("tbl-total-yr"),
+                // Trajectory SVG
+                paybackPill: document.getElementById("payback-pill"),
+                trajYMax: document.getElementById("traj-y-max"),
+                trajYMid: document.getElementById("traj-y-mid"),
+                trajWedge: document.getElementById("traj-wedge"),
+                trajLineSq: document.getElementById("traj-line-sq"),
+                trajLineXeno: document.getElementById("traj-line-xeno"),
+                trajBeLine: document.getElementById("traj-be-line"),
+                trajBeDot: document.getElementById("traj-be-dot"),
+                trajBeLabel: document.getElementById("traj-be-label"),
+                trajEndSq: document.getElementById("traj-end-sq"),
+                trajEndXeno: document.getElementById("traj-end-xeno"),
+                outPaybackSummary: document.getElementById("out-payback-summary"),
+                outPaybackDetail: document.getElementById("out-payback-detail"),
+                // Infra readouts
+                infraMmapRam: document.getElementById("infra-mmap-ram"),
+                infraRamRatio: document.getElementById("infra-ram-ratio"),
+                infraRamDetail: document.getElementById("infra-ram-detail"),
+                infraWeightSize: document.getElementById("infra-weight-size"),
+                infraWeightRatio: document.getElementById("infra-weight-ratio"),
+                infraWeightDetail: document.getElementById("infra-weight-detail"),
+                infraVocabSpeed: document.getElementById("infra-vocab-speed"),
+                infraVocabTag: document.getElementById("infra-vocab-tag"),
+                infraVocabDetail: document.getElementById("infra-vocab-detail"),
+                infraKernelSpeed: document.getElementById("infra-kernel-speed"),
+                infraKernelTag: document.getElementById("infra-kernel-tag"),
+                infraKernelDetail: document.getElementById("infra-kernel-detail"),
+                infraCaveat: document.getElementById("infra-caveat"),
+                // Export
+                btnCopyMd: document.getElementById("btn-copy-md"),
+                btnCopyJson: document.getElementById("btn-copy-json"),
+                btnReset: document.getElementById("btn-reset"),
+                exportStatus: document.getElementById("export-status")
+            };
+
+            function clamp(val, min, max, fallback) {
+                var n = Number(val);
+                if (!Number.isFinite(n)) return fallback;
+                return Math.min(max, Math.max(min, n));
+            }
+
+            function fmtMoney(n, sym, dec) {
+                var sign = n < 0 ? "-" : "";
+                var abs = Math.abs(n);
+                var fixed = typeof dec === "number" ? dec : (abs >= 1000 ? 0 : 2);
+                return sign + sym + abs.toLocaleString("en-US", {
+                    minimumFractionDigits: fixed,
+                    maximumFractionDigits: fixed
+                });
+            }
+
+            function fmtShortMoney(n) {
+                var sign = n < 0 ? "-" : "";
+                var abs = Math.abs(n);
+                if (abs >= 1000000) return sign + "$" + (abs / 1000000).toFixed(2) + "M";
+                if (abs >= 1000) return sign + "$" + (abs / 1000).toFixed(1) + "k";
+                return sign + "$" + Math.round(abs);
+            }
+
+            function fmtMem(mib) {
+                if (mib >= 1024) return (mib / 1024).toFixed(2) + " GiB";
+                if (mib >= 100) return mib.toFixed(1) + " MiB";
+                return mib.toFixed(2) + " MiB";
+            }
+
+            function fmtKeys(n) {
+                if (n >= 1000000) return (n / 1000000).toFixed(2).replace(/\.00$/, ".0") + "M keys";
+                return Math.round(n / 1000) + "K keys";
+            }
+
+            function setPresetButtons(name) {
+                activePreset = name;
+                els.presetBtns.forEach(function (btn) {
+                    btn.setAttribute("aria-pressed", String(btn.getAttribute("data-preset") === name));
+                });
+                els.activePresetPill.textContent = PRESETS[name] ? (PRESETS[name].label + " Preset") : "Custom Rate";
+            }
+
+            function applyPreset(name) {
+                setPresetButtons(name);
+                var p = PRESETS[name];
+                if (!p) {
+                    els.rateInput.focus();
+                    recalculate();
+                    return;
+                }
+                els.rateInput.value = p.rateInput.toFixed(2);
+                els.rateOutput.value = p.rateOutput.toFixed(2);
+                els.cacheDiscount.value = String(p.cacheDiscount);
+                els.cacheHit.value = String(p.cacheHit);
+                els.inputTokens.value = String(p.inputTokens);
+                els.outputTokens.value = String(p.outputTokens);
+                els.requests.value = String(p.requests);
+                recalculate();
+            }
+
+            function syncKeySnaps(keys) {
+                els.snapBtns.forEach(function (btn) {
+                    var target = Number(btn.getAttribute("data-keys"));
+                    btn.classList.toggle("is-active", Math.abs(keys - target) < 50000);
+                });
+            }
+
+            function recalculate() {
+                var rateIn = clamp(els.rateInput.value, 0, 500, 1.25);
+                var rateOut = clamp(els.rateOutput.value, 0, 1000, 5.00);
+                var cacheDisc = clamp(els.cacheDiscount.value, 0, 95, 80);
+                var cacheHit = clamp(els.cacheHit.value, 0, 95, 60);
+                var inTok = clamp(els.inputTokens.value, 0, 2000000, 10000);
+                var outTok = clamp(els.outputTokens.value, 0, 200000, 1500);
+                var reqs = clamp(els.requests.value, 0, 100000000, 250000);
+                var fx = clamp(els.fxRate.value, 0.50, 1.50, 0.92);
+
+                var offloadOn = els.enableOffload.checked;
+                els.simBody.classList.toggle("is-disabled", !offloadOn);
+
+                var keys = clamp(els.corpusKeys.value, 100000, 20000000, 2000000);
+                var dim = clamp(els.vectorDim.value, 64, 1536, 64);
+                var ragCalls = clamp(els.ragCalls.value, 0, 500000000, 500000);
+                var precision = els.weightPrecision.value === "int8" ? "int8" : "bf16";
+                var paramsB = clamp(els.modelParams.value, 0.5, 70, 0.5);
+                var vocabRegime = VOCAB_INFO[els.vocabRegime.value] ? els.vocabRegime.value : "qwen152k";
+                var offloadPct = clamp(els.offloadPct.value, 0, 90, 40);
+                var nodeCost = clamp(els.nodeCost.value, 0, 5000, 120);
+
+                // Live slider value labels
+                els.cacheDiscountVal.textContent = Math.round(cacheDisc) + "%";
+                els.cacheHitVal.textContent = Math.round(cacheHit) + "%";
+                els.corpusKeysVal.textContent = fmtKeys(keys);
+                els.offloadPctVal.textContent = Math.round(offloadPct) + "%";
+                syncKeySnaps(keys);
+
+                // 1. API token economics
+                var totalInTok = inTok * reqs;
+                var cachedInTok = totalInTok * (cacheHit / 100);
+                var uncachedInTok = totalInTok - cachedInTok;
+                var totalOutTok = outTok * reqs;
+
+                var uncachedCost = (uncachedInTok / 1e6) * rateIn;
+                var cachedCost = (cachedInTok / 1e6) * rateIn * (1 - cacheDisc / 100);
+                var outputCost = (totalOutTok / 1e6) * rateOut;
+                var apiMonthly = uncachedCost + cachedCost + outputCost;
+                var cacheSavingsMo = (cachedInTok / 1e6) * rateIn * (cacheDisc / 100);
+
+                var totalTokens = totalInTok + totalOutTok;
+                var costPerReq = reqs > 0 ? (apiMonthly / reqs) : 0;
+                var blendedPer1M = totalTokens > 0 ? (apiMonthly / (totalTokens / 1e6)) : 0;
+
+                // 2. Vector & Weight Memory Footprint (Verified Anchors)
+                var fp32MiB = (keys * dim * 4) / (1024 * 1024);
+                var xpv4DiskMiB = fp32MiB * DISK_TO_FP32;
+                var xpv4RamMiB = xpv4DiskMiB * RAM_TO_DISK;
+                var ramReduction = xpv4RamMiB > 0 ? Math.round(xpv4DiskMiB / xpv4RamMiB) : 314;
+
+                // Managed RAM-resident Vector DB proxy (1.5x FP32 HNSW RAM at $42/GiB-mo, $70 floor + $0.40/1M calls)
+                var managedRamGiB = (fp32MiB * 1.5) / 1024;
+                var managedRagMonthly = offloadOn ? (Math.max(70, managedRamGiB * 42) + (ragCalls / 1e6) * 0.40) : 0;
+
+                var statusQuoMonthly = apiMonthly + managedRagMonthly;
+                var statusQuoAnnual = statusQuoMonthly * 12;
+
+                // Weight storage (BF16 raw vs v7e 66.62% bit-exact, or INT8 50% lossy)
+                var rawBf16MiB = (paramsB * 1e9 * 2) / (1024 * 1024);
+                var v7eMiB = rawBf16MiB * V7E_RATIO;
+                var int8MiB = rawBf16MiB * 0.5;
+
+                // 3. Hybrid Offload & 5-Day Audit Payback
+                var auditUSD = AUDIT_EUR / fx;
+                var hybridMonthly = offloadOn
+                    ? (apiMonthly * (1 - offloadPct / 100) + nodeCost)
+                    : statusQuoMonthly;
+                var monthlySavings = statusQuoMonthly - hybridMonthly;
+                var net12MoSavings = (monthlySavings * 12) - auditUSD;
+                var paybackMonths = (offloadOn && monthlySavings > 0) ? (auditUSD / monthlySavings) : Infinity;
+                var paybackDays = Number.isFinite(paybackMonths) ? (paybackMonths * 30.4375) : Infinity;
+
+                // --- Update Hero Ribbon ---
+                els.heroApiMonthly.textContent = fmtMoney(apiMonthly, "$");
+                els.heroApiAnnual.textContent = fmtMoney(apiMonthly * 12, "$", 0) + " / yr · " + fmtMoney(apiMonthly * fx, "€", 0) + " / mo";
+
+                if (xpv4RamMiB >= 1024) {
+                    els.heroMmapRam.innerHTML = (xpv4RamMiB / 1024).toFixed(2) + "<sup>GiB</sup>";
+                } else {
+                    els.heroMmapRam.innerHTML = xpv4RamMiB.toFixed(2) + "<sup>MiB</sup>";
+                }
+                els.heroMmapRatio.textContent = "vs " + fmtMem(xpv4DiskMiB) + " disk · " + ramReduction + "× RAM cut";
+
+                if (!offloadOn) {
+                    els.hero12mNet.textContent = "—";
+                    els.hero12mSub.textContent = "Enable offload simulator";
+                    els.heroPayback.innerHTML = "OFF";
+                    els.heroPaybackSub.textContent = "API-only calculation";
+                } else if (monthlySavings <= 0) {
+                    els.hero12mNet.textContent = fmtMoney(net12MoSavings, "$", 0);
+                    els.hero12mSub.textContent = "Local node exceeds savings";
+                    els.heroPayback.innerHTML = "N/A";
+                    els.heroPaybackSub.textContent = "Keep cloud API for now";
+                } else {
+                    els.hero12mNet.textContent = fmtMoney(net12MoSavings, "$", 0);
+                    els.hero12mSub.textContent = "After €3,500 HT (" + fmtMoney(auditUSD, "$", 0) + ") audit";
+                    if (paybackDays < 365) {
+                        els.heroPayback.innerHTML = Math.round(paybackDays) + "<sup>days</sup>";
+                        els.heroPaybackSub.textContent = paybackMonths.toFixed(1) + " months vs €3,500 HT";
+                    } else {
+                        els.heroPayback.innerHTML = "&gt;12<sup>mo</sup>";
+                        els.heroPaybackSub.textContent = paybackMonths.toFixed(1) + " mo (>1 yr horizon)";
+                    }
+                }
+
+                // --- Update Breakdown Panel & Stacked SVG ---
+                els.outMonthlyTotal.textContent = fmtMoney(statusQuoMonthly, "$");
+                els.outMonthlyEur.textContent = fmtMoney(statusQuoMonthly * fx, "€", 0) + " / mo equiv";
+                els.outAnnualTotal.textContent = fmtMoney(statusQuoAnnual, "$", 0);
+                els.outCacheSaved.textContent = "Cache saves " + fmtMoney(cacheSavingsMo, "$", 0) + "/mo";
+                els.outPerReq.textContent = "$" + costPerReq.toFixed(4);
+                els.outBlended1m.textContent = "$" + blendedPer1M.toFixed(2) + " / 1M blended";
+
+                var safeTotal = statusQuoMonthly > 0 ? statusQuoMonthly : 1;
+                var pUnc = (uncachedCost / safeTotal) * 100;
+                var pCac = (cachedCost / safeTotal) * 100;
+                var pOut = (outputCost / safeTotal) * 100;
+                var pRag = (managedRagMonthly / safeTotal) * 100;
+
+                els.tblUncachedMo.textContent = fmtMoney(uncachedCost, "$", 2);
+                els.tblUncachedYr.textContent = fmtMoney(uncachedCost * 12, "$", 0);
+                els.tblUncachedPct.textContent = pUnc.toFixed(1) + "%";
+
+                els.tblCachedMo.textContent = fmtMoney(cachedCost, "$", 2);
+                els.tblCachedYr.textContent = fmtMoney(cachedCost * 12, "$", 0);
+                els.tblCachedPct.textContent = pCac.toFixed(1) + "%";
+
+                els.tblOutputMo.textContent = fmtMoney(outputCost, "$", 2);
+                els.tblOutputYr.textContent = fmtMoney(outputCost * 12, "$", 0);
+                els.tblOutputPct.textContent = pOut.toFixed(1) + "%";
+
+                els.tblRagMo.textContent = offloadOn ? fmtMoney(managedRagMonthly, "$", 2) : "$0.00 (off)";
+                els.tblRagYr.textContent = offloadOn ? fmtMoney(managedRagMonthly * 12, "$", 0) : "$0";
+                els.tblRagPct.textContent = pRag.toFixed(1) + "%";
+
+                els.tblTotalMo.textContent = fmtMoney(statusQuoMonthly, "$", 2);
+                els.tblTotalYr.textContent = fmtMoney(statusQuoAnnual, "$", 0);
+
+                var innerW = 598;
+                var w1 = statusQuoMonthly > 0 ? (innerW * uncachedCost / statusQuoMonthly) : 0;
+                var w2 = statusQuoMonthly > 0 ? (innerW * cachedCost / statusQuoMonthly) : 0;
+                var w3 = statusQuoMonthly > 0 ? (innerW * outputCost / statusQuoMonthly) : 0;
+                var w4 = statusQuoMonthly > 0 ? Math.max(0, innerW - w1 - w2 - w3) : 0;
+
+                els.barUncached.setAttribute("x", "1");
+                els.barUncached.setAttribute("width", w1.toFixed(1));
+                els.barCached.setAttribute("x", (1 + w1).toFixed(1));
+                els.barCached.setAttribute("width", w2.toFixed(1));
+                els.barOutput.setAttribute("x", (1 + w1 + w2).toFixed(1));
+                els.barOutput.setAttribute("width", w3.toFixed(1));
+                els.barRag.setAttribute("x", (1 + w1 + w2 + w3).toFixed(1));
+                els.barRag.setAttribute("width", w4.toFixed(1));
+
+                els.barCaption.textContent = statusQuoMonthly > 0
+                    ? ("STATUS QUO MIX: " + Math.round(pUnc) + "% UNCACHED · " + Math.round(pCac) + "% CACHED · " + Math.round(pOut) + "% OUTPUT · " + Math.round(pRag) + "% RAG")
+                    : "ENTER NON-ZERO VOLUME TO COMPUTE BREAKDOWN";
+
+                // --- Update 12-Month Trajectory SVG ---
+                var sq12 = statusQuoAnnual;
+                var xenoStart = offloadOn ? auditUSD : 0;
+                var xeno12 = xenoStart + (hybridMonthly * 12);
+                var maxY = Math.max(sq12, xeno12, auditUSD * 1.25, 1000);
+
+                var x0 = 56, x12 = 578, yBot = 184, yTop = 24;
+                function mapX(m) { return x0 + (m / 12) * (x12 - x0); }
+                function mapY(v) { return yBot - (v / maxY) * (yBot - yTop); }
+
+                els.trajYMax.textContent = fmtShortMoney(maxY);
+                els.trajYMid.textContent = fmtShortMoney(maxY / 2);
+
+                var ySq0 = mapY(0), ySq12 = mapY(sq12);
+                var yX0 = mapY(xenoStart), yX12 = mapY(xeno12);
+
+                els.trajLineSq.setAttribute("points", x0.toFixed(1) + "," + ySq0.toFixed(1) + " " + x12.toFixed(1) + "," + ySq12.toFixed(1));
+                els.trajLineXeno.setAttribute("points", x0.toFixed(1) + "," + yX0.toFixed(1) + " " + x12.toFixed(1) + "," + yX12.toFixed(1));
+
+                els.trajEndSq.textContent = "STATUS QUO: " + fmtShortMoney(sq12);
+                els.trajEndSq.setAttribute("y", Math.max(14, ySq12 - 6).toFixed(1));
+
+                els.trajEndXeno.textContent = (offloadOn ? "HYBRID + AUDIT: " : "API ONLY: ") + fmtShortMoney(xeno12);
+                var endXenoY = yX12 + (Math.abs(yX12 - ySq12) < 16 ? 14 : -6);
+                els.trajEndXeno.setAttribute("y", Math.min(178, Math.max(26, endXenoY)).toFixed(1));
+
+                if (offloadOn && Number.isFinite(paybackMonths) && paybackMonths > 0 && paybackMonths <= 12) {
+                    var beX = mapX(paybackMonths);
+                    var beVal = statusQuoMonthly * paybackMonths;
+                    var beY = mapY(beVal);
+                    els.trajBeLine.setAttribute("visibility", "visible");
+                    els.trajBeDot.setAttribute("visibility", "visible");
+                    els.trajBeLabel.setAttribute("visibility", "visible");
+                    els.trajBeLine.setAttribute("x1", beX.toFixed(1));
+                    els.trajBeLine.setAttribute("x2", beX.toFixed(1));
+                    els.trajBeDot.setAttribute("cx", beX.toFixed(1));
+                    els.trajBeDot.setAttribute("cy", beY.toFixed(1));
+                    var labelRight = beX < 430;
+                    els.trajBeLabel.setAttribute("x", (labelRight ? beX + 8 : beX - 8).toFixed(1));
+                    els.trajBeLabel.setAttribute("text-anchor", labelRight ? "start" : "end");
+                    els.trajBeLabel.textContent = "PAYBACK: " + paybackMonths.toFixed(1) + " MO (" + Math.round(paybackDays) + "D)";
+
+                    // Shaded net-savings wedge from break-even to M12
+                    els.trajWedge.setAttribute("points",
+                        beX.toFixed(1) + "," + beY.toFixed(1) + " " +
+                        x12.toFixed(1) + "," + ySq12.toFixed(1) + " " +
+                        x12.toFixed(1) + "," + yX12.toFixed(1)
+                    );
+
+                    els.paybackPill.textContent = "Break-Even";
+                    els.paybackPill.className = "v-pill v-pill--live";
+                    els.outPaybackSummary.textContent = Math.round(paybackDays) + " days (" + paybackMonths.toFixed(1) + " months)";
+                    els.outPaybackDetail.textContent = "Hybrid: " + fmtMoney(hybridMonthly, "$", 0) + "/mo · Net 12-mo gain: " + fmtMoney(net12MoSavings, "$", 0) + " (" + fmtMoney(net12MoSavings * fx, "€", 0) + ")";
+                } else {
+                    els.trajBeLine.setAttribute("visibility", "hidden");
+                    els.trajBeDot.setAttribute("visibility", "hidden");
+                    els.trajBeLabel.setAttribute("visibility", "hidden");
+                    els.trajWedge.setAttribute("points", x0 + "," + yBot + " " + x0 + "," + yBot);
+
+                    if (!offloadOn) {
+                        els.paybackPill.textContent = "Offload Off";
+                        els.paybackPill.className = "v-pill";
+                        els.outPaybackSummary.textContent = "Offload simulator paused";
+                        els.outPaybackDetail.textContent = "Toggle Simulate Offload to project 5-day audit payback";
+                    } else if (monthlySavings <= 0) {
+                        els.paybackPill.textContent = "Stay on API";
+                        els.paybackPill.className = "v-pill v-pill--proto";
+                        els.outPaybackSummary.textContent = "Negative ROI — stay on API";
+                        els.outPaybackDetail.textContent = "Local node (" + fmtMoney(nodeCost, "$", 0) + "/mo) exceeds offloaded spend";
+                    } else {
+                        els.paybackPill.textContent = "> 12 Months";
+                        els.paybackPill.className = "v-pill v-pill--proto";
+                        els.outPaybackSummary.textContent = paybackMonths.toFixed(1) + " months (> 1 year)";
+                        els.outPaybackDetail.textContent = "Saves " + fmtMoney(monthlySavings, "$", 0) + "/mo · Consider Bronze sponsor or API tuning first";
+                    }
+                }
+
+                // --- Update Local / CPU Infrastructure Telemetry ---
+                els.infraMmapRam.textContent = fmtMem(xpv4RamMiB);
+                els.infraRamRatio.textContent = ramReduction + "×";
+                els.infraRamDetail.textContent = "FP32 raw: " + fmtMem(fp32MiB) + " · XPv4 disk: " + fmtMem(xpv4DiskMiB) + " · 99.95% super-pages untouched (11/11 parity)";
+
+                if (precision === "bf16") {
+                    els.infraWeightSize.textContent = fmtMem(v7eMiB);
+                    els.infraWeightRatio.textContent = "66.62%";
+                    els.infraWeightDetail.textContent = "v7e bit-exact BF16 (memcmp == 0, ~186–340× faster encode than lzma-9) vs " + fmtMem(rawBf16MiB) + " raw";
+                    els.infraKernelSpeed.textContent = "<1× (2C)";
+                    els.infraKernelTag.textContent = "BF16 Lossless";
+                    els.infraKernelDetail.textContent = "Pair v7e storage with xeno_int8_gemv (2.17×, lossy) for CPU compute · xeno_py.VectorDB 256K: 311.99× committed";
+                } else {
+                    els.infraWeightSize.textContent = fmtMem(int8MiB);
+                    els.infraWeightRatio.textContent = "50.0% (lossy)";
+                    els.infraWeightDetail.textContent = "INT8 quantized vs " + fmtMem(rawBf16MiB) + " BF16 raw (or " + fmtMem(v7eMiB) + " bit-exact v7e BF16)";
+                    els.infraKernelSpeed.textContent = "2.17×";
+                    els.infraKernelTag.textContent = "INT8 GEMV";
+                    els.infraKernelDetail.textContent = "xeno_int8_gemv.dll (0.800 ms vs 1.739 ms, cos=0.999946, lossy) · xeno_py.VectorDB 256K: 311.99× committed / 32.38× in-RAM";
+                }
+
+                var vInfo = VOCAB_INFO[vocabRegime];
+                els.infraVocabSpeed.textContent = vInfo.speed;
+                els.infraVocabTag.textContent = vInfo.tag;
+                els.infraVocabDetail.textContent = vInfo.detail;
+
+                var highlightCaveat = (precision === "bf16" || vocabRegime === "flat");
+                els.infraCaveat.classList.toggle("is-alert", highlightCaveat);
+
+                // Save structured snapshot for 1-click export
+                lastSnapshot = {
+                    tool: "XENO-2765 Inference, Retrieval & Local CPU TCO Console",
+                    url: "https://rabdelaal.github.io/calculator.html",
+                    preset: activePreset,
+                    inputs: {
+                        rate_input_usd_per_1m: rateIn,
+                        rate_output_usd_per_1m: rateOut,
+                        cached_input_discount_pct: cacheDisc,
+                        prompt_cache_hit_pct: cacheHit,
+                        input_tokens_per_request: inTok,
+                        output_tokens_per_request: outTok,
+                        api_requests_per_month: reqs,
+                        eur_per_usd_fx: fx,
+                        offload_simulator_enabled: offloadOn,
+                        vector_corpus_keys: keys,
+                        embedding_dim: dim,
+                        rag_calls_per_month: ragCalls,
+                        weight_precision: precision,
+                        model_params_billions: paramsB,
+                        vocab_regime: vocabRegime,
+                        offload_share_pct: offloadPct,
+                        local_cpu_node_usd_per_month: nodeCost
+                    },
+                    outputs: {
+                        api_monthly_usd: Number(apiMonthly.toFixed(2)),
+                        api_annual_usd: Number((apiMonthly * 12).toFixed(2)),
+                        uncached_input_monthly_usd: Number(uncachedCost.toFixed(2)),
+                        cached_input_monthly_usd: Number(cachedCost.toFixed(2)),
+                        output_monthly_usd: Number(outputCost.toFixed(2)),
+                        managed_rag_proxy_monthly_usd: Number(managedRagMonthly.toFixed(2)),
+                        status_quo_monthly_usd: Number(statusQuoMonthly.toFixed(2)),
+                        status_quo_annual_usd: Number(statusQuoAnnual.toFixed(2)),
+                        cost_per_request_usd: Number(costPerReq.toFixed(5)),
+                        blended_usd_per_1m_tokens: Number(blendedPer1M.toFixed(3)),
+                        cache_savings_monthly_usd: Number(cacheSavingsMo.toFixed(2)),
+                        hybrid_monthly_usd: Number(hybridMonthly.toFixed(2)),
+                        monthly_savings_usd: Number(monthlySavings.toFixed(2)),
+                        audit_fee_eur_ht: AUDIT_EUR,
+                        audit_fee_usd_equiv: Number(auditUSD.toFixed(2)),
+                        audit_payback_months: Number.isFinite(paybackMonths) ? Number(paybackMonths.toFixed(2)) : null,
+                        audit_payback_days: Number.isFinite(paybackDays) ? Math.round(paybackDays) : null,
+                        net_12m_savings_usd: Number(net12MoSavings.toFixed(2))
+                    },
+                    xeno2765_telemetry: {
+                        fp32_raw_mib: Number(fp32MiB.toFixed(2)),
+                        xpv4_disk_mib: Number(xpv4DiskMiB.toFixed(2)),
+                        xpv4_mmap_ram_header_mib: Number(xpv4RamMiB.toFixed(2)),
+                        mmap_ram_reduction_x: ramReduction,
+                        raw_bf16_weights_mib: Number(rawBf16MiB.toFixed(1)),
+                        v7e_bit_exact_weights_mib: Number(v7eMiB.toFixed(1)),
+                        v7e_ratio_pct: 66.62,
+                        int8_weights_mib: Number(int8MiB.toFixed(1)),
+                        vocab_horizon_speedup: vInfo.speed,
+                        xeno_int8_gemv_speedup: "2.17x (cos=0.999946, lossy)",
+                        xeno_py_vectordb_256k: "311.99x committed / 32.38x in-RAM (0 misses)",
+                        caveat_2c_bf16_gemv: "<1x for lossless dense BF16 GEMV on 2 cores; flat vocab falls back to dense with 0 misses"
+                    }
+                };
+            }
+
+            function buildMarkdownBrief(s) {
+                var paybackLine = s.outputs.audit_payback_days !== null
+                    ? (s.outputs.audit_payback_days + " days (" + s.outputs.audit_payback_months + " months)")
+                    : (s.inputs.offload_simulator_enabled ? "Not positive at current volume — keep API" : "Offload simulator disabled");
+
+                return [
+                    "# Inference, Retrieval & Local CPU TCO Brief",
+                    "Generated with Romain Abdel-Aal's TCO Console (https://rabdelaal.github.io/calculator.html)",
+                    "",
+                    "## 1. API Workload & Contract Rates (" + s.preset + ")",
+                    "- Rates: $" + s.inputs.rate_input_usd_per_1m + "/1M input | $" + s.inputs.rate_output_usd_per_1m + "/1M output | " + s.inputs.cached_input_discount_pct + "% cached discount (" + s.inputs.prompt_cache_hit_pct + "% cache hit)",
+                    "- Volume: " + s.inputs.api_requests_per_month.toLocaleString("en-US") + " req/mo × (" + s.inputs.input_tokens_per_request.toLocaleString("en-US") + " in / " + s.inputs.output_tokens_per_request.toLocaleString("en-US") + " out tokens)",
+                    "- Monthly API Spend: $" + s.outputs.api_monthly_usd.toLocaleString("en-US") + " ($" + s.outputs.api_annual_usd.toLocaleString("en-US") + "/yr) | Unit cost: $" + s.outputs.cost_per_request_usd + "/req",
+                    "- Breakdown: Uncached Input $" + s.outputs.uncached_input_monthly_usd + " | Cached Input $" + s.outputs.cached_input_monthly_usd + " | Output $" + s.outputs.output_monthly_usd + " | Managed RAG Proxy $" + s.outputs.managed_rag_proxy_monthly_usd,
+                    "",
+                    "## 2. XENO-2765 Local CPU & Retrieval Sizing (Verified i7-7660U Receipts)",
+                    "- Vector Corpus: " + s.inputs.vector_corpus_keys.toLocaleString("en-US") + " keys × D=" + s.inputs.embedding_dim + " (" + s.inputs.rag_calls_per_month.toLocaleString("en-US") + " RAG calls/mo)",
+                    "- Memory Footprint: FP32 raw " + s.xeno2765_telemetry.fp32_raw_mib + " MiB | XPv4 disk " + s.xeno2765_telemetry.xpv4_disk_mib + " MiB | XPv4 MapViewOfFile RAM header " + s.xeno2765_telemetry.xpv4_mmap_ram_header_mib + " MiB (" + s.xeno2765_telemetry.mmap_ram_reduction_x + "x reduction, 99.95% super-pages untouched)",
+                    "- Model Weights (" + s.inputs.model_params_billions + "B, " + s.inputs.weight_precision.toUpperCase() + "): BF16 raw " + s.xeno2765_telemetry.raw_bf16_weights_mib + " MiB -> v7e bit-exact " + s.xeno2765_telemetry.v7e_bit_exact_weights_mib + " MiB (66.62%, memcmp == 0) | INT8 " + s.xeno2765_telemetry.int8_weights_mib + " MiB (lossy)",
+                    "- Kernel Speedups: Vocab Horizon " + s.xeno2765_telemetry.vocab_horizon_speedup + " (" + s.inputs.vocab_regime + ") | xeno_int8_gemv 2.17x (cos=0.999946, lossy) | xeno_py.VectorDB 256K 311.99x committed",
+                    "- 2C Negative-Control Caveat: " + s.xeno2765_telemetry.caveat_2c_bf16_gemv,
+                    "",
+                    "## 3. Break-Even & 5-Day Audit (€3,500 HT)",
+                    "- Status Quo Monthly: $" + s.outputs.status_quo_monthly_usd + " -> Hybrid CPU Offload (" + s.inputs.offload_share_pct + "% offload + $" + s.inputs.local_cpu_node_usd_per_month + "/mo node): $" + s.outputs.hybrid_monthly_usd + "/mo",
+                    "- 5-Day CPU / RAG Audit Payback (€3,500 HT / ~$" + s.outputs.audit_fee_usd_equiv + "): " + paybackLine,
+                    "- 12-Month Net Savings (after audit): $" + s.outputs.net_12m_savings_usd.toLocaleString("en-US"),
+                    "- Next step: https://rabdelaal.github.io/sponsors.html#audit"
+                ].join("\n");
+            }
+
+            function copyText(txt, label) {
+                function ok() {
+                    els.exportStatus.textContent = label + " copied";
+                    setTimeout(function () { els.exportStatus.textContent = ""; }, 2400);
+                }
+                function fallback() {
+                    var ta = document.createElement("textarea");
+                    ta.value = txt;
+                    ta.setAttribute("readonly", "");
+                    ta.style.position = "fixed";
+                    ta.style.left = "-9999px";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try {
+                        document.execCommand("copy");
+                        ok();
+                    } catch (err) {
+                        els.exportStatus.textContent = "Copy blocked — select manually";
+                    }
+                    document.body.removeChild(ta);
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(txt).then(ok, fallback);
+                } else {
+                    fallback();
+                }
+            }
+
+            // Event wiring — 100% live reactive
+            els.presetBtns.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    applyPreset(btn.getAttribute("data-preset") || "custom");
+                });
+            });
+
+            els.snapBtns.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    els.corpusKeys.value = btn.getAttribute("data-keys");
+                    recalculate();
+                });
+            });
+
+            [els.rateInput, els.rateOutput, els.cacheDiscount].forEach(function (el) {
+                el.addEventListener("input", function () {
+                    setPresetButtons("custom");
+                    recalculate();
+                });
+            });
+
+            [
+                els.cacheHit, els.inputTokens, els.outputTokens, els.requests, els.fxRate,
+                els.enableOffload, els.corpusKeys, els.vectorDim, els.ragCalls,
+                els.weightPrecision, els.modelParams, els.vocabRegime, els.offloadPct, els.nodeCost
+            ].forEach(function (el) {
+                el.addEventListener("input", recalculate);
+                el.addEventListener("change", recalculate);
+            });
+
+            els.btnCopyMd.addEventListener("click", function () {
+                if (!lastSnapshot) recalculate();
+                copyText(buildMarkdownBrief(lastSnapshot), "Markdown brief");
+            });
+
+            els.btnCopyJson.addEventListener("click", function () {
+                if (!lastSnapshot) recalculate();
+                copyText(JSON.stringify(lastSnapshot, null, 2), "JSON payload");
+            });
+
+            els.btnReset.addEventListener("click", function () {
+                els.enableOffload.checked = true;
+                els.corpusKeys.value = "2000000";
+                els.vectorDim.value = "64";
+                els.ragCalls.value = "500000";
+                els.weightPrecision.value = "bf16";
+                els.modelParams.value = "0.5";
+                els.vocabRegime.value = "qwen152k";
+                els.offloadPct.value = "40";
+                els.nodeCost.value = "120";
+                els.fxRate.value = "0.92";
+                applyPreset("coding");
+                els.exportStatus.textContent = "Defaults restored";
+                setTimeout(function () { els.exportStatus.textContent = ""; }, 2000);
+            });
+
+            // Initial render
+            recalculate();
+        })();
     </script>
 </body>
 
