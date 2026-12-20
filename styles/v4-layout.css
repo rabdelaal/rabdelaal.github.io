@@ -2,7 +2,7 @@
 body.v4 .v-masthead-inner { display: flex; align-items: center; justify-content: space-between; height: var(--masthead-h, 4.25rem); }
 body.v4 .v-masthead-right { display: flex; align-items: center; }
 body.v4 .v-hero-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
-@media (min-width: 860px) { body.v4 .v-hero-grid { grid-template-columns: 1.25fr .9fr; align-items: start; } }
+@media (min-width: 860px) { body.v4 .v-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(220px, 320px); align-items: start; } }
 body.v4 .v-sys-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 body.v4 .v-cap-grid { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 body.v4 .v-labs-grid { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
